@@ -184,15 +184,20 @@
 		</definition>
 	</include>
 	<include name="KeyboardButton">
-		<width>120</width>
-		<height>120</height>
-		<textoffsety>27</textoffsety>
-		<texturefocus colordiffuse="$VAR[NaraDialogFocusSurfaceVar]">buttons/roundbutton-fo.png</texturefocus>
+		<!-- 系统键盘按键，直接沿用自绘 T9 的规格（2026-11-13）：
+		     格子 72×64、字号 font24_search_bold、焦点 60×52 圆角 14。
+		     kbd_key_72x64.png 是 72×64 画布、内缩 6px 的圆角块，尺寸与
+		     NaraSearchKeyboardItemLayout 的 left/top 6 + 60×52 完全等价，
+		     只是做成贴图挂在 button 上，不必改成 itemlayout 结构。
+		     空格等宽键靠 border=14 九宫格拉伸，四角不变形。 -->
+		<width>50</width>
+		<height>50</height>
+		<texturefocus colordiffuse="glass_focus_light" border="10">shapes/kbd_key_50x50.png</texturefocus>
 		<texturenofocus />
 		<align>center</align>
-		<aligny>top</aligny>
-		<font>font45</font>
-		<focusedcolor>$VAR[NaraDialogFocusForegroundVar]</focusedcolor>
+		<aligny>center</aligny>
+		<font>font24_search_bold</font>
+		<focusedcolor>0xFFFFFFFF</focusedcolor>
 	</include>
 	<include name="IconButton">
 		<param name="width">56</param>
