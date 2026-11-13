@@ -4,20 +4,17 @@
 	<include>Keyboard_Slide_Up</include>
 	<depth>DepthDialog+</depth>
 	<controls>
+		<!-- 不透明底层必须是第一位，走 NaraDialogFanartBase（自带剧照层 + 统一
+		     的 $EXP[nara_page_shared_fanart_visible] 判据），这是
+		     test_nara_neutral_fanart 的契约，也是所有浮窗的一致做法。
+		     primary.jpg 只当兜底渐变：没有剧照时不让键盘区露纯黑。
+		     玻璃 / 遮蔽 / osdfade 三层全部去掉 —— 它们是键盘区死黑的直接来源，
+		     T9 键盘本来就是裸浮在剧照上的，没有底板（2026-11-13）。 -->
 		<include>NaraDialogFanartBase</include>
-		<!-- 背景与 T9 完全同一套：primary.jpg 兜底 + 共享随机剧照，**不叠玻璃、不叠遮蔽**。
-		     T9 键盘本来就是直接浮在剧照上的，没有底板；系统键盘照抄这个做法，
-		     既解决"纯黑"，也把两套键盘的观感差抹平（2026-11-13）。 -->
 		<control type="image">
 			<include>FullScreenDimensions</include>
 			<aspectratio>stretch</aspectratio>
 			<texture colordiffuse="search_backdrop">special://skin/extras/backgrounds/primary.jpg</texture>
-		</control>
-		<control type="image">
-			<include>FullScreenDimensions</include>
-			<aspectratio>stretch</aspectratio>
-			<fadetime>250</fadetime>
-			<texture background="true" colordiffuse="$VAR[NaraFanartDimVar]">$VAR[NaraSharedRandomFanartVar]</texture>
 		</control>
 		<control type="group">
 			<bottom>0</bottom>
