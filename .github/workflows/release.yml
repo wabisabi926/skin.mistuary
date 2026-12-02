@@ -1,6 +1,7 @@
 name: Build skin zip
 
-# 版本号变了才打包发布；改代码不升版本不会产生新 Release。
+# 由 tag 是否存在决定是否打包：main 发 v<版本>，其他分支发 v<版本>-<分支名>。
+# 同一 tag 已存在就跳过，改代码不升版本不会产生新 Release。
 # 需要强制重打包时，在 Actions 页面手动运行并勾选 force。
 #
 # action 一律钉 commit SHA，不用 @v4 这种浮动标签（标签可被上游改写，
@@ -11,7 +12,7 @@ name: Build skin zip
 #   softprops/action-gh-release v3.0.3  node24（annotated tag，SHA 取 peeled commit）
 on:
   push:
-    branches: [main]
+    branches: [main, Omega]
   workflow_dispatch:
     inputs:
       force:
@@ -79,11 +80,21 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0 # 需要历史才能和上一次的 addon.xml 比较版本号
+          fetch-depth: 0 # 保留完整历史，便于排查与回滚
 
-      - name: Read addon id / version / name
+      - name: Read addon id / version / name / branch suffix
         id: meta
         run: |
+          # main 保持原命名；其他分支（Omega）在包名与 tag 上加 -<分支名>
+          if [ "${GITHUB_REF_NAME}" = "main" ]; then
+            echo "suffix=" >> "$GITHUB_OUTPUT"
+            echo "name_suffix=" >> "$GITHUB_OUTPUT"
+            echo "latest=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "suffix=-${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+            echo "name_suffix= ${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+            echo "latest=false" >> "$GITHUB_OUTPUT"
+          fi
           python - <<'PY' >> "$GITHUB_OUTPUT"
           import xml.etree.ElementTree as ET
           root = ET.parse("addon.xml").getroot()
@@ -92,34 +103,20 @@ jobs:
           print(f"name={root.get('name')}")
           PY
 
-      - name: Check version change
+      - name: Check release tag
         id: check
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          NEW="${{ steps.meta.outputs.version }}"
-          # 和"本次 push 之前"的 addon.xml 比，而不是"上一次改 addon.xml 的提交"：
-          # 后者在"升版本后又提交了别的文件"时会取到升版前的版本号，导致重复发布。
-          BASE="${{ github.event.before }}"
-          if [ -z "${BASE}" ] || [ "${BASE}" = "0000000000000000000000000000000000000000" ] \
-             || ! git cat-file -e "${BASE}^{commit}" 2>/dev/null; then
-            # workflow_dispatch / 首个提交：退回上一个提交
-            BASE="$(git rev-parse HEAD^ 2>/dev/null || true)"
-          fi
-          OLD=""
-          if [ -n "${BASE}" ]; then
-            OLD="$(git show "${BASE}:addon.xml" 2>/dev/null | python -c \
-              'import sys,xml.etree.ElementTree as ET; print(ET.fromstring(sys.stdin.read()).get("version"))' || true)"
-          fi
-          echo "基线版本: ${OLD:-<无>} / 本次版本: ${NEW}"
-          if [ "${OLD}" = "${NEW}" ]; then
-            echo "版本号未变化，跳过打包"
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          elif gh release view "v${NEW}" >/dev/null 2>&1; then
-            echo "v${NEW} 已发布过，跳过（避免同名附件被覆盖）"
+          TAG="v${{ steps.meta.outputs.version }}${{ steps.meta.outputs.suffix }}"
+          # 以 tag 是否存在为准：main 与 Omega 各自独立，互不覆盖。
+          # 想对已发布的 tag 重新打包，走 workflow_dispatch 勾 force。
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            echo "${TAG} 已发布过，跳过（避免同名附件被覆盖）"
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
+            echo "${TAG} 未发布，本次打包"
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -142,7 +139,7 @@ jobs:
       - name: Extract changelog for this version
         if: steps.check.outputs.changed == 'true' || github.event.inputs.force == 'true'
         env:
-          VERSION: ${{ steps.meta.outputs.version }}
+          VERSION: ${{ steps.meta.outputs.version }}${{ steps.meta.outputs.suffix }}
         run: |
           set -euo pipefail
           mkdir -p build
@@ -150,8 +147,8 @@ jobs:
           import os, re, sys
           version = os.environ["VERSION"]
           lines = open("changelog.txt", encoding="utf-8").read().splitlines()
-          # 版本段 = 以 "<x.y.z> " 开头的行，到下一个同格式行为止
-          head = re.compile(r"^\d+\.\d+\.\d+\s")
+          # 版本段 = 以 "<x.y.z>" 或 "<x.y.z>-<分支>" 开头的行，到下一个同格式行为止
+          head = re.compile(r"^\d+\.\d+\.\d+(?:-\w+)?\s")
           # 分类行 "[新增]" 这类在正文里渲染成三级标题，否则和条目同字号、分不出层次
           section = re.compile(r"^\[(.+?)\]$")
           title, out, inside = version, [], False
@@ -165,7 +162,7 @@ jobs:
               if inside:
                   out.append(section.sub(r"### \1", line.strip()) if section.match(line.strip()) else line)
           # 页面标题已经是 "Mistuary <版本>"，正文 H2 再去掉一遍版本号
-          heading = re.sub(r"^\d+\.\d+\.\d+\s*", "", title) or version
+          heading = re.sub(r"^\d+\.\d+\.\d+(?:-\w+)?\s*", "", title) or version
           body = "\n".join(out).strip() or "（changelog.txt 里没有对应段落）"
           with open("build/RELEASE_NOTES.md", "w", encoding="utf-8") as f:
               f.write(f"## {heading}\n\n{body}\n")
@@ -212,17 +209,18 @@ jobs:
           du -sh "build/${ADDON_ID}"
           find "build/${ADDON_ID}" -maxdepth 1 -mindepth 1 | sort
 
-      # 包名固定为「插件名-版本号.zip」
+      # main 为「插件名-版本号.zip」，其他分支为「插件名-<分支>-版本号.zip」
       - name: Create zip
         id: zip
         if: steps.check.outputs.changed == 'true' || github.event.inputs.force == 'true'
         env:
           ADDON_ID: ${{ steps.meta.outputs.id }}
           VERSION: ${{ steps.meta.outputs.version }}
+          SUFFIX: ${{ steps.meta.outputs.suffix }}
         run: |
           set -euo pipefail
           cd build
-          ZIP="${ADDON_ID}-${VERSION}.zip"
+          ZIP="${ADDON_ID}${SUFFIX}-${VERSION}.zip"
           zip -r -q "${ZIP}" "${ADDON_ID}"
           ls -lh "${ZIP}"
           echo "path=build/${ZIP}" >> "$GITHUB_OUTPUT"
@@ -232,13 +230,13 @@ jobs:
         if: steps.check.outputs.changed == 'true' || github.event.inputs.force == 'true'
         uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
         with:
-          tag_name: v${{ steps.meta.outputs.version }}
-          name: ${{ steps.meta.outputs.name }} ${{ steps.meta.outputs.version }}
+          tag_name: v${{ steps.meta.outputs.version }}${{ steps.meta.outputs.suffix }}
+          name: ${{ steps.meta.outputs.name }} ${{ steps.meta.outputs.version }}${{ steps.meta.outputs.name_suffix }}
           # 正文取自 changelog.txt 的对应段落
           body_path: build/RELEASE_NOTES.md
           # 皮肤包 + 完整日记
           files: |
             ${{ steps.zip.outputs.path }}
             changelog.txt
-          make_latest: true
+          make_latest: ${{ steps.meta.outputs.latest }}
           fail_on_unmatched_files: true
