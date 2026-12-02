@@ -112,7 +112,7 @@
 						<selectedcolor>text_secondary</selectedcolor>
 					</control>
 				</focusedlayout>
-				<onclick condition="!ListItem.IsPlaying">Playlist.PlayPosition(music,$INFO[ListItem.Property(playlistposition)])</onclick>
+				<onclick condition="!ListItem.IsPlaying">PlayMedia($INFO[ListItem.FilenameAndPath])</onclick>
 				<onclick>Dialog.Close(1114)</onclick>
 				<content browse="never">playlistmusic://?reload=$INFO[Playlist.Position(music)]</content>
 			</control>
