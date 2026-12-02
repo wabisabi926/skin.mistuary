@@ -12,6 +12,8 @@
 			<include content="DialogBackgroundCommons">
 				<param name="width" value="915" />
 				<param name="height" value="400" />
+				<!-- 直角投影会从圆角面板的四角露出。 -->
+				<param name="shadow_texture" value="" />
 				<param name="header_label" value="" />
 				<param name="header_id" value="1" />
 				<!-- 右上 vendor 图标：原来 48/11/10 比标题还大、还高 7px。缩到 32、top 30

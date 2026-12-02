@@ -841,6 +841,7 @@
 		<!-- 2026-11-05 用户定：Kodi 厂商图标一律隐藏（所有弹窗） -->
 		<param name="header_icon_visible">false</param>
 		<param name="glass_style">$VAR[NaraGlassFloatTintVar]</param>
+		<param name="shadow_texture">overlays/shadow.png</param>
 		<param name="darken_bg">true</param>
 		<param name="scrim">$VAR[NaraGlassFloatScrimVar]</param>
 		<definition>
@@ -878,6 +879,7 @@
 				     （`NaraDialogSolidSurface` 这个 include 定义本身也已在 2026-10-29 的死代码清理中删除。） -->
 				<include content="NaraDialogGlassSurface">
 					<param name="style" value="$PARAM[glass_style]" />
+					<param name="shadow_texture" value="$PARAM[shadow_texture]" />
 				</include>
 				<!-- 标题原来 top=0 / height=70，垂直居中后文字上沿离面板边缘只有 ~19px，
 				     正好压在 20px 圆角的弧线上，看着像"标题浮在面板外面"。

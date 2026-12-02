@@ -55,14 +55,6 @@
 			<visible>!String.IsEmpty(Window(home).Property(VideoInfo.PlayVeil.Art)) + ![Player.HasVideo | Player.HasAudio | Player.HasGame]</visible>
 		</control>
 	</include>
-	<!-- 面板投影：不提高任何不透明度，靠「浮在背景之上」的暗示提升可读性感知。
-	     独立 include，由 NaraDialogGlassSurface 无条件注入 ——
-	     条件 include 的 condition 是**加载时**求值（GUIIncludes::ResolveIncludes），
-	     写成 condition="$PARAM[shadow]" 依赖参数替换早于条件求值，不可靠。 -->
-	<include name="NaraDialogGlassShadow">
-		<bordertexture border="21" infill="false">overlays/shadow.png</bordertexture>
-		<bordersize>20</bordersize>
-	</include>
 	<!-- tint 的值可以是颜色名（gl_1..5 等），**也可以是变量**（NaraGlassFloatTintVar /
 	     NaraGlassPageTintVar / NaraPlaybackDialogTintVar）。
 	     不能用 frosted / dialog 这类别名——那不是颜色名，会解析失败。
@@ -77,6 +69,7 @@
 	</include>
 	<include name="NaraDialogGlassSurface">
 		<param name="style">$VAR[NaraGlassFloatTintVar]</param>
+		<param name="shadow_texture" />
 		<definition>
 			<control type="image">
 				<width>100%</width>
@@ -84,7 +77,8 @@
 				<include content="NaraDialogGlassTexture">
 					<param name="tint" value="$PARAM[style]" />
 				</include>
-				<include>NaraDialogGlassShadow</include>
+				<bordertexture border="21" infill="false">$PARAM[shadow_texture]</bordertexture>
+				<bordersize>20</bordersize>
 			</control>
 		</definition>
 	</include>
