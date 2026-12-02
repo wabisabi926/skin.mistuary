@@ -1,4 +1,4 @@
-# 交接说明（Mistuary 2.4.5）
+# 交接说明（Mistuary 2.4.6）
 
 > ⚠️ **当前交接快照看 [`docs/handover-2026-11-23.md`](handover-2026-11-23.md)** ——
 > 2.4.1 之后新增媒体库 50/501 视图电视剧首屏技术参数与代表集集号、首页电影/电视剧页
@@ -61,14 +61,15 @@
 ## 1. 一句话现状
 
 `main` 分支上的通用版皮肤，**Kodi 22 及以上**可用（1.5.2 起不再支持 21，见 §5.2），
-版本以 `addon.xml` 为准（当前 **2.4.5**）；历史发版记录见 §8.2。
-最近一次发版说明见 `changelog.txt` 顶部 2.4.5 段。
+版本以 `addon.xml` 为准（当前 **2.4.6**）；历史发版记录见 §8.2。
+最近一次发版说明见 `changelog.txt` 顶部 2.4.6 段。
 helper **0.6.3 已发布**（`v0.6.3` Release），中文文案校对；皮肤 import 下限仍是 **0.6.2**。
 **发版顺序是 helper 0.6.3 → 皮肤 2.4.5，两者均已发布**。
 原计划单独发布的 1.4.1 与 1.5.0（两个 tag/Release 均已撤回）已合并进 1.5.1。
 
-**接手时先看工作区状态**：截至 2026-12-02，`v2.4.5` 已发布
-（详情页起播过渡遮罩、设置分类改名主界面 / 外观、简体中文文案校对）。
+**接手时先看工作区状态**：截至 2026-12-02，`v2.4.6` 已发布
+（电影集面板聚焦环对齐海报、播放 OSD 左右成环与上下到头停住、播放列表抽屉确认键切集）；
+之后又递交了 1112 / 1114 两个列表对话框的同款修复，**尚未进包**，随下次升版本发布。
 本节不钉 hash 和提交数，具体以 `git status` / `git log origin/main..HEAD` 为准。
 `Textures.xbt` **893 张 / 9.0 MB**，单测 **176 项全过**、`audit_skin.py --strict` 0 问题。
 
@@ -1550,8 +1551,9 @@ git status -sb              # 与远端的关系 + 工作区
 | **v2.4.3** | 播放 OSD 技术图标改芯片形 + fanart 文字移右上 + 重画设置页三个图标 + 空状态 / 帮助文案书面化 + 视图名修复（「平移」→「海报」并恢复四个视图名） |
 | **v2.4.4** | 首页与普通电影 / 电视剧列表统一 Kodi 原生点击动作 + 显示信息不再开空详情 + 首页续播与播放菜单上移 + 播放中浮窗去掉兜底图 + 设置分类、补全顺序与帮助文案统一；最低 Helper 0.6.2 |
 | **v2.4.5** | 详情页起播过渡遮罩（关窗到全屏第一帧之间不再露出首页 / 影片墙，续播询问框压在同一张剧照上）+ 设置分类「首页 / 界面」更名「主界面 / 外观」+ 简体中文文案校对 33 处；Helper 仍 0.6.2 |
+| **v2.4.6** | 电影集面板聚焦环与海报对齐（原环比海报低 3.2px、下缘多 8.8px）+ 播放 OSD 左右在两按钮组之间成环、上下到头停住 + 播放列表抽屉（1116）确认键切集（`Playlist.PlayPosition` 在 Kodi 中不存在，改 `PlayMedia`）；Omega 同步发 `v2.4.6-Omega` |
 
-> **当前版本以 `addon.xml` 为准（2.4.5，已发布）**；本节是历史发版记录，1.5.2 行的“待发”保留为当时状态。
+> **当前版本以 `addon.xml` 为准（2.4.6，已发布）**；本节是历史发版记录，1.5.2 行的“待发”保留为当时状态。
 
 > **1.2.0 卡过一次**：升版本号后 CI 的 `test` job 因 `xbt_tool` 缺 Pillow 失败，
 > 当时只修了 CI 没再升版本 → 工作流判定「版本号未变化」跳过，Release 一直没生成。
@@ -1965,3 +1967,49 @@ FanartFocus 放大盖住缝隙，音乐分区无聚焦不放大才暴露；真�
 和 `git log HEAD..origin/main` 两边对一遍——这次是「远端更新更多但丢了本地两笔」，
 只看 `behind 16` 会以为纯落后。
 
+
+
+---
+
+## 9. 2026-12-02 播放列表确认键：一个 Kodi 动作名的坑
+
+**现象**：播放中 OSD 的播放列表抽屉（窗口 1116）按确认，什么都不发生。
+
+**根因有两条，必须一起记**：
+
+1. `Playlist.PlayPosition` 这个动作在 Kodi 里**不存在**。官方 built-in 只有
+   `Playlist.PlayOffset` / `Playlist.Clear` / `PlayMedia` / `QueueMedia`。
+   写成 `PlayPosition` 时 Kodi 把整串当未知动作，日志留证据：
+   `Keymapping error: no such action 'playlist.playposition(video,2)' defined`。
+2. `Playlist.PlayOffset(video,N)` 的 N 是**相对当前播放项的偏移**，不是绝对位置。
+   实测：pos2 时点第 2 张卡片，结果仍是 pos2。
+   也没有"绝对跳转到第 N 项"的内建动作用法。
+
+**现行做法**：三个播放列表窗口统一用
+`PlayMedia($INFO[ListItem.FilenameAndPath])`。
+**代价**：播放队列会被重置为单项，播完该项不再自动接下一项（已写进 changelog 与 README）。
+
+| 窗口 | 文件 | 入口 | 验证状态 |
+|---|---|---|---|
+| 1116 底部横条抽屉 | `xml/Custom_1116_OSDPlaylistShelf.xml` | OSD 里按下 | ✅ 2026-12-02 实机验证切集正常 |
+| 1112 视频列表对话框 | `xml/Custom_1112_OSDPlaylistDialog.xml` | 功能组「列表」按钮 | ✅ 2026-12-02 实机验证切集正常 |
+| 1114 音乐列表对话框 | `xml/Custom_1114_MusicPlaylistDialog.xml` | 音乐播放页「列表」按钮（70051） | ⬜ 未验，本机音乐播不出来（见下） |
+
+**1114 为什么没验**：本机 Emby 音乐全部播不出来，日志为
+`CDVDDemuxFFmpeg::Open - Error, could not open file musicdb://songs/3.m4a`。
+查库发现音乐条目 `strFileName` 恒为 `unknown.m4a`，`strPath` 是带
+`|redirect-limit=...&connection-timeout=5` 的 HTTP 代理地址；视频同为 `unknown.mkv` 却能被解析成
+完整 URL 播放，音乐这条没有，最终退回 `musicdb://` 交给解码器。属 Emby Next Gen 音库同步/播放路径问题，
+**与皮肤无关**。修好音乐后顺手验一次 1114 即可闭环。
+
+**另一个观察（未结案）**：RPC 连按右移 5 次，焦点落在 70044 书签、跳过了 70042「列表」。
+用户表示列表按钮一直可见，可能是连按丢键导致落点偏移；若遥控器实测从书签按左也经过不了列表，
+则需查 70042 在 grouplist 里是否被判定不可聚焦。
+
+**远程调试 OSD 的经验**（下次省时间）：
+- OSD 约 5 秒自动关闭，`Input.Select` 发到自定义 dialog 常被
+  `ignoring action 999, because topmost modal dialog closing animation is running` 吞掉；
+- 想打开 1112，可临时把 `VideoOSD.xml` 两处 `<ondown>` 的 `ActivateWindow(1116)` 改成 1112，
+  重载皮肤后按下直达，**测完必须 `git checkout -- xml/VideoOSD.xml` 还原**；
+- 重载皮肤只能靠 `Settings.SetSettingValue lookandfeel.skin` 切走再切回，会弹「是否保留」对话框（窗口 10100）：
+  **按 Back 等于选「否」，皮肤会退回 Estuary**，必须 `Input.Left` 再 `Input.Select`。

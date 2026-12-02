@@ -89,6 +89,30 @@
 **推论**：能靠结构（只留一条路径 / 用 group 包住）解决的，就不要靠条件。
 详细案例见 `docs/skin-contracts.md` §4.1.1。
 
+## 3.7 Kodi 内建动作名别靠记忆（2026-12-02 定）
+
+皮肤 `<onclick>` 里写了不存在的动作名，Kodi **不弹错、不提示**，只在日志留一行，
+现象就是"按了没反应"，极难排查：
+
+```
+error: Keymapping error: no such action 'playlist.playposition(video,2)' defined
+```
+
+实例：`Playlist.PlayPosition` 从来就不存在（官方只有 `Playlist.PlayOffset` /
+`Playlist.Clear` / `PlayMedia` / `QueueMedia`）。这行从上游同步带进来，藏了很久，
+三个播放列表窗口（1116 / 1112 / 1114）的确认键因此全是坏的。
+
+**规则**：
+
+1. 写不熟悉的动作前先查 <https://kodi.wiki/view/List_of_built-in_functions>，别凭印象拼。
+2. 播放列表定位**只有相对偏移**：`Playlist.PlayOffset(video,N)` 的 N 是"相对当前播放项的偏移"，
+   不是绝对位置，也没有"跳到第 N 项"的内建动作。皮肤层做不到绝对跳转。
+3. 要"点哪播哪"只能用 `PlayMedia($INFO[ListItem.FilenameAndPath])`，
+   代价是**播放队列被重置为单项**，播完该项不再自动接下一项——改动时要在 changelog / README 写明。
+4. 改完实机按一次，并 `grep -i 'no such action' kodi.log` 确认没这条再收工。
+
+---
+
 ## 4. 改完必须同步到 Kodi
 
 ```bash
