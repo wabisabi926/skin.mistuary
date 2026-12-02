@@ -52,7 +52,10 @@
 						<param name="focused">true</param>
 					</include>
 				</focusedlayout>
-				<onclick condition="!ListItem.IsPlaying">Playlist.PlayPosition(video,$INFO[ListItem.Property(playlistposition)])</onclick>
+				<!-- Kodi 没有"绝对跳转播放列表第 N 项"的内建动作：Playlist.PlayOffset 是相对当前项的偏移，
+				     Playlist.PlayPosition 在 Kodi 里根本不存在（日志会报 no such action）。
+				     这里改为按文件路径直接播放该项，代价是播放列表会被重置为单项。 -->
+				<onclick condition="!ListItem.IsPlaying">PlayMedia($INFO[ListItem.FilenameAndPath])</onclick>
 				<onclick>Dialog.Close(1116)</onclick>
 				<onclick>Dialog.Close(videoosd)</onclick>
 				<content browse="never">playlistvideo://?reload=$INFO[Playlist.Position(video)]</content>

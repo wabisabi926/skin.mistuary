@@ -94,8 +94,8 @@
           <orientation>horizontal</orientation>
           <onup>87</onup>
           <ondown condition="Integer.IsGreater(Playlist.Length(video),1) + !VideoPlayer.Content(livetv)">ActivateWindow(1116)</ondown>
-          <ondown condition="!Integer.IsGreater(Playlist.Length(video),1) | VideoPlayer.Content(livetv)">noop</ondown>
-          <onleft>87</onleft>
+          <ondown>noop</ondown>
+          <onleft>70048</onleft>
           <onright>70042</onright>
 					<control type="radiobutton" id="600">
 						<include content="NaraVideoOSDButton">
@@ -151,9 +151,10 @@
           <orientation>horizontal</orientation>
           <onup>87</onup>
           <ondown condition="Integer.IsGreater(Playlist.Length(video),1) + !VideoPlayer.Content(livetv)">ActivateWindow(1116)</ondown>
-          <ondown condition="!Integer.IsGreater(Playlist.Length(video),1) | VideoPlayer.Content(livetv)">noop</ondown>
-          <onleft>603</onleft>
-          <onright>70042</onright>
+          <ondown>noop</ondown>
+          <onleft>70043</onleft>
+          <onright condition="Player.HasSceneMarkers | Player.ChapterCount | Integer.IsGreater(Playlist.Length(video),1) | [Player.SeekEnabled + VideoPlayer.Content(livetv)]">600</onright>
+          <onright>602</onright>
 					<control type="radiobutton" id="70042">
 						<include content="NaraVideoOSDButton">
 							<param name="texture" value="osd/nara/playlist.png"/>
@@ -383,7 +384,7 @@
 				<control type="button" id="87">
 					<include>HiddenObject</include>
 					<oninfo condition="!VideoPlayer.Content(LiveTV)">ActivateWindow(playerprocessinfo)</oninfo>
-					<onup>200</onup>
+					<onup>noop</onup>
 					<ondown>200</ondown>
 					<onleft>StepBack</onleft>
 					<onright condition="!Player.Paused">StepForward</onright>
@@ -398,7 +399,7 @@
 					<textureslidernib />
 					<textureslidernibfocus />
 					<info>Player.Progress</info>
-					<onup>200</onup>
+					<onup>noop</onup>
 					<ondown>200</ondown>
 					<oninfo>ActivateWindow(playerprocessinfo)</oninfo>
 					<action>seek</action>
@@ -413,7 +414,7 @@
 					<textureslidernib />
 					<textureslidernibfocus />
 					<info>PVR.TimeshiftProgressPlayPos</info>
-					<onup>200</onup>
+					<onup>noop</onup>
 					<ondown>200</ondown>
 					<action>pvr.seek</action>
 					<visible>VideoPlayer.Content(LiveTV)</visible>
