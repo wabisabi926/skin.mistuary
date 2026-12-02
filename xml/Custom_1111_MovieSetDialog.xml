@@ -107,10 +107,10 @@
 							     border remains 2 px wide, with 1 px outside the poster and 1 px
 							     overlapping it; the enlarged quad adds a 12 px outer glow. -->
 							<control type="image">
-								<left>11.200000</left>
-								<top>3.200000</top>
-								<width>237.600000</width>
-								<height>345.600000</height>
+								<left>11</left>
+								<top>-1</top>
+								<width>238</width>
+								<height>342</height>
 								<aspectratio>stretch</aspectratio>
 								<texture colordiffuse="focus_media">shapes/ring_card_238x346_r12.png</texture>
 								<include>Animation_FocusTextureFade</include>
