@@ -2,6 +2,7 @@
 
 # 本地工具与缓存
 .workbuddy-ai/
+.workbuddy/
 __pycache__/
 *.pyc
 
