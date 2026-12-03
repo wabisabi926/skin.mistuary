@@ -73,8 +73,9 @@ helper **0.6.3 已发布**（`v0.6.3` Release），中文文案校对；皮肤 i
 本节不钉 hash 和提交数，具体以 `git status` / `git log origin/main..HEAD` 为准。
 `Textures.xbt` **893 张 / 9.0 MB**，单测 **179 项全过**、`audit_skin.py --strict` 0 问题。
 
-> **未合并的本地分支**：`backup/keyboard-nov13`（2026-11-13 的系统键盘 T9 尺寸重写，
-> 远程已用另一套表达式方案取代，见 §8.19）。**别默认把它当待合并工作**。
+> **`backup/keyboard-nov13` 已归档**（2026-12-03）：分支删了，提交留在本地 tag
+> `archive/keyboard-nov13-20261113`（`00238e3`）。2026-11-13 的系统键盘 T9 尺寸重写，
+> 远程已用另一套表达式方案取代（见 §8.19），**别默认把它当待合并工作**。归档 tag 只在本地。
 
 > 推送 / 工作区状态以 §8.1 的 `git status -sb` 为准，本文不钉提交号和领先数。
 
@@ -1604,6 +1605,15 @@ git status -sb              # 与远端的关系 + 工作区
 > **教训**：CI 失败后要重发**同版本**，走 `workflow_dispatch` + `force=true`。
 > **1.4.1 / 1.5.0**：两个 tag/Release 均已撤回；改动并入 **1.5.1** 一起发布。
 > 不存在「Release 已存在」的闸门问题。
+
+> **Omega 的 tag 曾指向 main（已修，2026-12-03）**：`softprops/action-gh-release` 不写
+> `target_commitish` 时会用**仓库默认分支（main）的 HEAD** 建 tag，所以 `v2.4.6-Omega`
+> 和 `v2.4.7-Omega` 的 tag 都指到了 main 的提交。**包内容一直是对的**（打包用本分支 checkout），
+> 只有 tag 的 ref 指错 —— 影响 `git checkout <tag>`，不影响用户装 zip。
+> 已在两分支的 `release.yml` 加 `target_commitish: ${{ github.sha }}`（`5329927` / `6730c7a`），
+> 并把 `v2.4.7-Omega` force 到 `031ded2`。`v2.4.6-Omega` 的历史 tag 没动。
+> **验包对不对**：下 zip 看 `addon.xml` —— Omega 版是 `xbmc.gui 5.17.0` 且有
+> `Variables_Kodi21.xml` / `Variables_Kodi22.xml`；main 版是 `5.18.0`、无拆分文件。
 
 ### 8.3 最近两天做过什么（免得重做）
 
