@@ -1115,8 +1115,9 @@
 					<visible>String.IsEqual(Window(home).Property(Home.Section),music)</visible>
 					<include>Visible_Fade</include>
 					<control type="grouplist" id="7001">
-						<!-- 内联 WidgetGroupListCommon 的属性（不参数化共享 include：它被电视页无参调用）。
-						     itemgap 40：三行完整、第4行出屏，用正常行距；三行(类别+最近播放+最近加入)完整，
+						<!-- 内联 grouplist 属性而不参数化共享 include：电影/电视剧页用的是另一套
+						     （HomeVideoFirstPageListCommon），音乐/电视页各自内联。
+						     itemgap 28：三行完整、第4行出屏，用正常行距；三行(类别+最近播放+最近加入)完整，
 						     第 4 行随机专辑标题落在 1080 外。 -->
 						<orientation>vertical</orientation>
 						<height>100%</height>
@@ -1225,14 +1226,46 @@
 					<visible>String.IsEqual(Window(home).Property(Home.Section),livetv)</visible>
 					<include>Visible_Fade</include>
 					<control type="grouplist" id="12001">
-						<include>WidgetGroupListCommon</include>
+						<!-- 电视分区与音乐页同一套行排版：内联 grouplist 属性、行距 28。
+						     原来用 -160 的负行距，是因为旧竖卡行把标题放在 top 80、面板 430，
+						     行本身自带大块空白。 -->
+						<orientation>vertical</orientation>
+						<height>100%</height>
+						<scrolltime tween="cubic" easing="out">500</scrolltime>
+						<itemgap>28</itemgap>
+						<defaultcontrol always="true">0</defaultcontrol>
+						<onup>9000</onup>
+						<ondown>20001</ondown>
+						<usecontrolcoords>true</usecontrolcoords>
 						<pagecontrol>12010</pagecontrol>
 						<include content="WidgetListCategories" condition="System.HasPVRAddon + !Skin.HasSetting(home_no_tv_categories_widget)">
 							<param name="content_path" value="pvr://tv/"/>
 							<param name="widget_header" value="$LOCALIZE[31148]"/>
 							<param name="list_id" value="12900"/>
+							<!-- 类别行尺寸整套抄音乐页：卡 200×116 / 槽 262 / 面板 130 -->
+							<param name="header_top" value="0"/>
+							<param name="header_height" value="30"/>
+							<param name="panel_top" value="6"/>
+							<param name="panel_height" value="130"/>
+							<param name="item_height" value="130"/>
+							<param name="item_top" value="0"/>
+							<param name="item_width" value="262"/>
+							<param name="card_width" value="200"/>
+							<param name="card_height" value="116"/>
+							<param name="card_mask" value="shapes/mask_200x116_r9.png"/>
+							<param name="icon_width" value="145"/>
+							<param name="icon_height" value="77"/>
+							<param name="icon_left" value="47"/>
+							<param name="icon_centertop" value="40"/>
+							<param name="label_left" value="33"/>
+							<param name="label_width" value="174"/>
+							<param name="label_font" value="font22"/>
+							<param name="label_top" value="66"/>
+							<param name="label_height" value="42"/>
+							<param name="label_top_alt" value="98"/>
+							<param name="zoom_center" value="165,50"/>
 						</include>
-						<include content="WidgetListPVR" condition="System.HasPVRAddon + !Skin.HasSetting(home_no_tv_recentlyplayed_widget)">
+						<include content="WidgetListPVRSquare" condition="System.HasPVRAddon + !Skin.HasSetting(home_no_tv_recentlyplayed_widget)">
 							<param name="content_path" value="pvr://channels/tv/*?view=lastplayed"/>
 							<param name="sortby" value="lastplayed"/>
 							<param name="sortorder" value="descending"/>
@@ -1242,7 +1275,16 @@
 							<param name="list_id" value="12200"/>
 							<param name="info_update" value="5000"/>
 						</include>
-						<include content="WidgetListPVR" condition="System.HasPVRAddon + !Skin.HasSetting(home_no_tv_recentrecordings_widget)">
+						<include content="WidgetListPVRSquare" condition="System.HasPVRAddon + !Skin.HasSetting(home_no_tv_channelgroups_widget)">
+							<param name="content_path" value="pvr://channels/tv"/>
+							<param name="widget_header" value="$LOCALIZE[19173]"/>
+							<param name="widget_target" value="tvguide"/>
+							<param name="list_id" value="12500"/>
+							<param name="item_treshold" value="1"/>
+							<!-- 频道组没有第二行信息 -->
+							<param name="show_label2" value="false"/>
+						</include>
+						<include content="WidgetListPVRSquare" condition="System.HasPVRAddon + !Skin.HasSetting(home_no_tv_recentrecordings_widget)">
 							<param name="content_path" value="pvr://recordings/tv/active?view=flat"/>
 							<param name="sortby" value="date"/>
 							<param name="sortorder" value="descending"/>
@@ -1250,10 +1292,10 @@
 							<param name="widget_target" value="tvrecordings"/>
 							<param name="item_limit" value="20"/>
 							<param name="list_id" value="12300"/>
-							<param name="label" value="$INFO[ListItem.Title]$INFO[ListItem.Date, (,)]"/>
-							<param name="label2" value="$VAR[SeasonEpisodeAndNameLabel]"/>
+							<param name="label" value="$INFO[ListItem.Label]"/>
+							<param name="label2" value="$INFO[ListItem.Date]"/>
 						</include>
-						<include content="WidgetListPVR" condition="System.HasPVRAddon + !Skin.HasSetting(home_no_tv_timers_widget)">
+						<include content="WidgetListPVRSquare" condition="System.HasPVRAddon + !Skin.HasSetting(home_no_tv_timers_widget)">
 							<param name="content_path" value="pvr://timers/tv/timers/?view=hidedisabled"/>
 							<param name="sortorder" value="ascending"/>
 							<param name="sortby" value="date"/>
@@ -1261,34 +1303,17 @@
 							<param name="widget_target" value="tvtimers"/>
 							<param name="item_limit" value="20"/>
 							<param name="list_id" value="12400"/>
-							<param name="label" value="$INFO[ListItem.Title]$INFO[ListItem.Date, (,)]"/>
-							<param name="label2" value="$VAR[SeasonEpisodeAndNameLabel]"/>
+							<param name="label" value="$INFO[ListItem.Label]"/>
+							<param name="label2" value="$INFO[ListItem.Date]"/>
 						</include>
-						<include content="WidgetListPVR" condition="System.HasPVRAddon + !Skin.HasSetting(home_no_tv_channelgroups_widget)">
-							<param name="content_path" value="pvr://channels/tv"/>
-							<param name="widget_header" value="$LOCALIZE[19173]"/>
-							<param name="widget_target" value="tvguide"/>
-							<param name="list_id" value="12500"/>
-							<param name="item_treshold" value="1"/>
-						</include>
-						<include content="WidgetListPVR" condition="System.HasPVRAddon + !Skin.HasSetting(home_no_tv_savedsearches_widget)">
+						<include content="WidgetListPVRSquare" condition="System.HasPVRAddon + !Skin.HasSetting(home_no_tv_savedsearches_widget)">
 							<param name="content_path" value="pvr://search/tv/savedsearches"/>
 							<param name="sortorder" value="descending"/>
 							<param name="sortby" value="date"/>
 							<param name="widget_header" value="$LOCALIZE[19337]"/>
 							<param name="widget_target" value="tvsearch"/>
 							<param name="list_id" value="12600"/>
-						</include>
-						<include content="WidgetListPVR" condition="System.HasPVRAddon + !Skin.HasSetting(home_no_tv_recentlyaddedchannels_widget)">
-							<param name="content_path" value="pvr://channels/tv/*?view=dateadded"/>
-							<param name="sortby" value="dateadded"/>
-							<param name="sortorder" value="descending"/>
-							<param name="widget_header" value="$LOCALIZE[855]"/>
-							<param name="widget_target" value="tvchannels"/>
-							<param name="item_limit" value="20"/>
-							<param name="list_id" value="12700"/>
-							<param name="info_update" value="5000"/>
-							<param name="label2" value="$INFO[ListItem.DateAdded]"/>
+							<param name="show_label2" value="false"/>
 						</include>
 					</control>
 					<include content="ImageWidget" condition="!System.HasPVRAddon">

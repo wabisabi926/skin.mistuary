@@ -55,16 +55,6 @@
 			</control>
 		</definition>
 	</include>
-	<include name="WidgetGroupListCommon">
-		<orientation>vertical</orientation>
-		<height>100%</height>
-		<scrolltime tween="cubic" easing="out">500</scrolltime>
-		<itemgap>-160</itemgap>
-		<defaultcontrol always="true">0</defaultcontrol>
-		<onup>9000</onup>
-		<ondown>20001</ondown>
-		<usecontrolcoords>true</usecontrolcoords>
-	</include>
 	<include name="HomeVideoGroupListCommon">
 		<orientation>vertical</orientation>
 		<!-- Resolve page heights before the list's content has loaded. -->
@@ -1006,6 +996,92 @@
 			</control>
 		</definition>
 	</include>
+	<include name="HomeWidgetPVRCard">
+		<param name="label">$INFO[ListItem.Label]</param>
+		<param name="label2">$INFO[ListItem.Title]</param>
+		<param name="show_label2">true</param>
+		<param name="focused">false</param>
+		<param name="textcolor">text_primary</param>
+		<param name="subtextcolor">text_secondary</param>
+		<definition>
+			<!-- 与 HomeWidgetAlbumCard 同尺寸（222×222 + 两行文字），区别只在封面：
+			     频道是透明 logo、录制是 16:9 剧照，都不是方图，所以 keep 居中不裁切，
+			     下面垫一层玻璃底板让 logo 在页面背景上读得出来（音乐封面铺满整块，不需要底板）。 -->
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>222</width>
+				<height>222</height>
+				<texture colordiffuse="$VAR[NaraGlassPageTintVar]" border="12">shapes/round12.png</texture>
+			</control>
+			<control type="image">
+				<left>16</left>
+				<top>16</top>
+				<width>190</width>
+				<height>190</height>
+				<texture>$VAR[NaraPVRCardThumbVar]</texture>
+				<aspectratio>keep</aspectratio>
+			</control>
+			<control type="image">
+				<left>178</left>
+				<top>14</top>
+				<width>32</width>
+				<height>32</height>
+				<texture colordiffuse="$VAR[StatusIconColorVar]">$VAR[ItemStatusIconVar]</texture>
+			</control>
+			<!-- 当前节目 / 回看进度：贴着底板下沿，左右各让 20px 避开圆角 -->
+			<control type="progress">
+				<left>20</left>
+				<top>216</top>
+				<width>182</width>
+				<height>2</height>
+				<texturebg></texturebg>
+				<midtexture colordiffuse="progress_playback" border="3">progress/texturebg_alt_white.png</midtexture>
+				<info>ListItem.Progress</info>
+				<visible>!Integer.IsEqual(ListItem.Progress,0)</visible>
+			</control>
+			<control type="progress">
+				<left>20</left>
+				<top>216</top>
+				<width>182</width>
+				<height>2</height>
+				<texturebg></texturebg>
+				<midtexture colordiffuse="progress_playback" border="3">progress/texturebg_alt_white.png</midtexture>
+				<info>ListItem.PercentPlayed</info>
+				<visible>!Integer.IsEqual(ListItem.PercentPlayed,0)</visible>
+			</control>
+			<control type="label">
+				<left>0</left>
+				<top>228</top>
+				<width>222</width>
+				<label>$PARAM[label]</label>
+				<font>font20_title</font>
+				<textcolor>$PARAM[textcolor]</textcolor>
+				<scroll>$PARAM[focused]</scroll>
+				<align>center</align>
+			</control>
+			<control type="label">
+				<left>0</left>
+				<top>260</top>
+				<width>222</width>
+				<label>$PARAM[label2]</label>
+				<font>font10</font>
+				<textcolor>$PARAM[subtextcolor]</textcolor>
+				<scroll>$PARAM[focused]</scroll>
+				<align>center</align>
+				<visible>$PARAM[show_label2]</visible>
+			</control>
+			<control type="image">
+				<left>-1</left>
+				<top>-1</top>
+				<width>224</width>
+				<height>224</height>
+				<texture colordiffuse="focus_media">shapes/ring_card_224x224_r10.png</texture>
+				<visible>$PARAM[focused]</visible>
+				<include condition="$PARAM[focused]">Animation_FocusTextureFade</include>
+			</control>
+		</definition>
+	</include>
 	<include name="WidgetListSquare">
 		<param name="sub_label">$INFO[ListItem.Label]</param>
 		<param name="sortby"></param>
@@ -1481,11 +1557,14 @@
 			</item>
 		</content>
 	</include>
-	<include name="WidgetListPVR">
+	<!-- 首页电视分区的行：几何完全对齐音乐页的 WidgetListSquare
+	     （标题 0/36、面板 top 6 高 290、槽 258×290、卡 222×222），
+	     所以两页的行距、每页可见行数一致。 -->
+	<include name="WidgetListPVRSquare">
 		<param name="item_treshold">0</param>
-		<param name="icon">$VAR[NaraImgIconOrTvShows]</param>
 		<param name="label">$INFO[ListItem.Label]</param>
 		<param name="label2">$INFO[ListItem.Title]</param>
+		<param name="show_label2">true</param>
 		<param name="info_update">0</param>
 		<param name="browse_mode">auto</param>
 		<definition>
@@ -1493,203 +1572,51 @@
 				<param name="label">$PARAM[widget_header]</param>
 				<param name="list_id" value="$PARAM[list_id]"/>
 				<param name="item_treshold" value="$PARAM[item_treshold]"/>
+				<param name="top" value="0"/>
+				<param name="height" value="36"/>
 			</include>
 			<include content="BusyListSpinner">
 				<param name="list_id" value="$PARAM[list_id]"/>
-				<param name="posy" value="200"/>
+				<param name="posy" value="220"/>
 			</include>
 			<control type="panel" id="$PARAM[list_id]">
-				<left>0</left>
-				<top>120</top>
-				<right>0</right>
-				<height>430</height>
+				<left>70</left>
+				<top>6</top>
+				<right>70</right>
+				<height>290</height>
 				<include content="WidgetListCommon">
 					<param name="list_id" value="$PARAM[list_id]"/>
 				</include>
 				<visible>Integer.IsGreater(Container($PARAM[list_id]).NumItems,$PARAM[item_treshold]) | [Container($PARAM[list_id]).IsUpdating + Integer.IsEqual(Container($PARAM[list_id]).NumItems,0)]</visible>
-				<itemlayout width="310" height="500" infoupdate="$PARAM[info_update]">
+				<itemlayout width="258" height="290" infoupdate="$PARAM[info_update]">
 					<control type="group">
-						<left>60</left>
-						<control type="image">
-							<width>319</width>
-							<height>340</height>
-							<texture>dialogs/dialog-bg-nobo.png</texture>
-							<bordertexture border="21" infill="false">overlays/shadow.png</bordertexture>
-							<bordersize>20</bordersize>
-						</control>
-						<control type="image">
-							<top>43</top>
-							<left>38</left>
-							<width>245</width>
-							<height>190</height>
-							<texture>$PARAM[icon]</texture>
-							<aspectratio>keep</aspectratio>
-						</control>
-						<control type="group">
-							<visible>!String.IsEqual(ListItem.Property(node.type),target_folder)</visible>
-							<control type="label">
-								<left>42</left>
-								<top>247</top>
-								<width>245</width>
-								<height>70</height>
-								<label>$PARAM[label]</label>
-								<font>font12</font>
-								<align>center</align>
-								<aligny>top</aligny>
-							</control>
-							<control type="label">
-								<left>42</left>
-								<top>277</top>
-								<width>245</width>
-								<height>65</height>
-								<label>$PARAM[label2]</label>
-								<font>font12</font>
-								<align>center</align>
-								<aligny>top</aligny>
-							</control>
-						</control>
-						<control type="label">
-							<left>42</left>
-							<top>247</top>
-							<width>245</width>
-							<height>70</height>
-							<visible>String.IsEqual(ListItem.Property(node.type),target_folder)</visible>
-							<label>$INFO[ListItem.Label]</label>
-							<font>font12</font>
-							<align>center</align>
-							<aligny>top</aligny>
-						</control>
-						<control type="image">
-							<left>260</left>
-							<top>30</top>
-							<width>32</width>
-							<height>32</height>
-							<texture colordiffuse="$VAR[StatusIconColorVar]">$VAR[ItemStatusIconVar]</texture>
-						</control>
-						<control type="progress">
-							<left>20</left>
-							<top>300</top>
-							<width>280</width>
-							<height>1</height>
-							<texturebg></texturebg>
-							<midtexture colordiffuse="progress_playback" border="3">progress/texturebg_alt_white.png</midtexture>
-							<info>ListItem.PercentPlayed</info>
-							<visible>!Integer.IsEqual(ListItem.PercentPlayed,0)</visible>
-						</control>
-						<control type="progress">
-							<left>20</left>
-							<top>300</top>
-							<width>280</width>
-							<height>1</height>
-							<texturebg></texturebg>
-							<midtexture colordiffuse="progress_playback" border="3">progress/texturebg_alt_white.png</midtexture>
-							<info>ListItem.Progress</info>
-							<visible>!Integer.IsEqual(ListItem.Progress,0)</visible>
-						</control>
+						<left>8</left>
+						<top>0</top>
+						<include content="HomeWidgetPVRCard">
+							<param name="label" value="$PARAM[label]"/>
+							<param name="label2" value="$PARAM[label2]"/>
+							<param name="show_label2" value="$PARAM[show_label2]"/>
+							<param name="focused" value="false"/>
+						</include>
 					</control>
 				</itemlayout>
-				<focusedlayout width="310" height="500" infoupdate="$PARAM[info_update]">
+				<focusedlayout width="258" height="290" infoupdate="$PARAM[info_update]">
 					<control type="group">
 						<depth>DepthContentPopout</depth>
-						<left>60</left>
+						<left>8</left>
+						<top>0</top>
 						<animation type="Focus">
-							<effect type="zoom" start="100" end="110" time="200" tween="sine" easing="inout" center="240,100" />
+							<effect type="zoom" start="100" end="106" time="200" tween="sine" easing="inout" center="111,140" />
 						</animation>
 						<animation type="Unfocus">
-							<effect type="zoom" start="110" end="100" time="200" tween="sine" easing="inout" center="240,100" />
+							<effect type="zoom" start="106" end="100" time="200" tween="sine" easing="inout" center="111,140" />
 						</animation>
-						<control type="image">
-							<width>319</width>
-							<height>340</height>
-							<texture>dialogs/dialog-bg-nobo.png</texture>
-							<bordertexture border="21" infill="false">overlays/shadow.png</bordertexture>
-							<bordersize>20</bordersize>
-						</control>
-						<control type="image">
-							<width>319</width>
-							<height>340</height>
-							<texture colordiffuse="focus_card_surface" border="12">shapes/round12.png</texture>
-							<bordersize>20</bordersize>
-							<include>Animation_FocusTextureFade</include>
-						</control>
-						<control type="image">
-							<top>43</top>
-							<left>38</left>
-							<width>245</width>
-							<height>190</height>
-							<texture>$PARAM[icon]</texture>
-							<aspectratio>keep</aspectratio>
-						</control>
-						<control type="group">
-							<visible>!String.IsEqual(ListItem.Property(node.type),target_folder)</visible>
-							<control type="label">
-								<left>42</left>
-								<top>247</top>
-								<width>245</width>
-								<height>70</height>
-								<label>$PARAM[label]</label>
-								<font>font12</font>
-								<textcolor>focus_card_foreground</textcolor>
-								<selectedcolor>focus_card_foreground</selectedcolor>
-								<align>center</align>
-								<scroll>true</scroll>
-								<aligny>top</aligny>
-							</control>
-							<control type="label">
-								<left>42</left>
-								<top>277</top>
-								<width>245</width>
-								<height>65</height>
-								<label>$PARAM[label2]</label>
-								<font>font12</font>
-								<textcolor>focus_card_foreground_muted</textcolor>
-								<selectedcolor>focus_card_foreground_muted</selectedcolor>
-								<align>center</align>
-								<scroll>true</scroll>
-								<aligny>top</aligny>
-							</control>
-						</control>
-						<control type="label">
-							<left>42</left>
-							<top>247</top>
-							<width>245</width>
-							<height>70</height>
-							<visible>String.IsEqual(ListItem.Property(node.type),target_folder)</visible>
-							<label>$INFO[ListItem.Label]</label>
-							<font>font12</font>
-							<textcolor>focus_card_foreground</textcolor>
-							<selectedcolor>focus_card_foreground</selectedcolor>
-							<align>center</align>
-							<scroll>true</scroll>
-							<aligny>top</aligny>
-						</control>
-						<control type="image">
-							<left>260</left>
-							<top>30</top>
-							<width>32</width>
-							<height>32</height>
-							<texture colordiffuse="$VAR[StatusIconColorVar]">$VAR[ItemStatusIconVar]</texture>
-						</control>
-						<control type="progress">
-							<left>20</left>
-							<top>300</top>
-							<width>280</width>
-							<height>1</height>
-							<texturebg></texturebg>
-							<midtexture colordiffuse="progress_playback" border="3">progress/texturebg_alt_white.png</midtexture>
-							<info>ListItem.PercentPlayed</info>
-							<visible>!Integer.IsEqual(ListItem.PercentPlayed,0)</visible>
-						</control>
-						<control type="progress">
-							<left>20</left>
-							<top>300</top>
-							<width>280</width>
-							<height>1</height>
-							<texturebg></texturebg>
-							<midtexture colordiffuse="progress_playback" border="3">progress/texturebg_alt_white.png</midtexture>
-							<info>ListItem.Progress</info>
-							<visible>!Integer.IsEqual(ListItem.Progress,0)</visible>
-						</control>
+						<include content="HomeWidgetPVRCard">
+							<param name="label" value="$PARAM[label]"/>
+							<param name="label2" value="$PARAM[label2]"/>
+							<param name="show_label2" value="$PARAM[show_label2]"/>
+							<param name="focused" value="true"/>
+						</include>
 					</control>
 				</focusedlayout>
 				<content sortby="$PARAM[sortby]" sortorder="$PARAM[sortorder]" target="$PARAM[widget_target]" limit="$PARAM[item_limit]" browse="$PARAM[browse_mode]">$PARAM[content_path]</content>

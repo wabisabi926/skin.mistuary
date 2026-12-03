@@ -540,12 +540,5 @@
 			<onclick>Skin.ToggleSetting(home_no_tv_savedsearches_widget)</onclick>
 			<selected>!Skin.HasSetting(home_no_tv_savedsearches_widget)</selected>
 		</control>
-		<control type="radiobutton" id="22107">
-			<textcolor>text_primary</textcolor>
-			<include>NaraSkinSettingButton</include>
-			<label>$LOCALIZE[855]</label>
-			<onclick>Skin.ToggleSetting(home_no_tv_recentlyaddedchannels_widget)</onclick>
-			<selected>!Skin.HasSetting(home_no_tv_recentlyaddedchannels_widget)</selected>
-		</control>
 	</include>
 </includes>
