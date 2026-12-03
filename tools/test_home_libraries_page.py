@@ -26,6 +26,7 @@ class HomeLibrariesPageTest(unittest.TestCase):
         cls.home = read("Home.xml")
         cls.includes = read("Includes_Home.xml")
         cls.variables = read("Variables.xml")
+        cls.settings_dialog = read("Includes_SettingsDialog.xml")
 
     def test_default_focus_is_home_tab(self):
         self.assertIn(
@@ -159,32 +160,73 @@ class HomeLibrariesPageTest(unittest.TestCase):
                       '<param name="card_width" value="200"/>',
                       '<param name="card_mask" value="shapes/mask_200x116_r9.png"/>'):
             self.assertIn(token, home)
-        # 音乐 grouplist 内联 itemgap 20（三行完整、第4行随机专辑出屏）；共享 include 默认仍 -160
+        # 音乐 grouplist 内联 itemgap 28（三行完整、第4行随机专辑出屏）；
+        # 影视页仍用 HomeVideoFirstPageListCommon 的 -160 负行距（大卡片自带空白）
         self.assertIn('<itemgap>-160</itemgap>', self.includes)
         music = self.home.split('<control type="grouplist" id="7001">', 1)[1]
         music = music.split('<pagecontrol>7010</pagecontrol>', 1)[0]
         self.assertIn('<itemgap>28</itemgap>', music)
 
+    def test_tv_section_matches_music_layout(self):
+        """首页电视分区与音乐页同一套行排版：grouplist 内联 itemgap 28、
+        类别行抄音乐尺寸、其余 5 行用方卡 WidgetListPVRSquare。"""
+        tv = self.home.split('<control type="grouplist" id="12001">', 1)[1]
+        tv = tv.split('<include content="ImageWidget"', 1)[0]
+        self.assertIn('<itemgap>28</itemgap>', tv)
+        self.assertNotIn('WidgetGroupListCommon', tv)
+        # 类别行传音乐页的卡片尺寸（原来走默认 276×160 / 面板 290）
+        self.assertIn('<param name="card_height" value="116"/>', tv)
+        self.assertIn('<param name="panel_height" value="130"/>', tv)
+        # 其余 5 行全部换成方卡
+        self.assertEqual(tv.count('<include content="WidgetListPVRSquare"'), 5)
+        self.assertNotIn('content="WidgetListPVR"', tv)
+        # 行顺序：类别 → 最近播放的频道 → 频道组 → 最近录制 → 定时器 → 保存的搜索
+        order = [12200, 12500, 12300, 12400, 12600]
+        positions = [tv.index('<param name="list_id" value="%d"/>' % i) for i in order]
+        self.assertEqual(positions, sorted(positions))
+
+    def test_tv_recently_added_row_is_gone(self):
+        """「最近添加的频道」已删：pvr://channels/tv/*?view=dateadded 在 iptvsimple
+        下永远返回 0 项（客户端不报频道添加时间），是死行；全部频道入口在
+        「类别 → 频道」和「频道组 → 全部频道」各有一个，不必再来一行。"""
+        self.assertNotIn('view=dateadded', self.home)
+        self.assertNotIn('home_no_tv_recentlyaddedchannels_widget', self.home)
+        self.assertNotIn('home_no_tv_recentlyaddedchannels_widget', self.settings_dialog)
+
+    def test_tv_card_keeps_logo_uncropped(self):
+        """频道 logo / 录制剧照都不是方图：卡片 keep 居中 + 玻璃底板，不能 scale 裁切。"""
+        card = self.includes.split('<include name="HomeWidgetPVRCard">', 1)[1]
+        card = card.split('<include name="WidgetListSquare">', 1)[0]
+        self.assertIn('<texture>$VAR[NaraPVRCardThumbVar]</texture>', card)
+        self.assertIn('<aspectratio>keep</aspectratio>', card)
+        self.assertNotIn('<aspectratio>scale</aspectratio>', card)
+        self.assertIn('shapes/round12.png', card)
+        # 回落链：ChannelLogo → 剧照 → Icon → DefaultTVShows
+        var = self.variables.split('<variable name="NaraPVRCardThumbVar">', 1)[1]
+        var = var.split('</variable>', 1)[0]
+        self.assertLess(var.index('ChannelLogo'), var.index('Art(thumb)'))
+        self.assertIn('<value>DefaultTVShows.png</value>', var)
+
     def test_video_tail_categories_match_music_spec(self):
-        """电影/电视剧页 tail 类型/类别行：卡片/图标/文字规格与音乐页 7900 一致。
+        """电影/电视剧页 tail 类型/类别行 + 电视页类别行：规格与音乐页 7900 一致。
         音乐页已实机验过：card 200×116、icon 145×77 @left47/centertop40、
         label 33/174/font22 @top66/h42；left 47/33 让图标与文字相对卡片正中。
         影视页仅 panel_top 保留 70（外层固定行高，
         与音乐页 grouplist 的 38px 布局偏移不同，照搬 6 会盖住标题）。
         """
         home = self.home
-        # 下列规格音乐页(1处) + 影视页(4处) = 5；panel_top 仅影视页 4（音乐页是 6）
+        # 下列规格音乐页(1处) + 影视页(4处) + 电视页(1处) = 6；panel_top 仅影视页 4（音乐页/电视页是 6）
         for token, n in (
                 ('<param name="panel_top" value="70"/>', 4),
-                ('<param name="panel_height" value="116"/>', 4),  # 影视页4（音乐页是130）
-                ('<param name="card_height" value="116"/>', 5),
-                ('<param name="card_mask" value="shapes/mask_200x116_r9.png"/>', 5),
-                ('<param name="icon_width" value="145"/>', 5),
-                ('<param name="icon_height" value="77"/>', 5),
-                ('<param name="icon_left" value="47"/>', 5),
-                ('<param name="label_left" value="33"/>', 5),
-                ('<param name="label_top" value="66"/>', 5),
-                ('<param name="icon_centertop" value="40"/>', 5),
+                ('<param name="panel_height" value="116"/>', 4),  # 影视页4（音乐页/电视页是130）
+                ('<param name="card_height" value="116"/>', 6),
+                ('<param name="card_mask" value="shapes/mask_200x116_r9.png"/>', 6),
+                ('<param name="icon_width" value="145"/>', 6),
+                ('<param name="icon_height" value="77"/>', 6),
+                ('<param name="icon_left" value="47"/>', 6),
+                ('<param name="label_left" value="33"/>', 6),
+                ('<param name="label_top" value="66"/>', 6),
+                ('<param name="icon_centertop" value="40"/>', 6),
                 ('<param name="top" value="570"/>', 2)):
             self.assertEqual(home.count(token), n, token)
 

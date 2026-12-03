@@ -71,7 +71,7 @@ helper **0.6.3 已发布**（`v0.6.3` Release），中文文案校对；皮肤 i
 （电影集面板聚焦环对齐海报、播放 OSD 左右成环与上下到头停住、播放列表抽屉确认键切集）；
 之后又递交了 1112 / 1114 两个列表对话框的同款修复，**尚未进包**，随下次升版本发布。
 本节不钉 hash 和提交数，具体以 `git status` / `git log origin/main..HEAD` 为准。
-`Textures.xbt` **893 张 / 9.0 MB**，单测 **176 项全过**、`audit_skin.py --strict` 0 问题。
+`Textures.xbt` **893 张 / 9.0 MB**，单测 **179 项全过**、`audit_skin.py --strict` 0 问题。
 
 > **未合并的本地分支**：`backup/keyboard-nov13`（2026-11-13 的系统键盘 T9 尺寸重写，
 > 远程已用另一套表达式方案取代，见 §8.19）。**别默认把它当待合并工作**。
@@ -1328,6 +1328,48 @@ Home 上 zoom 到 150%（133% / 120%），乘完正好 1920×1080，**稳态等�
 - 同一设置在皮肤和 helper 里的标签/帮助必须同一句（皮肤可省略前缀，如「按季补全」）；
 - 标点用全角，句末加句号；中英文之间留空格；「电影/电视剧」斜杠不加空格；
 - 不得在 XML 里硬编码中文（必须走 `$LOCALIZE`，参照 `DialogMusicInfo` 的 31855）。
+
+### 5.18 首页分区行：音乐与电视同一套几何（2026-12-03 定）
+
+首页三个内容分区的行容器来源不一样，改之前先认清：
+
+| 分区 | 行容器 | itemgap |
+|---|---|---|
+| 电影 / 电视剧 | `HomeVideoFirstPageListCommon` | `-160`（大卡片自带空白） |
+| 音乐（7001）/ 电视（12001） | 各自**内联** grouplist 属性，不共用 include | `28` |
+
+电视分区 6 行按音乐页的规格排：
+
+- 类别行 `WidgetListCategories` 传音乐尺寸（卡 `200×116`、槽 `262`、面板 `130`、
+  icon `145×77`、label `33/174/font22`、`zoom_center 165,50`），原来走默认 `276×160`/面板 290；
+- 其余 5 行统一 `WidgetListPVRSquare`（卡 `222×222`、槽 `258×290`、面板 `left/right 70` top 6 高 290）；
+- 行顺序：类别 → 最近播放的频道 → 电视频道组 → 最近录制 → 定时器 → 保存的搜索；
+- 可视高 930px，一页放得下「类别行 + 2 个方卡行」，第 3 个方卡行要滚。
+
+**空行不占位**：每行的 `visible` 是 `Container(N).NumItems > 阈值`，容器空就整行（连标题）
+不画，下面的行自动上提，行距仍是 28。所以「最近录制 / 定时器 / 保存的搜索」在没录过、
+没设过定时器的机器上看不到，录了就会自己冒出来。
+
+**电视卡为什么有底板、音乐卡没有**：音乐封面是方图，铺满整块就行；频道是透明
+`ChannelLogo`、录制是 16:9 剧照，都不是方图 —— 卡片用 `aspectratio keep` 居中不裁切，
+下面垫 `shapes/round12.png`（`border 12` + `$VAR[NaraGlassPageTintVar]`）让 logo 在页面背景上读得出来。
+
+封面回落走 `NaraPVRCardThumbVar`：`ChannelLogo` → `Art(thumb)` → `Icon` → `DefaultTVShows.png`。
+频道组、保存的搜索没有 logo，落最后一条。
+
+⚠️ 已删掉三个东西，别再加回来：
+
+- `WidgetGroupListCommon`（被两处内联取代）；
+- `WidgetListPVR`（319×340 竖卡，电视分区不再用；需要竖卡时从 git 历史取）；
+- **「最近添加的频道」这一行**（`list_id 12700` + 设置开关 `home_no_tv_recentlyaddedchannels_widget`）。
+  原因：`pvr://channels/tv/*?view=dateadded` 要 PVR 客户端上报「频道添加时间」，iptvsimple 不报，
+  这个视图**永远返回 0 项**（实测 `Container(12700).NumItems = 0`，数据库里 192 个频道的
+  `sDateTimeAdded` 是 Kodi 自己记的导入时间，不算数）。而且「全部频道」入口已经有了两个
+  （类别 → 频道、频道组 → 全部频道），第三遍没意义。对照：`view=lastplayed` 是有效的。
+
+**排查首页行「不出来」的固定顺序**（别先怀疑皮肤）：用 JSON-RPC 查容器项数最快 ——
+`XBMC.GetInfoLabels` 传 `Container(<list_id>).NumItems`，0 就是数据源没给东西，
+不是 `visible` 写错了。`Files.GetDirectory` 在 Kodi 22 这个 build 上一直报 `Invalid params`，别走那条路。
 
 ---
 

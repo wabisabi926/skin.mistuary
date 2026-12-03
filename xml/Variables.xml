@@ -1401,6 +1401,14 @@
 		<value condition="!String.IsEmpty(ListItem.Icon)">$INFO[ListItem.Icon]</value>
 		<value>DefaultVideo.png</value>
 	</variable>
+	<!-- 首页电视分区卡片封面：频道走 ChannelLogo（透明 logo，卡片用 keep 不裁切），
+	     录制/定时器走剧照；都没有时退 DefaultTVShows.png（频道组、保存的搜索落这条）。 -->
+	<variable name="NaraPVRCardThumbVar">
+		<value condition="!String.IsEmpty(ListItem.ChannelLogo)">$INFO[ListItem.ChannelLogo]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+		<value condition="!String.IsEmpty(ListItem.Icon)">$INFO[ListItem.Icon]</value>
+		<value>DefaultTVShows.png</value>
+	</variable>
 	<variable name="NaraImgListItemActualIconDefRating0">
 		<value condition="!String.IsEmpty(ListItem.ActualIcon)">$INFO[ListItem.ActualIcon,flags/starrating/rating,.png]</value>
 		<value>flags/starrating/rating0.png</value>
