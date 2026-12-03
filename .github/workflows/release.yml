@@ -231,6 +231,10 @@ jobs:
         uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
         with:
           tag_name: v${{ steps.meta.outputs.version }}${{ steps.meta.outputs.suffix }}
+          # 必须显式指定：不写的话 action 会用仓库默认分支（main）的 HEAD 建 tag，
+          # 于是 Omega 分支发出来的 v2.4.x-Omega 会指到 main 的提交（包内容是对的，
+          # 因为打包用的是本分支 checkout，但 tag 指错会让 git checkout <tag> 拿到 main 的代码）。
+          target_commitish: ${{ github.sha }}
           name: ${{ steps.meta.outputs.name }} ${{ steps.meta.outputs.version }}${{ steps.meta.outputs.name_suffix }}
           # 正文取自 changelog.txt 的对应段落
           body_path: build/RELEASE_NOTES.md
