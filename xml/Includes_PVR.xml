@@ -110,8 +110,12 @@
 		<param name="info_update">0</param>
 		<param name="focus_textcolor">focus_foreground</param>
 		<param name="focus_surface">focus_surface</param>
+		<param name="item_height">93</param>
 		<definition>
-			<itemlayout height="100" infoupdate="$PARAM[info_update]">
+			<!-- 行高 93：频道页 list 可视高 = 1080 - top(70) - bottom(80) = 930，
+			     930 / 93 = 整 10 行。原来 100 → 930/100 = 9.3 行，最后一行被截一半。
+			     itemlayout 与 focusedlayout 必须一起改，只改一边必然错位。 -->
+			<itemlayout height="$PARAM[item_height]" infoupdate="$PARAM[info_update]">
 				<control type="progress">
 					<left>20</left>
 					<top>66</top>
@@ -134,11 +138,13 @@
 					<param name="label4" value="[COLOR grey]$INFO[ListItem.Comment][/COLOR]" />
 				</include>
 			</itemlayout>
-			<focusedlayout height="100" infoupdate="$PARAM[info_update]">
+			<focusedlayout height="$PARAM[item_height]" infoupdate="$PARAM[info_update]">
 				<control type="image">
-					<left>0</left>
+					<!-- 选中条两端内缩，右端留出滚动条空隙。
+					     文字最左 x=29（频道号居中）、最右图标 right=20，均在底板内。 -->
+					<left>14</left>
 					<top>0</top>
-					<right>0</right>
+					<right>40</right>
 					<animation effect="fade" start="100" end="0" time="0">UnFocus</animation>
 					<texture colordiffuse="$PARAM[focus_surface]" border="14">shapes/round14.png</texture>
 					<visible>Control.HasFocus($PARAM[list_id])</visible>
@@ -613,7 +619,11 @@
 				<left>0</left>
 				<top>$PARAM[control_top]</top>
 				<right>20</right>
-				<bottom>333</bottom>
+				<!-- 8 整行：可视高 = 45（时间刻度）+ 62×8 = 541；
+				     绝对 top = 110 + 62 = 172，故 bottom = 1080 - 172 - 541 = 367。
+				     原来 333 给 575px，扣掉刻度剩 530 = 62×8 + 34px，
+				     最后一行只露 34px 的一条缝（截图里那个"过小"的横条）。 -->
+				<bottom>367</bottom>
 				<orientation>$PARAM[control_orientation]</orientation>
 				<pagecontrol>60</pagecontrol>
 				<scrolltime tween="quadratic" easing="out">300</scrolltime>
@@ -669,6 +679,9 @@
 					</control>
 				</channellayout>
 				<focusedchannellayout height="62" width="$PARAM[channel_width]">
+					<!-- 左侧频道名列是深色底（白色选择条只画在右边节目区），
+					     文字固定浅色；不能用 $PARAM[focus_textcolor]，
+					     焦点移到导航条时会切成深色、深底深字看不见。 -->
 					<control type="label">
 						<left>2</left>
 						<top>-2</top>
@@ -676,7 +689,7 @@
 						<height>60</height>
 						<font>font32_title</font>
 						<label>$INFO[ListItem.ChannelNumberLabel]</label>
-						<textcolor>$PARAM[focus_textcolor]</textcolor>
+						<textcolor>text_primary</textcolor>
 						<align>center</align>
 						<aligny>center</aligny>
 					</control>
@@ -686,7 +699,7 @@
 						<height>60</height>
 						<font>font13</font>
 						<label>$INFO[ListItem.ChannelName]</label>
-						<textcolor>$PARAM[focus_textcolor]</textcolor>
+						<textcolor>text_primary</textcolor>
 						<aligny>center</aligny>
 						<textoffsetx>10</textoffsetx>
 						<scroll>true</scroll>
@@ -705,6 +718,8 @@
 						<aligny>center</aligny>
 						<font>font13</font>
 						<label>$INFO[ListItem.Label]</label>
+						<!-- 非聚焦节目条必须显式给浅色，否则落在灰底上看不见 -->
+						<textcolor>text_primary</textcolor>
 					</control>
 					<control type="image">
 						<visible>ListItem.IsNew | ListItem.IsPremiere | ListItem.IsFinale | ListItem.IsLive</visible>
@@ -779,7 +794,8 @@
 				<right>0</right>
 				<top>$PARAM[scrollbar_top]</top>
 				<width>12</width>
-				<bottom>340</bottom>
+				<!-- 与 EpgGrid 的 bottom 对齐（原 340 是配合旧 bottom 333） -->
+				<bottom>367</bottom>
 				<onleft>10</onleft>
 				<onright>10</onright>
 				<orientation>vertical</orientation>

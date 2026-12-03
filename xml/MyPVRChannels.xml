@@ -99,9 +99,11 @@
 					</itemlayout>
 					<focusedlayout height="70" infoupdate="5000">
 						<control type="image">
-							<left>0</left>
+							<!-- 与 list 50（PVRListItemLayouts）的选中条一致：左右内缩、
+							     右端留出滚动条空隙，两端不贴边。 -->
+							<left>14</left>
 							<top>0</top>
-							<right>0</right>
+							<right>40</right>
 							<height>70</height>
 							<texture colordiffuse="focus_surface" border="14">shapes/round14.png</texture>
 							<visible>Control.HasFocus(51)</visible>
