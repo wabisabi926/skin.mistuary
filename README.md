@@ -10,7 +10,7 @@
 
 | 组件 | 当前版本 |
 |---|---|
-| Mistuary 皮肤 | 2.4.6 |
+| Mistuary 皮肤 | 2.4.7 |
 | Mistuary Helper | 0.6.3 |
 
 ---
