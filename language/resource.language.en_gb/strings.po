@@ -1397,8 +1397,8 @@ msgid "Show Douban rating"
 msgstr "Show Douban rating"
 
 msgctxt "#31784"
-msgid "Shows the Douban rating pill on the home screen, in library views and on the info page; off shows only the main rating. On by default."
-msgstr "Shows the Douban rating pill on the home screen, in library views and on the info page; off shows only the main rating. On by default."
+msgid "Shows the Douban rating pill on the home screen, library views and the info page; off shows only the main rating. On by default."
+msgstr "Shows the Douban rating pill on the home screen, library views and the info page; off shows only the main rating. On by default."
 
 msgctxt "#31785"
 msgid "Enabled"

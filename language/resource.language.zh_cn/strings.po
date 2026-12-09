@@ -1176,8 +1176,8 @@ msgid "Show Douban rating"
 msgstr "显示豆瓣评分"
 
 msgctxt "#31784"
-msgid "Shows the Douban rating pill on the home screen, in library views and on the info page; off shows only the main rating. On by default."
-msgstr "开启后首页、媒体库与详情页在主评分之外追加豆瓣胶囊；关闭后仅显示主评分。默认开启。"
+msgid "Shows the Douban rating pill on the home screen, library views and the info page; off shows only the main rating. On by default."
+msgstr "首页、媒体库和详情页追加豆瓣胶囊；关闭后仅显示主评分。默认开启。"
 
 msgctxt "#31785"
 msgid "Enabled"
