@@ -296,6 +296,8 @@
 	     原来 24px 的宽度会把档位截成 "…"。
 	     图标本体不做 colordiffuse 染色 —— 彩色版必须保住原色。 -->
 	<include name="NaraTechnicalIconPill">
+		<!-- 2026-12-09：左右各收 4px —— 图标 left 12→8、档位文字 left 64→60、
+		     胶囊宽度 72→64（DV 三档 100/120/144→92/112/136）。图标到档位文字仍是 4px。 -->
 		<param name="flag_visible">true</param>
 		<param name="icon"></param>
 		<param name="detail"></param>
@@ -303,7 +305,7 @@
 		     detail 可能是 $MAP[...]，展开后条件里出现 [，会让条件解析失败。 -->
 		<param name="detail_visible">false</param>
 		<param name="detail_width">44</param>
-		<param name="width">72</param>
+		<param name="width">64</param>
 		<definition>
 			<control type="group">
 				<width>$PARAM[width]</width>
@@ -315,7 +317,7 @@
 					<texture border="4" colordiffuse="4D000000">shapes/round4.png</texture>
 				</control>
 				<control type="image">
-					<left>12</left>
+					<left>8</left>
 					<top>4</top>
 					<width>48</width>
 					<height>28</height>
@@ -325,7 +327,7 @@
 					<texture>techflags/color/$PARAM[icon].png</texture>
 				</control>
 				<control type="label">
-					<left>64</left>
+					<left>60</left>
 					<top>0</top>
 					<width>$PARAM[detail_width]</width>
 					<height>36</height>
@@ -348,7 +350,7 @@
 		<param name="detail"></param>
 		<param name="detail_visible">false</param>
 		<param name="detail_width">44</param>
-		<param name="width">72</param>
+		<param name="width">64</param>
 		<definition>
 			<!-- 只有图标胶囊一条路径 —— 原来「有图标走图标 / 否则走文字」是两条互补条件，
 			     条件求值一出问题 Kodi 就两边都判 true，同一格里画出图标版 + 文字版。
@@ -371,18 +373,18 @@
 	<include name="NaraTechnicalHdrPill">
 		<param name="visible">true</param>
 		<definition>
-			<!-- 带档位分三档，宽度按实测字宽定，避免胶囊里空一大块：
-			     ① P4~P9（2 字符，22px）      小字 24，胶囊 100
-			     ② P10 / P8.1 / P8.2 / P8.4   小字 44，胶囊 120（40px 是 "P8.4"）
-			     ③ P7 FEL / P7 MEL（59~64px） 小字 68，胶囊 144
-			     未知档位落到②（宁可留白也不截断）。 -->
+		<!-- 带档位分三档，宽度按实测字宽定，避免胶囊里空一大块（2026-12-09 左右各收 4px）：
+		     ① P4~P9（2 字符，22px）      小字 24，胶囊 92
+		     ② P10 / P8.1 / P8.2 / P8.4   小字 44，胶囊 112（40px 是 "P8.4"）
+		     ③ P7 FEL / P7 MEL（59~64px） 小字 68，胶囊 136
+		     未知档位落到②（宁可留白也不截断）。 -->
 			<include content="NaraTechnicalFlag">
 				<param name="visible" value="$PARAM[visible] + !String.IsEmpty($PARAM[hdr_type]) + String.IsEqual($PARAM[hdr_type],dolbyvision) + [String.IsEqual($PARAM[hdr_detail],&quot;4&quot;) | String.IsEqual($PARAM[hdr_detail],&quot;5&quot;) | String.IsEqual($PARAM[hdr_detail],&quot;6&quot;) | String.IsEqual($PARAM[hdr_detail],&quot;7&quot;) | String.IsEqual($PARAM[hdr_detail],&quot;8&quot;) | String.IsEqual($PARAM[hdr_detail],&quot;9&quot;)]" />
 				<param name="icon" value="$MAP[NaraTechnicalHdrIconMap,$PARAM[hdr_type]]" />
 				<param name="detail" value="$MAP[NaraTechnicalDolbyVisionProfileTextMap,$PARAM[hdr_detail]]" />
 			<param name="detail_visible" value="!String.IsEmpty($PARAM[hdr_detail])" />
 				<param name="detail_width" value="24" />
-				<param name="width" value="100" />
+				<param name="width" value="92" />
 			</include>
 			<include content="NaraTechnicalFlag">
 				<param name="visible" value="$PARAM[visible] + !String.IsEmpty($PARAM[hdr_type]) + String.IsEqual($PARAM[hdr_type],dolbyvision) + !String.IsEmpty($PARAM[hdr_detail]) + !String.IsEqual($PARAM[hdr_detail],&quot;4&quot;) + !String.IsEqual($PARAM[hdr_detail],&quot;5&quot;) + !String.IsEqual($PARAM[hdr_detail],&quot;6&quot;) + !String.IsEqual($PARAM[hdr_detail],&quot;7&quot;) + !String.IsEqual($PARAM[hdr_detail],&quot;8&quot;) + !String.IsEqual($PARAM[hdr_detail],&quot;9&quot;) + !String.IsEqual($PARAM[hdr_detail],7fel) + !String.IsEqual($PARAM[hdr_detail],7mel)" />
@@ -390,7 +392,7 @@
 				<param name="detail" value="$MAP[NaraTechnicalDolbyVisionProfileTextMap,$PARAM[hdr_detail]]" />
 			<param name="detail_visible" value="!String.IsEmpty($PARAM[hdr_detail])" />
 				<param name="detail_width" value="44" />
-				<param name="width" value="120" />
+				<param name="width" value="112" />
 			</include>
 			<include content="NaraTechnicalFlag">
 				<param name="visible" value="$PARAM[visible] + !String.IsEmpty($PARAM[hdr_type]) + String.IsEqual($PARAM[hdr_type],dolbyvision) + [String.IsEqual($PARAM[hdr_detail],7fel) | String.IsEqual($PARAM[hdr_detail],7mel)]" />
@@ -398,7 +400,7 @@
 				<param name="detail" value="$MAP[NaraTechnicalDolbyVisionProfileTextMap,$PARAM[hdr_detail]]" />
 			<param name="detail_visible" value="!String.IsEmpty($PARAM[hdr_detail])" />
 				<param name="detail_width" value="68" />
-				<param name="width" value="144" />
+				<param name="width" value="136" />
 			</include>
 			<include content="NaraTechnicalFlag">
 				<param name="visible" value="$PARAM[visible] + !String.IsEmpty($PARAM[hdr_type]) + [!String.IsEqual($PARAM[hdr_type],dolbyvision) | String.IsEmpty($PARAM[hdr_detail])]" />

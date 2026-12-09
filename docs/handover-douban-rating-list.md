@@ -21,7 +21,7 @@
 |---|---|---|---|
 | 主评分（1 颗） | 97-183 | `Rating(tmdb/themoviedb/imdb/douban)`，按设置手选或自动 | 设置 `douban_rating` / `rating_src_*` 决定 |
 | 次评分·豆瓣（库内类型分） | 185-189 | `Rating(douban)` | 有值 + `!hide_sec_douban` + `!douban_rating` + 与主评分不同 |
-| 次评分·豆瓣（helper 联网补分） | 190-194 | `Window(10000).Property(Mistuary.Rating.Douban)` | 有 `Rating(douban)` 时不显示；**当前写死 `Window.IsVisible(12003)`（仅详情页）** |
+| 次评分·豆瓣（helper 联网补分） | 190-194 | `Window(10000).Property(Mistuary.Rating.Douban)` | 有 `Rating(douban)` 时不显示；`Status=ok` + 首页/媒体库 DBID 匹配（详情页免校验） |
 
 `NaraRatingDoubanReady` = `String.IsEqual(Window(home).Property(Mistuary.Rating.Status),ok)`
 （定义在 `Includes_DialogVideoInfo_Hero.xml:4`）。
@@ -30,10 +30,12 @@
 
 - 库里普遍**没有 `Rating(douban)` 类型分**（实测 `MyVideos150.db` 的 `rating` 表：
   「可能的爱」只有 `tmdb 7.3` + `tomatometerallcritics 9.8`；「阳光女子合唱团」只有 `tmdb 7.2`）。
-- 详情页那颗豆瓣来自 **helper 联网补分**，写在**全局单例** property
-  `Window(10000).Property(Mistuary.Rating.Douban)`。
-- 该 property 一次只存**一部片**的分，跟着"最后打开的详情页"走。首页 hero 选中另一部时，
-  读到的仍是上一部 → 要么不显示（若加匹配校验），要么**张冠李戴**（当前若不校验就是错配）。
+- 豆瓣胶囊来自 **helper 联网补分**，写在**全局单例** property
+  `Window(10000).Property(Mistuary.Rating.Douban)`；2026-12-09 起详情页 `onload` 与
+  helper 的 `rating_monitor` 后台焦点轮询都写这组属性。
+- 该 property 一次只存**一部片**的分。为解决首页 hero 张冠李戴，helper 额外写
+  `Mistuary.Rating.DBID`，皮肤在首页/媒体库要求它与 `Container(...).ListItem.DBID` 相同才显示；
+  详情页保持原样（Emby 动态条目没有库 DBID）。
 
 ## 3. 关键结论：纯皮肤侧走不通（不要再试）
 

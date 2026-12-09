@@ -11,20 +11,21 @@
 	     取不到的类型返回空字符串，对应胶囊自动隐藏。详见 docs/HANDOVER.md §5.7。 -->
 	<include name="NaraOnlineRatingItem">
 		<!-- 每个评分是一枚胶囊：底板 + 徽标 + 分数，与技术标识同款外观。
-		     宽度 = 左右内边距 12×2 + 内容宽度；文字框给 56：
-		     Inter 27px 实测 "8.9" = 42px、"10.0" = 53px。库里实际有 821 条 IMDb +
-		     25 条烂番茄正好是 10.0（如《东邪西毒：终极版》），原来 44px 会裁掉末位。
+		     2026-12-09 收紧：左 8 + 图标 28 + 图标到数字 3 + 数字框 56 + 右 2 = 97。
+		     数字框仍给 56：Inter 27px 实测 "8.9" = 42px、"10.0" = 53px。
+		     库里实际有 821 条 IMDb + 25 条烂番茄正好是 10.0（如《东邪西毒：终极版》），
+		     原来 44px 会裁掉末位，所以数字框不能再压。
 		     图标框按素材比例传参：方形徽标（烂番茄/TMDb/Metacritic/豆瓣）28×28，
 		     IMDb 词标是 2:1，给 46×23 才不至于比分数小一大截。 -->
-		<param name="width">108</param>
+		<param name="width">97</param>
 		<param name="visible">false</param>
 		<param name="icon"></param>
 		<param name="label"></param>
 		<param name="icon_width">28</param>
 		<param name="icon_height">28</param>
 		<param name="icon_top">4</param>
-		<param name="pad">12</param>
-		<param name="label_left">46</param>
+		<param name="pad">8</param>
+		<param name="label_left">39</param>
 		<param name="label_width">56</param>
 		<definition>
 			<control type="group">
@@ -63,7 +64,8 @@
 		     两个评分 + 5 个标识 + 集号 = 757，正好在 790 内；
 		     极端情况（双 HDR「DV P7 FEL + HDR10」+ ATMOS）会到 997
 		     （2026-10-30 档位小字改 font_flag 后 DV 胶囊 100→144）——
-		     grouplist 不裁剪也不滚动，超出部分画在简介右侧的空白区，不会盖住别的东西。 -->
+		     grouplist 不裁剪也不滚动，超出部分画在简介右侧的空白区，不会盖住别的东西。
+		     2026-12-09 起 itemgap 12→8，上面 757/997 的估算再各减约 20~30px。 -->
 		<param name="width">790</param>
 		<param name="align">left</param>
 		<!-- inline_flags=true 时把技术标识并进同一条 grouplist（评分 + 标识同一行）。 -->
@@ -88,7 +90,9 @@
 				<height>36</height>
 				<orientation>horizontal</orientation>
 				<align>$PARAM[align]</align>
-				<itemgap>12</itemgap>
+				<!-- 2026-12-09：12 → 8。评分胶囊与技术标识同属这条 grouplist，
+				     改一处即可收紧所有调用点（详情页/首页/搜索/海报视图）。 -->
+				<itemgap>8</itemgap>
 				<usecontrolcoords>true</usecontrolcoords>
 				<!-- 主评分：优先读“带类型”的分数（本仓库的 E4K fork 与本地刮削器都写类型评分）；
 				     官方 E4K 只写 default，读不到类型时退回 ListItem.Rating，保持旧的显示效果。
@@ -112,9 +116,9 @@
 					<param name="icon_width" value="46" />
 					<param name="icon_height" value="23" />
 					<param name="icon_top" value="6" />
-					<param name="label_left" value="64" />
+					<param name="label_left" value="57" />
 					<param name="label_width" value="56" />
-					<param name="width" value="126" />
+					<param name="width" value="115" />
 					<param name="label" value="$INFO[$PARAM[item_prefix].Rating(imdb)]" />
 				</include>
 				<include content="NaraOnlineRatingItem">
@@ -123,9 +127,9 @@
 					<param name="icon_width" value="46" />
 					<param name="icon_height" value="23" />
 					<param name="icon_top" value="6" />
-					<param name="label_left" value="64" />
+					<param name="label_left" value="57" />
 					<param name="label_width" value="56" />
-					<param name="width" value="126" />
+					<param name="width" value="115" />
 					<param name="label" value="$INFO[$PARAM[item_prefix].Rating]" />
 				</include>
 				<!-- 主评分 · 手选 TMDb（本地电影的类型名是 themoviedb，剧集是 tmdb） -->
@@ -166,9 +170,9 @@
 					<param name="icon_width" value="46" />
 					<param name="icon_height" value="23" />
 					<param name="icon_top" value="6" />
-					<param name="label_left" value="64" />
+					<param name="label_left" value="57" />
 					<param name="label_width" value="56" />
-					<param name="width" value="126" />
+					<param name="width" value="115" />
 					<param name="label" value="$INFO[$PARAM[item_prefix].Rating]" />
 				</include>
 				<include content="NaraOnlineRatingItem">
@@ -187,8 +191,13 @@
 					<param name="icon" value="flags/ratings/douban.png" />
 					<param name="label" value="$INFO[$PARAM[item_prefix].Rating(douban)]" />
 				</include>
+				<!-- 次评分·豆瓣（helper 后台焦点补分）。详情页维持原样：onload 同步取分，
+				     不依赖 DBID（Emby 动态条目没有库 id）；首页/媒体库则必须 DBID 与
+				     刚补分的那部一致才显示，防止快速切换时读到上一部的分数。
+				     2026-12-09：去掉「与主评分同值则隐藏」——同分时也显示豆瓣徽标，
+				     代价是偶尔出现两颗数字相同、图标不同的胶囊。 -->
 				<include content="NaraOnlineRatingItem">
-					<param name="visible" value="String.IsEmpty($PARAM[item_prefix].Rating(douban)) + Window.IsVisible(12003) + $EXP[NaraRatingDoubanReady] + !Skin.HasSetting(hide_sec_douban) + !Skin.HasSetting(douban_rating) + !String.IsEqual($PARAM[item_prefix].Rating,Window(10000).Property(Mistuary.Rating.Douban))" />
+					<param name="visible" value="String.IsEmpty($PARAM[item_prefix].Rating(douban)) + $EXP[NaraRatingDoubanReady] + !Skin.HasSetting(hide_sec_douban) + !Skin.HasSetting(douban_rating) + [Window.IsVisible(12003) | String.IsEqual($PARAM[item_prefix].DBID,Window(10000).Property(Mistuary.Rating.DBID))]" />
 					<param name="icon" value="flags/ratings/douban.png" />
 					<param name="label" value="$INFO[Window(10000).Property(Mistuary.Rating.Douban)]" />
 				</include>
