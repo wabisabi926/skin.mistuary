@@ -1172,12 +1172,12 @@ msgid "Search original titles, full pinyin and initials via Emby; cast and genre
 msgstr "经 Emby 服务端检索原始标题、全拼与首字母；演员与类型需中文输入。默认开启。"
 
 msgctxt "#31782"
-msgid "Show Douban rating on info page"
-msgstr "详情页显示豆瓣评分"
+msgid "Show Douban rating"
+msgstr "显示豆瓣评分"
 
 msgctxt "#31784"
-msgid "Shows the Douban rating pill on the info page; off shows only the main rating. On by default."
-msgstr "详情页显示豆瓣评分胶囊；关闭后仅显示主评分。默认开启。"
+msgid "Shows the Douban rating pill on the home screen, in library views and on the info page; off shows only the main rating. On by default."
+msgstr "开启后首页、媒体库与详情页在主评分之外追加豆瓣胶囊；关闭后仅显示主评分。默认开启。"
 
 msgctxt "#31785"
 msgid "Enabled"
@@ -1260,8 +1260,8 @@ msgid "Next season"
 msgstr "跨季补全"
 
 msgctxt "#31812"
-msgid "Fetch the Douban rating online on the info page when the library has none. On by default."
-msgstr "媒体库无豆瓣评分时，在详情页联网获取。默认开启。"
+msgid "Fetch the Douban rating online when the library has none; applies to the home screen, library views and the info page. On by default."
+msgstr "媒体库无豆瓣评分时联网获取，首页、媒体库与详情页均适用；关闭后不请求。默认开启。"
 
 msgctxt "#31813"
 msgid "From the current episode, add later episodes in the same season to the playlist. Earlier episodes are not added."

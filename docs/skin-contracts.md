@@ -75,7 +75,7 @@ Kodi 的皮肤设置名是**大小写敏感的字符串**。本皮肤踩过 `aut
 | `library_art_folder` | `SkinSettings.xml:41` | `SetPath` |
 | `LyricScript_Path` | `Includes_SettingsDialog.xml:242` | `SetAddon` |
 | `rating_src_auto` / `rating_src_tmdb` / `rating_src_imdb` / `douban_rating` | `SkinSettings.xml:243`（媒体页 707，主评分来源四档） | `SelectBool` |
-| `hide_sec_douban`（反向开关） | `SkinSettings.xml`（媒体页 715，详情页显示豆瓣） | `ToggleSetting` |
+| `hide_sec_douban`（反向开关） | `SkinSettings.xml`（媒体页 715，显示豆瓣评分） | `ToggleSetting` |
 | `helper_search_off` | `SkinSettings.xml:331`（媒体页 714，反向开关） | `ToggleSetting` |
 | `glass_page_op_1..6` / `glass_float_op_1..6` / `glass_play_op_1..6` | `SkinSettings.xml:711/712/713` | `SelectBool` |
 
@@ -123,13 +123,14 @@ TMDb / IMDb / 豆瓣 / 自动。手选时读对应类型，读不到才退回 `L
   `plugin://script.mistuary.helper/?mode=search&type=movies|shows&query=<原始词>`
   （`query` 必须是最后一个参数）；开关 714 写 `helper_search_off`（反向，默认开），
   插件或 Emby 不可用时整行隐藏，容器回退本地 XSP。
-- **详情页豆瓣兜底**：`Rating(douban)` 为空时，`DialogVideoInfo` 的 `onload` 调
-  `action=rating`；皮肤只读 `Window(home).Property(Mistuary.Rating.Douban / .Votes / .Status / .FetchedAt)`，
-  `Status != ok` 时隐藏胶囊。列表 / 首页不触发联网。
-- **详情页联网取豆瓣 720**：`RunScript(script.mistuary.helper,action=toggle_setting,key=douban_enabled)`
+- **豆瓣兜底补分**：`Rating(douban)` 为空时，详情页 `onload` 与 helper 的 `rating_monitor`
+  后台线程都可调 `action=rating`；皮肤只读
+  `Window(home).Property(Mistuary.Rating.Douban / .Votes / .Status / .FetchedAt / .DBID)`，
+  `Status != ok` 时隐藏胶囊；首页 / 媒体库还要求 `DBID` 与 `Container(...).ListItem.DBID` 一致，防串分。
+- **联网取豆瓣 720**：`RunScript(script.mistuary.helper,action=toggle_setting,key=douban_enabled)`
   （`SkinSettings.xml:261`），皮肤读 `Mistuary.Helper.DoubanEnabled`。关闭后 helper 的
-  `lib/douban.py` 直接返回、不写 `Mistuary.Rating.*`；库里已有的 `Rating(douban)` 不受影响。
-  715 关闭或主评分选豆瓣时，该行隐藏（`!hide_sec_douban + !douban_rating`）。
+  `lib/douban.py` 直接返回、不写 `Mistuary.Rating.*`（详情页与后台补分 alike）；库里已有的
+  `Rating(douban)` 不受影响。715 关闭或主评分选豆瓣时，该行隐藏（`!hide_sec_douban + !douban_rating`）。
 - 权威契约在插件仓库 `docs/contract.md`；改调用方式先改那边。
 
 ---

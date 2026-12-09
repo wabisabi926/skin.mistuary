@@ -1393,12 +1393,12 @@ msgid "Search original titles, full pinyin and initials via Emby; cast and genre
 msgstr "Search original titles, full pinyin and initials via Emby; cast and genre need Chinese input. On by default."
 
 msgctxt "#31782"
-msgid "Show Douban rating on info page"
-msgstr "Show Douban rating on info page"
+msgid "Show Douban rating"
+msgstr "Show Douban rating"
 
 msgctxt "#31784"
-msgid "Shows the Douban rating pill on the info page; off shows only the main rating. On by default."
-msgstr "Shows the Douban rating pill on the info page; off shows only the main rating. On by default."
+msgid "Shows the Douban rating pill on the home screen, in library views and on the info page; off shows only the main rating. On by default."
+msgstr "Shows the Douban rating pill on the home screen, in library views and on the info page; off shows only the main rating. On by default."
 
 msgctxt "#31785"
 msgid "Enabled"
@@ -1481,8 +1481,8 @@ msgid "Next season"
 msgstr "Next season"
 
 msgctxt "#31812"
-msgid "Fetch the Douban rating online on the info page when the library has none. On by default."
-msgstr "Fetch the Douban rating online on the info page when the library has none. On by default."
+msgid "Fetch the Douban rating online when the library has none; applies to the home screen, library views and the info page. On by default."
+msgstr "Fetch the Douban rating online when the library has none; applies to the home screen, library views and the info page. On by default."
 
 msgctxt "#31813"
 msgid "From the current episode, add later episodes in the same season to the playlist. Earlier episodes are not added."
