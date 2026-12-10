@@ -83,7 +83,7 @@
 		<onunfocus condition="String.IsEqual(Window(home).Property(Home.Section),tvshows) + String.IsEqual(Container($PARAM[list_id]).ListItem.Property(node.type),target_folder) + !String.IsEmpty(Container($PARAM[list_id]).ListItem(-1).Art(fanart))">SetProperty(Home.LastTVShowFanart,$ESCINFO[Container($PARAM[list_id]).ListItem(-1).Art(fanart)],home)</onunfocus>
 	</include>
 	<include name="CategoryLabel">
-		<param name="left">55</param>
+		<param name="left">78</param>
 		<param name="top">80</param>
 		<param name="height">90</param>
 		<param name="visible">true</param>
@@ -297,7 +297,7 @@
 		<param name="media_row_visible">false</param>
 		<definition>
 			<control type="label" id="$PARAM[list_id]667">
-				<left>55</left>
+				<left>80</left>
 				<top>0</top>
 				<width>900</width>
 				<height>150</height>
@@ -663,7 +663,7 @@
 		<param name="rail_visible">true</param>
 		<definition>
 			<control type="label" id="$PARAM[list_id]667">
-					<left>55</left>
+					<left>80</left>
 					<top>0</top>
 					<width>900</width>
 					<height>150</height>
@@ -1155,7 +1155,7 @@
 		</definition>
 	</include>
 	<include name="WidgetListCategories">
-		<param name="header_left">55</param>
+		<param name="header_left">80</param>
 		<param name="header_top">80</param>
 		<param name="header_height">90</param>
 		<param name="panel_top">110</param>
