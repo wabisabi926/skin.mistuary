@@ -686,7 +686,8 @@
 											<param name="ondown" value="noop"/>
 											<param name="page" value="tail"/>
 											<param name="header_left" value="80"/>
-											<param name="header_top" value="0"/>
+											<!-- 类别标题下移 20：拉开与上一行类型 pill 的间距（原 26px 压字 → 46px） -->
+											<param name="header_top" value="20"/>
 											<param name="header_height" value="30"/>
 											<param name="panel_top" value="70"/>
 											<param name="panel_height" value="116"/>
@@ -1078,7 +1079,8 @@
 											<param name="ondown" value="noop"/>
 											<param name="page" value="tail"/>
 											<param name="header_left" value="80"/>
-											<param name="header_top" value="0"/>
+											<!-- 类别标题下移 20：与电影页一致，拉开与上一行类型 pill 的间距 -->
+											<param name="header_top" value="20"/>
 											<param name="header_height" value="30"/>
 											<param name="panel_top" value="70"/>
 											<param name="panel_height" value="116"/>
