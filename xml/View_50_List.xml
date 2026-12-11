@@ -99,7 +99,7 @@
 					</control>
 					<control type="label">
 						<left>642</left>
-						<width>132</width>
+						<width>88</width>
 						<top>0</top>
 						<bottom>0</bottom>
 						<align>right</align>
@@ -110,7 +110,7 @@
 						<selectedcolor>$VAR[NaraList50FocusedMetaColorVar]</selectedcolor>
 					</control>
 					<control type="label">
-						<left>790</left>
+						<left>736</left>
 						<right>22</right>
 						<top>0</top>
 						<bottom>0</bottom>
@@ -172,7 +172,7 @@
 					</control>
 					<control type="label">
 						<left>642</left>
-						<width>132</width>
+						<width>88</width>
 						<top>0</top>
 						<bottom>0</bottom>
 						<align>right</align>
@@ -182,7 +182,7 @@
 						<textcolor>text_muted</textcolor>
 					</control>
 					<control type="label">
-						<left>790</left>
+						<left>736</left>
 						<right>22</right>
 						<top>0</top>
 						<bottom>0</bottom>
