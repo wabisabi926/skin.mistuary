@@ -130,20 +130,23 @@
 						</include>
 					</control>
 				</focusedlayout>
-				<itemlayout height="401" width="300" condition="Container.Content(artists) | Container.Content(albums)">
+				<!-- 音乐卡统一走首页 HomeWidgetAlbumCard：222 圆角封面、无底板、细环、不放大。
+				     addons 两处仍用 InfoWallMusicLayout（插件图标 fallback 不同），不要一起换。 -->
+				<itemlayout height="330" width="255" condition="Container.Content(artists) | Container.Content(albums)">
 					<control type="group">
-						<top>50</top>
-						<include content="InfoWallMusicLayout">
+						<top>20</top>
+						<left>16</left>
+						<include content="HomeWidgetAlbumCard">
+							<param name="focused" value="false" />
 						</include>
 					</control>
 				</itemlayout>
-				<focusedlayout height="401" width="300" condition="Container.Content(artists) | Container.Content(albums)">
+				<focusedlayout height="330" width="255" condition="Container.Content(artists) | Container.Content(albums)">
 					<control type="group">
 						<depth>DepthContentPopout</depth>
-						<top>50</top>
-						<animation effect="zoom" start="100" end="110" time="200" tween="sine" easing="inout" center="160,250">Focus</animation>
-						<animation effect="zoom" start="110" end="100" time="200" tween="sine" easing="inout" center="160,250">UnFocus</animation>
-						<include content="InfoWallMusicLayout">
+						<top>20</top>
+						<left>16</left>
+						<include content="HomeWidgetAlbumCard">
 							<param name="focused" value="true" />
 						</include>
 					</control>
