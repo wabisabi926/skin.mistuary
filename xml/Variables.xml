@@ -916,6 +916,66 @@
 		<value condition="Player.Process(videohwdecoder)">$LOCALIZE[31633]</value>
 		<value>$LOCALIZE[31634]</value>
 	</variable>
+	<variable name="NaraProcessHdrVar">
+		<value condition="!String.IsEmpty(Player.Process(hdrsource))">$INFO[Player.Process(hdrsource)]</value>
+		<value condition="String.IsEqual(VideoPlayer.HdrType,dolbyvision)">Dolby Vision</value>
+		<value condition="String.IsEqual(VideoPlayer.HdrType,hdr10plus)">HDR10+</value>
+		<value condition="String.IsEqual(VideoPlayer.HdrType,hdr10)">HDR10</value>
+		<value condition="String.IsEqual(VideoPlayer.HdrType,hlg)">HLG</value>
+		<value condition="!String.IsEmpty(VideoPlayer.HdrType)">$INFO[VideoPlayer.HdrType]</value>
+		<value>SDR</value>
+	</variable>
+	<variable name="NaraProcessFrameRateVar">
+		<value condition="!String.IsEmpty(Player.Process(videodroprate))">$INFO[Player.Process(videoinputfps)] - $INFO[Player.Process(videodroprate)] = $INFO[Player.Process(videooutputfps),, FPS]</value>
+		<value>$INFO[Player.Process(videofps),, FPS]</value>
+	</variable>
+	<variable name="NaraProcessVideoBitrateVar">
+		<value condition="!String.IsEmpty(Player.Process(videolivebitrate))">$INFO[Player.Process(videolivebitrate)]</value>
+		<value>$INFO[VideoPlayer.VideoBitrate]</value>
+	</variable>
+	<variable name="NaraProcessAudioBitrateVar">
+		<value condition="!String.IsEmpty(Player.Process(audiolivebitrate))">$INFO[Player.Process(audiolivebitrate)]</value>
+		<value>$INFO[VideoPlayer.AudioBitrate]</value>
+	</variable>
+	<variable name="NaraProcessAudioPrecisionVar">
+		<value condition="!String.IsEmpty(Player.Process(audiobitspersample)) + !String.IsEqual(Player.Process(audiobitspersample),&quot;0&quot;)">$INFO[Player.Process(audiobitspersample),, bit]$INFO[Player.Process(audiosamplerate), / , Hz]</value>
+	</variable>
+	<variable name="NaraProcessLanguageVar">
+		<value condition="String.IsEmpty(VideoPlayer.AudioLanguage) | String.IsEqual(VideoPlayer.AudioLanguage,und)">-</value>
+		<value>$VAR[NaraAudioLanguageVar] · $VAR[NaraSubtitleDescriptionVar]</value>
+	</variable>
+	<variable name="NaraProcessMemoryVar">
+		<value condition="!String.IsEmpty(System.Memory(total))">$INFO[System.Memory(used.percent)] · $INFO[System.Memory(used)] / $INFO[System.Memory(total)]</value>
+		<value>$INFO[System.Memory(used.percent)]</value>
+	</variable>
+	<variable name="NaraProcessDoviProfileVar">
+		<value condition="!String.IsEmpty(Player.Process(doviprofile))">$LOCALIZE[31652] $INFO[Player.Process(doviprofile)]</value>
+	</variable>
+	<variable name="NaraProcessDoviBlVar">
+		<value condition="String.IsEmpty(Player.Process(doviblpresent))"></value>
+		<value condition="String.IsEqual(Player.Process(doviblpresent),true)">BL [COLOR progress_watched]✓[/COLOR]</value>
+		<value>BL [COLOR status_error]✕[/COLOR]</value>
+	</variable>
+	<variable name="NaraProcessDoviElVar">
+		<value condition="String.IsEmpty(Player.Process(dovielpresent))"></value>
+		<value condition="String.IsEqual(Player.Process(dovielpresent),true)">EL [COLOR progress_watched]✓[/COLOR]</value>
+		<value>EL [COLOR status_error]✕[/COLOR]</value>
+	</variable>
+	<variable name="NaraProcessDoviRpuVar">
+		<value condition="String.IsEmpty(Player.Process(dovirpupresent))"></value>
+		<value condition="String.IsEqual(Player.Process(dovirpupresent),true)">RPU [COLOR progress_watched]✓[/COLOR]</value>
+		<value>RPU [COLOR status_error]✕[/COLOR]</value>
+	</variable>
+	<variable name="NaraProcessDoviTagVar">
+		<value>$VAR[NaraProcessDoviProfileVar, · ]$VAR[NaraProcessDoviBlVar, · ]$VAR[NaraProcessDoviElVar, · ]$VAR[NaraProcessDoviRpuVar, · ]</value>
+	</variable>
+	<variable name="NaraProcessHardwareTempVar">
+		<value condition="!String.IsEmpty(System.CPUTemperature) + !String.IsEqual(System.CPUTemperature,不可用) + !String.IsEqual(System.CPUTemperature,N/A)">$LOCALIZE[31865] $INFO[System.CPUTemperature]   ·   </value>
+	</variable>
+	<variable name="NaraProcessFileVar">
+		<value condition="!String.IsEmpty(Player.Filename)">$INFO[Player.Filename]</value>
+		<value>$INFO[Player.FilenameAndPath]</value>
+	</variable>
 	<variable name="NaraProcessAudioOutputVar">
 		<value condition="Player.Passthrough">$LOCALIZE[31665]</value>
 		<value condition="!String.IsEmpty(Player.Process(audiochannelssink))">$INFO[Player.Process(audiochannelssink)]</value>

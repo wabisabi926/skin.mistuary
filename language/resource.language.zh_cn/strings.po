@@ -478,10 +478,6 @@ msgstr "音频编码"
 
 #. Label to show the system info page
 
-msgctxt "#31611"
-msgid "System"
-msgstr "系统"
-
 #: /xml/Home.xml
 #. Header for media libraries synchronized by Emby
 
@@ -517,10 +513,6 @@ msgstr "视频"
 
 #: /xml/DialogPlayerProcessInfo.xml
 
-msgctxt "#31623"
-msgid "PROCESSING"
-msgstr "处理"
-
 #: /xml/DialogPlayerProcessInfo.xml
 
 msgctxt "#31624"
@@ -528,10 +520,6 @@ msgid "AUDIO"
 msgstr "音频"
 
 #: /xml/DialogPlayerProcessInfo.xml
-
-msgctxt "#31625"
-msgid "METADATA"
-msgstr "元数据"
 
 #: /xml/DialogPlayerProcessInfo.xml
 
@@ -547,21 +535,9 @@ msgstr "视频流"
 
 #: /xml/DialogPlayerProcessInfo.xml
 
-msgctxt "#31628"
-msgid "Pixel format"
-msgstr "像素格式"
-
 #: /xml/DialogPlayerProcessInfo.xml
 
-msgctxt "#31629"
-msgid "Bit depth"
-msgstr "位深"
-
 #: /xml/DialogPlayerProcessInfo.xml
-
-msgctxt "#31630"
-msgid "Aspect ratio"
-msgstr "宽高比"
 
 #: /xml/DialogPlayerProcessInfo.xml
 
@@ -570,10 +546,6 @@ msgid "Decoder"
 msgstr "解码器"
 
 #: /xml/DialogPlayerProcessInfo.xml
-
-msgctxt "#31632"
-msgid "Decode method"
-msgstr "解码方式"
 
 #: /xml/DialogPlayerProcessInfo.xml
 
@@ -589,27 +561,11 @@ msgstr "软件"
 
 #: /xml/DialogPlayerProcessInfo.xml
 
-msgctxt "#31636"
-msgid "Live / average"
-msgstr "实时 / 平均"
+#: /xml/DialogPlayerProcessInfo.xml
 
 #: /xml/DialogPlayerProcessInfo.xml
 
-msgctxt "#31637"
-msgid "Color gamut"
-msgstr "色域"
-
 #: /xml/DialogPlayerProcessInfo.xml
-
-msgctxt "#31638"
-msgid "Media source"
-msgstr "媒体源"
-
-#: /xml/DialogPlayerProcessInfo.xml
-
-msgctxt "#31639"
-msgid "Playback time"
-msgstr "播放时间"
 
 #: /xml/DialogPlayerProcessInfo.xml
 
@@ -655,15 +611,7 @@ msgstr "内存占用"
 
 #: /xml/DialogPlayerProcessInfo.xml
 
-msgctxt "#31650"
-msgid "Video queue / data"
-msgstr "视频队列 / 数据"
-
 #: /xml/DialogPlayerProcessInfo.xml
-
-msgctxt "#31651"
-msgid "Audio queue / data"
-msgstr "音频队列 / 数据"
 
 #: /xml/DialogPlayerProcessInfo.xml
 
@@ -672,10 +620,6 @@ msgid "Dolby Vision"
 msgstr "杜比视界"
 
 #: /xml/DialogPlayerProcessInfo.xml
-
-msgctxt "#31654"
-msgid "Profile"
-msgstr "配置"
 
 #: /xml/DialogPlayerProcessInfo.xml
 
@@ -691,33 +635,13 @@ msgstr "直通"
 
 #: /xml/DialogPlayerProcessInfo.xml
 
-msgctxt "#31666"
-msgid "Converting"
-msgstr "转换"
+#: /xml/DialogPlayerProcessInfo.xml
 
 #: /xml/DialogPlayerProcessInfo.xml
 
-msgctxt "#31667"
-msgid "Output mode"
-msgstr "输出模式"
-
 #: /xml/DialogPlayerProcessInfo.xml
 
-msgctxt "#31668"
-msgid "Metadata"
-msgstr "元数据"
-
 #: /xml/DialogPlayerProcessInfo.xml
-
-msgctxt "#31670"
-msgid "HDR10 MDL"
-msgstr "HDR10 母版亮度"
-
-#: /xml/DialogPlayerProcessInfo.xml
-
-msgctxt "#31671"
-msgid "HDR10 MaxCLL / FALL"
-msgstr "HDR10 MaxCLL / FALL"
 
 #: /xml/DialogPlayerProcessInfo.xml
 
@@ -1430,3 +1354,25 @@ msgstr "默认"
 msgctxt "#31860"
 msgid "Home"
 msgstr "主界面"
+
+#: /xml/DialogPlayerProcessInfo.xml
+msgctxt "#31861"
+msgid "HDR"
+msgstr "HDR"
+
+msgctxt "#31862"
+msgid "Bitrate"
+msgstr "码率"
+
+msgctxt "#31863"
+msgid "Frame rate"
+msgstr "帧率"
+
+msgctxt "#31865"
+msgid "CPU temperature"
+msgstr "处理器温度"
+
+msgctxt "#31611"
+msgid "System"
+msgstr "系统"
+

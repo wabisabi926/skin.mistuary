@@ -699,10 +699,6 @@ msgstr ""
 #: /xml/DialogPlayerProcessInfo.xml
 #. Label to show the system info page
 
-msgctxt "#31611"
-msgid "System"
-msgstr ""
-
 #: /xml/Home.xml
 #. Header for media libraries synchronized by Emby
 
@@ -738,10 +734,6 @@ msgstr ""
 
 #: /xml/DialogPlayerProcessInfo.xml
 
-msgctxt "#31623"
-msgid "PROCESSING"
-msgstr ""
-
 #: /xml/DialogPlayerProcessInfo.xml
 
 msgctxt "#31624"
@@ -749,10 +741,6 @@ msgid "AUDIO"
 msgstr ""
 
 #: /xml/DialogPlayerProcessInfo.xml
-
-msgctxt "#31625"
-msgid "METADATA"
-msgstr ""
 
 #: /xml/DialogPlayerProcessInfo.xml
 
@@ -768,21 +756,9 @@ msgstr ""
 
 #: /xml/DialogPlayerProcessInfo.xml
 
-msgctxt "#31628"
-msgid "Pixel format"
-msgstr ""
-
 #: /xml/DialogPlayerProcessInfo.xml
 
-msgctxt "#31629"
-msgid "Bit depth"
-msgstr ""
-
 #: /xml/DialogPlayerProcessInfo.xml
-
-msgctxt "#31630"
-msgid "Aspect ratio"
-msgstr ""
 
 #: /xml/DialogPlayerProcessInfo.xml
 
@@ -791,10 +767,6 @@ msgid "Decoder"
 msgstr ""
 
 #: /xml/DialogPlayerProcessInfo.xml
-
-msgctxt "#31632"
-msgid "Decode method"
-msgstr ""
 
 #: /xml/DialogPlayerProcessInfo.xml
 
@@ -810,27 +782,11 @@ msgstr ""
 
 #: /xml/DialogPlayerProcessInfo.xml
 
-msgctxt "#31636"
-msgid "Live / average"
-msgstr ""
+#: /xml/DialogPlayerProcessInfo.xml
 
 #: /xml/DialogPlayerProcessInfo.xml
 
-msgctxt "#31637"
-msgid "Color gamut"
-msgstr ""
-
 #: /xml/DialogPlayerProcessInfo.xml
-
-msgctxt "#31638"
-msgid "Media source"
-msgstr ""
-
-#: /xml/DialogPlayerProcessInfo.xml
-
-msgctxt "#31639"
-msgid "Playback time"
-msgstr ""
 
 #: /xml/DialogPlayerProcessInfo.xml
 
@@ -876,15 +832,7 @@ msgstr ""
 
 #: /xml/DialogPlayerProcessInfo.xml
 
-msgctxt "#31650"
-msgid "Video queue / data"
-msgstr ""
-
 #: /xml/DialogPlayerProcessInfo.xml
-
-msgctxt "#31651"
-msgid "Audio queue / data"
-msgstr ""
 
 #: /xml/DialogPlayerProcessInfo.xml
 
@@ -893,10 +841,6 @@ msgid "Dolby Vision"
 msgstr ""
 
 #: /xml/DialogPlayerProcessInfo.xml
-
-msgctxt "#31654"
-msgid "Profile"
-msgstr ""
 
 #: /xml/DialogPlayerProcessInfo.xml
 
@@ -912,33 +856,13 @@ msgstr ""
 
 #: /xml/DialogPlayerProcessInfo.xml
 
-msgctxt "#31666"
-msgid "Converting"
-msgstr ""
+#: /xml/DialogPlayerProcessInfo.xml
 
 #: /xml/DialogPlayerProcessInfo.xml
 
-msgctxt "#31667"
-msgid "Output mode"
-msgstr ""
-
 #: /xml/DialogPlayerProcessInfo.xml
 
-msgctxt "#31668"
-msgid "Metadata"
-msgstr ""
-
 #: /xml/DialogPlayerProcessInfo.xml
-
-msgctxt "#31670"
-msgid "HDR10 MDL"
-msgstr ""
-
-#: /xml/DialogPlayerProcessInfo.xml
-
-msgctxt "#31671"
-msgid "HDR10 MaxCLL / FALL"
-msgstr ""
 
 #: /xml/DialogPlayerProcessInfo.xml
 
@@ -1651,3 +1575,25 @@ msgstr "Default"
 msgctxt "#31860"
 msgid "Home"
 msgstr "Main screen"
+
+#: /xml/DialogPlayerProcessInfo.xml
+msgctxt "#31861"
+msgid "HDR"
+msgstr "HDR"
+
+msgctxt "#31862"
+msgid "Bitrate"
+msgstr "Bitrate"
+
+msgctxt "#31863"
+msgid "Frame rate"
+msgstr "Frame rate"
+
+msgctxt "#31865"
+msgid "CPU temperature"
+msgstr "CPU temperature"
+
+msgctxt "#31611"
+msgid "System"
+msgstr "System"
+
