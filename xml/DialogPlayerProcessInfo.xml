@@ -26,7 +26,8 @@
 				<top>0</top>
 				<width>1200</width>
 				<height>570</height>
-				<texture border="40" colordiffuse="scrim_osd">colors/black.png</texture>
+				<!-- scrim 也用带 alpha 的圆角形状图，与 glass20 的圆角对齐；否则黑底矩形会从玻璃圆角外溢出 -->
+				<texture border="20" colordiffuse="scrim_osd">shapes/round20.png</texture>
 			</control>
 			<control type="image">
 				<left>0</left>
