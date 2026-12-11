@@ -24,7 +24,14 @@
 				<include>OpenClose_Left</include>
 				<visible>Control.IsVisible(54)</visible>
 				<include>Visible_Left</include>
-				<include>ListThumbInfoPanel</include>
+				<!-- 信息墙用紧凑版：封面 250 居中（(656-250)/2=203），曲目列表上移、字号 22。 -->
+				<include content="ListThumbInfoPanel">
+					<param name="cover_left" value="203" />
+					<param name="cover_size" value="250" />
+					<param name="cover_mask" value="shapes/mask_250x250_r12.png" />
+					<param name="tracks_top" value="360" />
+					<param name="tracks_font" value="font12" />
+				</include>
 			</control>
 			<include content="TopBar">
 				<param name="breadcrumbs_label" value="$LOCALIZE[2]" />

@@ -771,6 +771,12 @@
 	</include>
 	<include name="ListThumbInfoPanel">
 		<param name="flip_bg">false</param>
+		<!-- 封面几何可调：信息墙（54）要小图，播放列表（503）保持大图。 -->
+		<param name="cover_left">30</param>
+		<param name="cover_size">470</param>
+		<param name="cover_mask">shapes/mask_470x470_r12.png</param>
+		<param name="tracks_top">610</param>
+		<param name="tracks_font">font13</param>
 		<definition>
 			<control type="group">
 				<depth>DepthContentPanel</depth>
@@ -779,13 +785,13 @@
 					<param name="flipx" value="$PARAM[flip_bg]" />
 				</include>
 				<control type="image">
-					<left>30</left>
+					<left>$PARAM[cover_left]</left>
 					<top>80</top>
-					<width>470</width>
-					<height>470</height>
+					<width>$PARAM[cover_size]</width>
+					<height>$PARAM[cover_size]</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
 					<fadetime>300</fadetime>
-					<texture background="true" diffuse="shapes/mask_470x470_r12.png">$VAR[IconWallThumbVar]</texture>
+					<texture background="true" diffuse="$PARAM[cover_mask]">$VAR[IconWallThumbVar]</texture>
 					<visible>!String.IsEqual(ListItem.DbType,episode) + !String.IsEqual(ListItem.DBType,song)</visible>
 				</control>
 				<control type="image">
@@ -799,13 +805,13 @@
 					<visible>String.IsEqual(ListItem.DbType,episode)</visible>
 				</control>
 				<control type="image">
-					<left>30</left>
+					<left>$PARAM[cover_left]</left>
 					<top>80</top>
-					<width>470</width>
-					<height>470</height>
+					<width>$PARAM[cover_size]</width>
+					<height>$PARAM[cover_size]</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
 					<fadetime>300</fadetime>
-					<texture background="true" diffuse="shapes/mask_470x470_r12.png">$VAR[IconWallThumbVar]</texture>
+					<texture background="true" diffuse="$PARAM[cover_mask]">$VAR[IconWallThumbVar]</texture>
 					<visible>String.IsEqual(ListItem.DBType,song)</visible>
 				</control>
 				<control type="group">
@@ -845,14 +851,14 @@
 				</control>
 				<control type="group">
 					<left>20</left>
-					<top>610</top>
+					<top>$PARAM[tracks_top]</top>
 					<visible>ListItem.IsCollection + String.IsEmpty(ListItem.Plot)</visible>
 					<include content="InfoList">
 						<param name="bottom" value="100" />
 						<param name="width" value="540" />
 						<param name="sortby" value="year" />
 						<param name="sortorder" value="ascending" />
-						<param name="font" value="font13" />
+						<param name="font" value="$PARAM[tracks_font]" />
 					</include>
 				</control>
 				<control type="group">
@@ -873,7 +879,7 @@
 					</control>
 					<control type="group">
 						<left>20</left>
-						<top>610</top>
+						<top>$PARAM[tracks_top]</top>
 						<visible>!String.IsEmpty(ListItem.DBID)</visible>
 						<include content="InfoList">
 							<param name="list_id" value="42000" />
@@ -881,6 +887,7 @@
 							<param name="width" value="540" />
 							<param name="sortby" value="year" />
 							<param name="sortorder" value="ascending" />
+							<param name="font" value="$PARAM[tracks_font]" />
 							<param name="item_label" value="$INFO[ListItem.Year,[COLOR text_secondary],[/COLOR]  -  ]$INFO[ListItem.Label]" />
 							<param name="visible" value="String.IsEqual(ListItem.DBType,artist)" />
 						</include>
@@ -890,6 +897,7 @@
 							<param name="width" value="540" />
 							<param name="sortby" value="track" />
 							<param name="sortorder" value="ascending" />
+							<param name="font" value="$PARAM[tracks_font]" />
 							<param name="item_label" value="$INFO[ListItem.Duration,[COLOR text_secondary],[/COLOR]  -  ]$INFO[ListItem.Label]" />
 							<param name="visible" value="String.IsEqual(ListItem.DBType,album)" />
 						</include>
