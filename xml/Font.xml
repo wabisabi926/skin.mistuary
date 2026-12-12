@@ -20,12 +20,12 @@
 		<font>
 			<name>font_nara_process_info</name>
 			<filename>Inter-Unicode-Regular.ttf</filename>
-			<size>18</size>
+			<size>20</size>
 		</font>
 		<font>
 			<name>font_nara_process_info_bold</name>
 			<filename>Inter-Unicode-Regular.ttf</filename>
-			<size>18</size>
+			<size>20</size>
 			<style>bold</style>
 		</font>
 		<font>
