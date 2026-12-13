@@ -315,11 +315,11 @@ class HomeLibrariesPageTest(unittest.TestCase):
     def test_home_hero_falls_back_to_tv_only(self):
         # 18012 在 property 为空且电影行也空时也要显示
         self.assertIn(
-            'String.IsEmpty(Window(home).Property(Home.LibHero)) + !Integer.IsGreater(Container(18010).NumItems,0)',
+            'String.IsEmpty(Window(home).Property(Home.LibHero)) + [!Integer.IsGreater(Container(18010).NumItems,0) | Skin.HasSetting(home_no_inprogress_movies_widget)]',
             self.home)
         # 18010 在剧集行变空时重新接管
         self.assertIn(
-            '!Integer.IsGreater(Container(18012).NumItems,0)] + Integer.IsGreater(Container(18010).NumItems,0)',
+            '!Integer.IsGreater(Container(18012).NumItems,0) | Skin.HasSetting(home_no_inprogress_movies_widget)] + Integer.IsGreater(Container(18010).NumItems,0)',
             self.home)
 
     def test_nav_and_back(self):

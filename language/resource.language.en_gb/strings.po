@@ -1604,6 +1604,11 @@ msgstr ""
 msgctxt "#31611"
 msgid "System"
 msgstr "System"
+
+msgctxt "#31868"
+msgid "Home hero banner"
+msgstr "Home hero banner"
+
 msgctxt "#31866"
 msgid "Hero banner"
 msgstr "Hero banner"

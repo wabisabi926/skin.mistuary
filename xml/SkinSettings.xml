@@ -23,6 +23,29 @@
 				<onup>700</onup>
 				<ondown>700</ondown>
 				<visible>Container(9000).HasFocus(1)</visible>
+<control type="button" id="6100">
+					<textoffsetx>28</textoffsetx>
+					<textoffsety>0</textoffsety>
+					<height>76</height>
+					<font>font26</font>
+					<aligny>center</aligny>
+					<textcolor>text_primary</textcolor>
+					<disabledcolor>text_primary</disabledcolor>
+					<label>$LOCALIZE[31769]</label>
+					<texturefocus />
+					<texturenofocus />
+					<enable>false</enable>
+				</control>
+<control type="button" id="6101">
+					<textcolor>text_primary</textcolor>
+					<label>- $LOCALIZE[31040]</label>
+					<include content="NaraSettingsRow">
+					<param name="text" value="text_primary" />
+				</include>
+					<onclick>SetProperty(settingsdialog_header,$LOCALIZE[31040] - $LOCALIZE[31769],home)</onclick>
+					<onclick>SetProperty(settingsdialog_content,homewidgets,home)</onclick>
+					<onclick>ActivateWindow(1101)</onclick>
+				</control>
 <control type="button" id="611">
 					<textoffsetx>28</textoffsetx>
 					<textoffsety>0</textoffsety>
