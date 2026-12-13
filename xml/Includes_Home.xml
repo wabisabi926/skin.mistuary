@@ -922,9 +922,9 @@
 			</control>
 		</definition>
 	</include>
-	<!-- 首页「专辑 / 歌手」方块卡片，70% 版。
-	     单独一份的原因：原尺寸走 InfoWallMusicLayout，那是音乐库视图也在用的共享布局，
-	     直接改会把库里的专辑网格一起缩小。
+	<!-- 首页「专辑 / 歌手」方块卡片，70% 版；音乐信息墙和 500 墙的歌手/专辑/插件也复用它。
+	     单独一份的原因：原先走 InfoWallMusicLayout（316 大图 + 灰底文字条），那是共享布局，
+	     直接改会波及别的视图；旧布局已于 2026-12-13 删除，如需恢复从 git 历史取 938a10e。
 	     焦点框**完全照抄海报墙**那套：图片 → 角部遮盖 → 描边环。
 	     几何：封面 222×222（遮盖 r9）+ 环 224×224 r10（外扩 1px、内缘压进 2px，
 	     与海报墙一致），描边正好填满外扩，视觉上紧贴图片。 -->
@@ -947,16 +947,19 @@
 				<texture background="true" diffuse="shapes/mask_222x222_r9.png">$VAR[NaraAlbumCardThumbVar]</texture>
 				<aspectratio scalediffuse="false">scale</aspectratio>
 			</control>
-			<control type="textbox">
+			<!-- 单行 label（不用 textbox）：长插件名如 Emby for Kodi Next Gen 在 222 宽下
+			     textbox 会折成两行、第二行被 44 高度裁掉只剩一横。改单行 + 聚焦滚动。 -->
+			<control type="label">
 				<left>0</left>
-				<top>226</top>
+				<top>233</top>
 				<width>222</width>
-				<height>44</height>
+				<height>30</height>
 				<font>font12</font>
 				<textcolor>$PARAM[textcolor]</textcolor>
 				<align>center</align>
 				<aligny>center</aligny>
 				<label>$PARAM[single_label]</label>
+				<scroll>$PARAM[focused]</scroll>
 				<visible>!String.IsEqual(ListItem.DBType,album)</visible>
 			</control>
 			<!-- 层级：专辑名 font20_title(20) 亮、歌手 font10(18) 暗。
