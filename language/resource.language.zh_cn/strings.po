@@ -1376,6 +1376,10 @@ msgctxt "#31611"
 msgid "System"
 msgstr "系统"
 
+msgctxt "#31868"
+msgid "Home hero banner"
+msgstr "首页 Hero 横幅"
+
 msgctxt "#31866"
 msgid "Hero banner"
 msgstr "Hero 横幅"

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
-	<expression name="nara_skin_settings_dialog">String.IsEqual(Window(home).Property(settingsdialog_content),moviewidgets) | String.IsEqual(Window(home).Property(settingsdialog_content),tvshowwidgets) | String.IsEqual(Window(home).Property(settingsdialog_content),musicwidgets) | String.IsEqual(Window(home).Property(settingsdialog_content),tvwidgets)</expression>
+	<expression name="nara_skin_settings_dialog">String.IsEqual(Window(home).Property(settingsdialog_content),moviewidgets) | String.IsEqual(Window(home).Property(settingsdialog_content),tvshowwidgets) | String.IsEqual(Window(home).Property(settingsdialog_content),musicwidgets) | String.IsEqual(Window(home).Property(settingsdialog_content),tvwidgets) | String.IsEqual(Window(home).Property(settingsdialog_content),homewidgets)</expression>
 	<include name="SettingsDialogLayouts">
 		<control type="group">
 			<visible>!String.IsEqual(window(home).Property(settingsdialog_content),streamselection)</visible>
@@ -47,6 +47,7 @@
 					<include condition="String.IsEqual(Window(home).Property(settingsdialog_content),tvshowwidgets)">SettingsDialogTVShowWidgetsContent</include>
 					<include condition="String.IsEqual(Window(home).Property(settingsdialog_content),musicwidgets)">SettingsDialogMusicWidgetsContent</include>
 					<include condition="String.IsEqual(Window(home).Property(settingsdialog_content),tvwidgets)">SettingsDialogTVWidgetsContent</include>
+					<include condition="String.IsEqual(Window(home).Property(settingsdialog_content),homewidgets)">SettingsDialogHomeWidgetsContent</include>
 				</control>
 			</control>
 		</control>
@@ -131,6 +132,7 @@
 						<include condition="String.IsEqual(window(home).Property(settingsdialog_content),tvshowwidgets)">SettingsDialogTVShowWidgetsContent</include>
 						<include condition="String.IsEqual(window(home).Property(settingsdialog_content),musicwidgets)">SettingsDialogMusicWidgetsContent</include>
 						<include condition="String.IsEqual(window(home).Property(settingsdialog_content),tvwidgets)">SettingsDialogTVWidgetsContent</include>
+						<include condition="String.IsEqual(window(home).Property(settingsdialog_content),homewidgets)">SettingsDialogHomeWidgetsContent</include>
 					</control>
 				</control>
 			</control>
@@ -291,6 +293,29 @@
 			<label>$LOCALIZE[31083]</label>
 			<onclick>Addon.OpenSettings($INFO[Skin.String(LyricScript_Path)])</onclick>
 			<visible>!String.IsEmpty(Skin.String(LyricScript_Path))</visible>
+		</control>
+	</include>
+	<include name="SettingsDialogHomeWidgetsContent">
+		<control type="radiobutton" id="22301">
+			<textcolor>text_primary</textcolor>
+			<include>NaraSkinSettingButton</include>
+			<label>$LOCALIZE[31868]</label>
+			<onclick>Skin.ToggleSetting(home_no_hero_widget)</onclick>
+			<selected>!Skin.HasSetting(home_no_hero_widget)</selected>
+		</control>
+		<control type="radiobutton" id="22302">
+			<textcolor>text_primary</textcolor>
+			<include>NaraSkinSettingButton</include>
+			<label>$LOCALIZE[31010]</label>
+			<onclick>Skin.ToggleSetting(home_no_inprogress_movies_widget)</onclick>
+			<selected>!Skin.HasSetting(home_no_inprogress_movies_widget)</selected>
+		</control>
+		<control type="radiobutton" id="22303">
+			<textcolor>text_primary</textcolor>
+			<include>NaraSkinSettingButton</include>
+			<label>$LOCALIZE[626]</label>
+			<onclick>Skin.ToggleSetting(home_no_inprogress_tvshows_widget)</onclick>
+			<selected>!Skin.HasSetting(home_no_inprogress_tvshows_widget)</selected>
 		</control>
 	</include>
 	<include name="SettingsDialogMovieWidgetsContent">
