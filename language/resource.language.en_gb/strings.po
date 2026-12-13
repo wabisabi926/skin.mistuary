@@ -588,10 +588,6 @@ msgstr ""
 
 #: /xml/SkinSettings.xml
 
-msgctxt "#31157"
-msgid "Edit categories"
-msgstr ""
-
 #: /xml/SkinSettings.xml
 #: /xml/SkinSettings.xml
 
