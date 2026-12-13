@@ -1609,9 +1609,6 @@ msgctxt "#31868"
 msgid "Home hero banner"
 msgstr "Home hero banner"
 
-msgctxt "#31866"
-msgid "Hero banner"
-msgstr "Hero banner"
 
 msgctxt "#31867"
 msgid "Media library row"
