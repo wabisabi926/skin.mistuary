@@ -94,9 +94,11 @@
 				<visible>$PARAM[has_status_icon]</visible>
 			</control>
 			<control type="image">
-				<right>20</right>
+				<!-- 左移让台标离选中条右端留 20px 空隙，不贴边；
+				     宽度同步 80→60，右端 x=942、左端 x=882 不动，不压文字/角标 -->
+				<right>60</right>
 				<top>0</top>
-				<width>80</width>
+				<width>60</width>
 				<aligny>center</aligny>
 				<aspectratio align="center">keep</aspectratio>
 				<visible>!$PARAM[only_label_condition] | ListItem.IsParentFolder</visible>
@@ -142,7 +144,8 @@
 			<focusedlayout height="$PARAM[item_height]" infoupdate="$PARAM[info_update]">
 				<control type="image">
 					<!-- 选中条两端内缩，右端留出滚动条空隙。
-					     文字最左 x=29（频道号居中）、最右图标 right=20，均在底板内。 -->
+					     文字最左 x=29（频道号居中）、频道 logo right=60 / 宽 60，
+					     离框右端留 20px 空隙，左端 x=882 贴文字区右边界，均在底板内。 -->
 					<left>14</left>
 					<top>0</top>
 					<right>40</right>
