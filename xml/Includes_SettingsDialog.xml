@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
 	<expression name="nara_skin_settings_dialog">String.IsEqual(Window(home).Property(settingsdialog_content),moviewidgets) | String.IsEqual(Window(home).Property(settingsdialog_content),tvshowwidgets) | String.IsEqual(Window(home).Property(settingsdialog_content),musicwidgets) | String.IsEqual(Window(home).Property(settingsdialog_content),tvwidgets) | String.IsEqual(Window(home).Property(settingsdialog_content),homewidgets)</expression>
+	<!-- 编辑小组件对话框自适应高度。Kodi 不在 <height> 数值标签和 <param value> 里展开 $VAR，
+	     所以改由 Custom_1101_SettingsDialog.xml 按 settingsdialog_content 分 5 个 include 传纯数字 param。
+	     行数：首页 3 / 电视 6 / 音乐 7 / 电视剧 8 / 电影 9；列表 = n×78+2，面板 = 列表+140（顶104+底36）。 -->
+
 	<include name="SettingsDialogLayouts">
 		<control type="group">
 			<visible>!String.IsEqual(window(home).Property(settingsdialog_content),streamselection)</visible>
@@ -22,14 +26,19 @@
 		</include>
 	</include>
 	<include name="NaraSkinSettingsDialogLayout">
+		<param name="panel_height">844</param>
+		<param name="list_height">704</param>
+		<definition>
 		<control type="group">
 			<centerleft>50%</centerleft>
 			<centertop>50%</centertop>
 			<width>1000</width>
-			<height>800</height>
+			<height>$PARAM[panel_height]</height>
 			<include content="NaraSettingsDialogFrame">
+				<!-- 沿用设置对话框专用 tint：非播放跟「对话框透明度」浮窗档，播放中跟播放档，
+				     与皮肤里其他设置对话框一致。 -->
 				<param name="tint" value="$VAR[NaraSettingsDialogTintVar]" />
-				<param name="height" value="800" />
+				<param name="height" value="$PARAM[panel_height]" />
 				<param name="header_label" value="$INFO[Window(home).Property(settingsdialog_header)]" />
 			</include>
 			<control type="group" id="11000">
@@ -37,7 +46,7 @@
 				<top>104</top>
 				<control type="grouplist" id="11100">
 					<width>936</width>
-					<height>664</height>
+					<height>$PARAM[list_height]</height>
 					<itemgap>2</itemgap>
 					<orientation>vertical</orientation>
 					<onup>11100</onup>
@@ -51,6 +60,7 @@
 				</control>
 			</control>
 		</control>
+		</definition>
 	</include>
 	<include name="SettingsDialogOSDVisible">
 		<visible>!Window.IsActive(DialogSettings.xml) + !Window.IsActive(DialogSlider.xml)</visible>
@@ -319,23 +329,6 @@
 		</control>
 	</include>
 	<include name="SettingsDialogMovieWidgetsContent">
-		<control type="radiobutton" id="22101">
-			<textcolor>text_primary</textcolor>
-			<include>NaraSkinSettingButton</include>
-			<label>$LOCALIZE[31148]</label>
-			<onclick>Skin.ToggleSetting(home_no_movies_categories_widget)</onclick>
-			<selected>!Skin.HasSetting(home_no_movies_categories_widget)</selected>
-		</control>
-		<control type="button" id="22108">
-			<textcolor>text_primary</textcolor>
-			<label>- $LOCALIZE[31157]</label>
-			<include>NaraSkinSettingButton</include>
-			<onclick condition="System.AddonIsEnabled(plugin.library.node.editor)">Dialog.Close(1101)</onclick>
-			<onclick condition="System.AddonIsEnabled(plugin.library.node.editor)">ActivateWindow(programs,plugin://plugin.library.node.editor/?ltype=video,return)</onclick>
-			<onclick condition="System.HasAddon(plugin.library.node.editor) + !System.AddonIsEnabled(plugin.library.node.editor)">EnableAddon(plugin.library.node.editor)</onclick>
-			<onclick condition="!System.HasAddon(plugin.library.node.editor)">InstallAddon(plugin.library.node.editor)</onclick>
-			<enable>!Skin.HasSetting(home_no_movies_categories_widget)</enable>
-		</control>
 		<control type="radiobutton" id="22112">
 			<textcolor>text_primary</textcolor>
 			<include>NaraSkinSettingButton</include>
@@ -392,25 +385,15 @@
 			<onclick>Skin.ToggleSetting(home_no_movies_genres_widget)</onclick>
 			<selected>!Skin.HasSetting(home_no_movies_genres_widget)</selected>
 		</control>
-	</include>
-	<include name="SettingsDialogTVShowWidgetsContent">
 		<control type="radiobutton" id="22101">
 			<textcolor>text_primary</textcolor>
 			<include>NaraSkinSettingButton</include>
 			<label>$LOCALIZE[31148]</label>
-			<onclick>Skin.ToggleSetting(home_no_tvshows_categories_widget)</onclick>
-			<selected>!Skin.HasSetting(home_no_tvshows_categories_widget)</selected>
+			<onclick>Skin.ToggleSetting(home_no_movies_categories_widget)</onclick>
+			<selected>!Skin.HasSetting(home_no_movies_categories_widget)</selected>
 		</control>
-		<control type="button" id="22108">
-			<textcolor>text_primary</textcolor>
-			<label>- $LOCALIZE[31157]</label>
-			<include>NaraSkinSettingButton</include>
-			<onclick condition="System.AddonIsEnabled(plugin.library.node.editor)">Dialog.Close(1101)</onclick>
-			<onclick condition="System.AddonIsEnabled(plugin.library.node.editor)">ActivateWindow(programs,plugin://plugin.library.node.editor/?ltype=video,return)</onclick>
-			<onclick condition="System.HasAddon(plugin.library.node.editor) + !System.AddonIsEnabled(plugin.library.node.editor)">EnableAddon(plugin.library.node.editor)</onclick>
-			<onclick condition="!System.HasAddon(plugin.library.node.editor)">InstallAddon(plugin.library.node.editor)</onclick>
-			<enable>!Skin.HasSetting(home_no_tvshows_categories_widget)</enable>
-		</control>
+	</include>
+	<include name="SettingsDialogTVShowWidgetsContent">
 		<control type="radiobutton" id="22112">
 			<textcolor>text_primary</textcolor>
 			<include>NaraSkinSettingButton</include>
@@ -460,25 +443,15 @@
 			<onclick>Skin.ToggleSetting(home_no_tvshows_genres_widget)</onclick>
 			<selected>!Skin.HasSetting(home_no_tvshows_genres_widget)</selected>
 		</control>
-	</include>
-	<include name="SettingsDialogMusicWidgetsContent">
 		<control type="radiobutton" id="22101">
 			<textcolor>text_primary</textcolor>
 			<include>NaraSkinSettingButton</include>
 			<label>$LOCALIZE[31148]</label>
-			<onclick>Skin.ToggleSetting(home_no_music_categories_widget)</onclick>
-			<selected>!Skin.HasSetting(home_no_music_categories_widget)</selected>
+			<onclick>Skin.ToggleSetting(home_no_tvshows_categories_widget)</onclick>
+			<selected>!Skin.HasSetting(home_no_tvshows_categories_widget)</selected>
 		</control>
-		<control type="button" id="22108">
-			<textcolor>text_primary</textcolor>
-			<label>- $LOCALIZE[31157]</label>
-			<include>NaraSkinSettingButton</include>
-			<onclick condition="System.AddonIsEnabled(plugin.library.node.editor)">Dialog.Close(1101)</onclick>
-			<onclick condition="System.AddonIsEnabled(plugin.library.node.editor)">ActivateWindow(programs,plugin://plugin.library.node.editor/?ltype=music,return)</onclick>
-			<onclick condition="System.HasAddon(plugin.library.node.editor) + !System.AddonIsEnabled(plugin.library.node.editor)">EnableAddon(plugin.library.node.editor)</onclick>
-			<onclick condition="!System.HasAddon(plugin.library.node.editor)">InstallAddon(plugin.library.node.editor)</onclick>
-			<enable>!Skin.HasSetting(home_no_music_categories_widget)</enable>
-		</control>
+	</include>
+	<include name="SettingsDialogMusicWidgetsContent">
 		<control type="radiobutton" id="22102">
 			<textcolor>text_primary</textcolor>
 			<include>NaraSkinSettingButton</include>
@@ -521,15 +494,15 @@
 			<onclick>Skin.ToggleSetting(home_no_music_mostplayedalbums_widget)</onclick>
 			<selected>!Skin.HasSetting(home_no_music_mostplayedalbums_widget)</selected>
 		</control>
-	</include>
-	<include name="SettingsDialogTVWidgetsContent">
 		<control type="radiobutton" id="22101">
 			<textcolor>text_primary</textcolor>
 			<include>NaraSkinSettingButton</include>
 			<label>$LOCALIZE[31148]</label>
-			<onclick>Skin.ToggleSetting(home_no_tv_categories_widget)</onclick>
-			<selected>!Skin.HasSetting(home_no_tv_categories_widget)</selected>
+			<onclick>Skin.ToggleSetting(home_no_music_categories_widget)</onclick>
+			<selected>!Skin.HasSetting(home_no_music_categories_widget)</selected>
 		</control>
+	</include>
+	<include name="SettingsDialogTVWidgetsContent">
 		<control type="radiobutton" id="22102">
 			<textcolor>text_primary</textcolor>
 			<include>NaraSkinSettingButton</include>
@@ -564,6 +537,13 @@
 			<label>$LOCALIZE[19337]</label>
 			<onclick>Skin.ToggleSetting(home_no_tv_savedsearches_widget)</onclick>
 			<selected>!Skin.HasSetting(home_no_tv_savedsearches_widget)</selected>
+		</control>
+		<control type="radiobutton" id="22101">
+			<textcolor>text_primary</textcolor>
+			<include>NaraSkinSettingButton</include>
+			<label>$LOCALIZE[31148]</label>
+			<onclick>Skin.ToggleSetting(home_no_tv_categories_widget)</onclick>
+			<selected>!Skin.HasSetting(home_no_tv_categories_widget)</selected>
 		</control>
 	</include>
 </includes>

@@ -136,6 +136,36 @@ class HomeLibrariesPageTest(unittest.TestCase):
                 block = self.home.split('value="%s"' % sid, 1)[1].split("</include>", 1)[0]
                 self.assertIn('<param name="height" value="818"/>', block)
 
+    def test_edit_widgets_dialog_height_adapts_to_row_count(self):
+        """编辑小组件对话框按内容行数自适应高度。
+
+        必须走 $PARAM 文本分派——Kodi 不在 <height> 数值标签和 <param value> 里解析 $VAR，
+        用 $VAR 会让面板高度变 0、列表裸奔（2026-12-13 实机翻车）。"""
+        dlg = self.settings_dialog
+        win = read("Custom_1101_SettingsDialog.xml")
+        # 布局用默认高度的 $PARAM 占位，不再写死 920/780，也不能用 $VAR
+        self.assertIn('<height>$PARAM[panel_height]</height>', dlg)
+        self.assertIn('<height>$PARAM[list_height]</height>', dlg)
+        self.assertIn('<param name="height" value="$PARAM[panel_height]" />', dlg)
+        self.assertNotIn('<height>920</height>', dlg)
+        self.assertNotIn('<height>780</height>', dlg)
+        self.assertNotIn('NaraSkinWidgetsPanelHeightVar', dlg)
+        self.assertNotIn('NaraSkinWidgetsListHeightVar', dlg)
+        # 沿用设置对话框专用 tint（非播放跟对话框透明度、播放中跟播放档），与其他设置对话框一致
+        frame_call = dlg.split('<include content="NaraSettingsDialogFrame">', 1)[1].split('</include>', 1)[0]
+        self.assertIn('<param name="tint" value="$VAR[NaraSettingsDialogTintVar]" />', frame_call)
+        # 五个 content 各一个 include 传纯数字：面板/列表 = (n×78+2+140, n×78+2)
+        # 行数：首页3/电视6/音乐7/电视剧8/电影9
+        for content, rows in (("homewidgets", 3), ("tvwidgets", 6), ("musicwidgets", 7),
+                              ("tvshowwidgets", 8), ("moviewidgets", 9)):
+            panel, hlist = rows * 78 + 142, rows * 78 + 2
+            block = win.split('settingsdialog_content),%s)' % content, 1)[1].split('</include>', 1)[0]
+            self.assertIn('<param name="panel_height" value="%d" />' % panel, block)
+            self.assertIn('<param name="list_height" value="%d" />' % hlist, block)
+        # 布局默认兜底 = 电影 9 行
+        self.assertIn('<param name="panel_height">844</param>', dlg)
+        self.assertIn('<param name="list_height">704</param>', dlg)
+
     def test_music_album_grid_option_a(self):
         card = self.includes.split('<include name="HomeWidgetAlbumCard">', 1)[1]
         card = card.split('<include name="WidgetListSquare">', 1)[0]
@@ -143,7 +173,13 @@ class HomeLibrariesPageTest(unittest.TestCase):
         self.assertIn('<height>222</height>', card)
         self.assertIn('mask_222x222_r9.png', card)
         self.assertIn('ring_card_224x224_r10.png', card)
-        self.assertIn('<top>226</top>', card)
+        # 2026-12-13: 非专辑分支由 textbox 改成单行 label（top 233 / height 30）+ 聚焦滚动，
+        # 修复长插件名在 222 宽下折行、第二行被 44 高度裁掉的问题。锁住这些值防止回退。
+        self.assertIn('<top>233</top>', card)
+        self.assertIn('<height>30</height>', card)
+        self.assertIn('<label>$PARAM[single_label]</label>', card)
+        self.assertIn('<scroll>$PARAM[focused]</scroll>', card)
+        # 专辑分支仍是两行：专辑名 228 / 歌手 260
         self.assertIn('<top>228</top>', card)
         self.assertIn('<top>260</top>', card)
 

@@ -392,10 +392,6 @@ msgctxt "#31155"
 msgid "No bookmarks created yet."
 msgstr "尚未创建书签。"
 
-msgctxt "#31157"
-msgid "Edit categories"
-msgstr "编辑类别"
-
 msgctxt "#31160"
 msgid "Show media flags"
 msgstr "显示媒体标识"
