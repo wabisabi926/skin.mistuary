@@ -1465,8 +1465,8 @@ msgid "Heaviest"
 msgstr "Heaviest"
 
 msgctxt "#31830"
-msgid "Dimming of background artwork on all pages; higher levels dim more. Default Light."
-msgstr "Dimming of background artwork on all pages; higher levels dim more. Default Light."
+msgid "Background dimming levels; affects the scrim and artwork brightness. Default Light. Fixed fallback images on some pages do not follow this setting."
+msgstr "Background dimming levels; affects the scrim and artwork brightness. Default Light. Fixed fallback images on some pages do not follow this setting."
 
 msgctxt "#31835"
 msgid "No media library found. Add a local video library or install the Emby add-on and sync."
@@ -1481,8 +1481,8 @@ msgid "Home background rotation"
 msgstr "Home background rotation"
 
 msgctxt "#31838"
-msgid "With nothing focused on Home, the background switches every 5 seconds; off keeps the first item."
-msgstr "With nothing focused on Home, the background switches every 5 seconds; off keeps the first item."
+msgid "On the Home media library section, the background switches every 5 seconds while no card is focused; off keeps the first item."
+msgstr "On the Home media library section, the background switches every 5 seconds while no card is focused; off keeps the first item."
 
 msgctxt "#31839"
 msgid "Artwork glow strength"

@@ -877,7 +877,7 @@ msgstr "通透"
 
 msgctxt "#31725"
 msgid "Balanced"
-msgstr "适中"
+msgstr "均衡"
 
 msgctxt "#31726"
 msgid "Dense"
@@ -1244,8 +1244,8 @@ msgid "Heaviest"
 msgstr "最重"
 
 msgctxt "#31830"
-msgid "Dimming of background artwork on all pages; higher levels dim more. Default Light."
-msgstr "所有页面背景图的压暗程度；档位越高，压暗越强。默认较轻。"
+msgid "Background dimming levels; affects the scrim and artwork brightness. Default Light. Fixed fallback images on some pages do not follow this setting."
+msgstr "背景压暗档位，影响遮罩与剧照底层亮度；默认较轻，部分页面的固定底图不跟随。"
 
 msgctxt "#31835"
 msgid "No media library found. Add a local video library or install the Emby add-on and sync."
@@ -1260,8 +1260,8 @@ msgid "Home background rotation"
 msgstr "首页背景轮播"
 
 msgctxt "#31838"
-msgid "With nothing focused on Home, the background switches every 5 seconds; off keeps the first item."
-msgstr "首页未选中任何项目时，背景每 5 秒切换一次；关闭后保持首项。"
+msgid "On the Home media library section, the background switches every 5 seconds while no card is focused; off keeps the first item."
+msgstr "首页媒体库分区未聚焦卡片时，背景每 5 秒切换一次；关闭后保持首项。"
 
 msgctxt "#31839"
 msgid "Artwork glow strength"
