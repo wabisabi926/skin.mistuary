@@ -297,7 +297,7 @@
 				<control type="group" id="5000">
 					<visible>String.IsEqual(Window(home).Property(Home.Section),movies)</visible>
 					<include>Visible_Fade</include>
-					<include content="HomeFocusedItemHero" condition="Library.HasContent(movies) + !Skin.HasSetting(home_no_movies_recentlyadded_widget) + !Skin.HasSetting(home_no_movies_hero)">
+					<include content="HomeFocusedItemHero" condition="Library.HasContent(movies) + !Skin.HasSetting(home_no_movies_recentlyadded_widget)">
 						<param name="id" value="5200001"/>
 						<param name="hero_top" value="200"/>
 						<param name="compact_split" value="true"/>
@@ -310,7 +310,7 @@
 						<param name="visible" value="String.IsEmpty(Window(home).Property(Home.movies.Hero)) | String.IsEqual(Window(home).Property(Home.movies.Hero),5200)"/>
 						<param name="metadata" value="$INFO[Container(5200).ListItem.Year]$INFO[Container(5200).ListItem.Duration,  &#183;  ]$INFO[Container(5200).ListItem.Genre,  &#183;  ]"/>
 					</include>
-					<include content="HomeFocusedItemHero" condition="Library.HasContent(movies) + !Skin.HasSetting(home_no_movies_premieres_widget) + !Skin.HasSetting(home_no_movies_hero)">
+					<include content="HomeFocusedItemHero" condition="Library.HasContent(movies) + !Skin.HasSetting(home_no_movies_premieres_widget)">
 						<param name="id" value="5800001"/>
 						<param name="hero_top" value="200"/>
 						<param name="compact_split" value="true"/>
@@ -323,7 +323,7 @@
 						<param name="visible" value="String.IsEqual(Window(home).Property(Home.movies.Hero),5800)"/>
 						<param name="metadata" value="$INFO[Container(5800).ListItem.Year]$INFO[Container(5800).ListItem.Duration,  &#183;  ]$INFO[Container(5800).ListItem.Genre,  &#183;  ]"/>
 					</include>
-					<include content="HomeFocusedItemHero" condition="Library.HasContent(movies) + Skin.HasSetting(home_movies_unwatched_widget) + !Skin.HasSetting(home_no_movies_hero)">
+					<include content="HomeFocusedItemHero" condition="Library.HasContent(movies) + Skin.HasSetting(home_movies_unwatched_widget)">
 						<param name="id" value="5750001"/>
 						<param name="hero_top" value="200"/>
 						<param name="compact_split" value="true"/>
@@ -336,7 +336,7 @@
 						<param name="visible" value="String.IsEqual(Window(home).Property(Home.movies.Hero),5750)"/>
 						<param name="metadata" value="$INFO[Container(5750).ListItem.Year]$INFO[Container(5750).ListItem.Duration,  &#183;  ]$INFO[Container(5750).ListItem.Genre,  &#183;  ]"/>
 					</include>
-					<include content="HomeFocusedItemHero" condition="Library.HasContent(movies) + !Skin.HasSetting(home_no_movies_highrated_widget) + !Skin.HasSetting(home_no_movies_hero)">
+					<include content="HomeFocusedItemHero" condition="Library.HasContent(movies) + !Skin.HasSetting(home_no_movies_highrated_widget)">
 						<param name="id" value="5300001"/>
 						<param name="hero_top" value="200"/>
 						<param name="compact_split" value="true"/>
@@ -349,7 +349,7 @@
 						<param name="visible" value="String.IsEqual(Window(home).Property(Home.movies.Hero),5300)"/>
 						<param name="metadata" value="$INFO[Container(5300).ListItem.Year]$INFO[Container(5300).ListItem.Duration,  &#183;  ]$INFO[Container(5300).ListItem.Genre,  &#183;  ]"/>
 					</include>
-					<include content="HomeFocusedItemHero" condition="Library.HasContent(movies) + !Skin.HasSetting(home_no_movies_random_widget) + !Skin.HasSetting(home_no_movies_hero)">
+					<include content="HomeFocusedItemHero" condition="Library.HasContent(movies) + !Skin.HasSetting(home_no_movies_random_widget)">
 						<param name="id" value="5400001"/>
 						<param name="hero_top" value="200"/>
 						<param name="compact_split" value="true"/>
@@ -362,7 +362,7 @@
 						<param name="visible" value="String.IsEqual(Window(home).Property(Home.movies.Hero),5400)"/>
 						<param name="metadata" value="$INFO[Container(5400).ListItem.Year]$INFO[Container(5400).ListItem.Duration,  &#183;  ]$INFO[Container(5400).ListItem.Genre,  &#183;  ]"/>
 					</include>
-					<include content="HomeFocusedItemHero" condition="Library.HasContent(movies) + !Skin.HasSetting(home_no_movies_sets_widget) + !Skin.HasSetting(home_no_movies_hero)">
+					<include content="HomeFocusedItemHero" condition="Library.HasContent(movies) + !Skin.HasSetting(home_no_movies_sets_widget)">
 						<param name="id" value="5600001"/>
 						<param name="hero_top" value="200"/>
 						<param name="compact_split" value="true"/>
@@ -380,7 +380,7 @@
 						<include>HomeVideoGroupListCommon</include>
 						<include content="HomeVideoPage">
 							<param name="id" value="5002"/>
-							<param name="visible" value="[Integer.IsGreater(Container(5100).NumItems,0) | Container(5100).IsUpdating] | $EXP[NaraHomeMovieLibrariesVisible]"/>
+							<param name="visible" value="!Skin.HasSetting(home_no_movies_libraries_widget) + [[Integer.IsGreater(Container(5100).NumItems,0) | Container(5100).IsUpdating] | $EXP[NaraHomeMovieLibrariesVisible]]"/>
 							<include content="HomeVideoPageContent">
 								<param name="top" value="0"/>
 								<param name="active" value="String.IsEmpty(Window(home).Property(Home.movies.Page)) | String.IsEqual(Window(home).Property(Home.movies.Page),first)"/>
@@ -725,7 +725,7 @@
 				<control type="group" id="6000">
 					<visible>String.IsEqual(Window(home).Property(Home.Section),tvshows)</visible>
 					<include>Visible_Fade</include>
-					<include content="HomeFocusedItemHero" condition="Library.HasContent(tvshows) + !Skin.HasSetting(home_no_tvshows_recentlyaddedepisodes_widget) + !Skin.HasSetting(home_no_tvshows_hero)">
+					<include content="HomeFocusedItemHero" condition="Library.HasContent(tvshows) + !Skin.HasSetting(home_no_tvshows_recentlyaddedepisodes_widget)">
 						<param name="id" value="6200001"/>
 						<param name="hero_top" value="200"/>
 						<param name="compact_split" value="true"/>
@@ -738,7 +738,7 @@
 						<param name="visible" value="String.IsEmpty(Window(home).Property(Home.tvshows.Hero)) | String.IsEqual(Window(home).Property(Home.tvshows.Hero),6200)"/>
 						<param name="metadata" value="$INFO[Container(6200).ListItem.Year]$INFO[Container(6200).ListItem.Genre,  &#183;  ]"/>
 					</include>
-					<include content="HomeFocusedItemHero" condition="Library.HasContent(tvshows) + !Skin.HasSetting(home_no_tvshows_premieres_widget) + !Skin.HasSetting(home_no_tvshows_hero)">
+					<include content="HomeFocusedItemHero" condition="Library.HasContent(tvshows) + !Skin.HasSetting(home_no_tvshows_premieres_widget)">
 						<param name="id" value="6700001"/>
 						<param name="hero_top" value="200"/>
 						<param name="compact_split" value="true"/>
@@ -751,7 +751,7 @@
 						<param name="visible" value="String.IsEqual(Window(home).Property(Home.tvshows.Hero),6700)"/>
 						<param name="metadata" value="$INFO[Container(6700).ListItem.Year]$INFO[Container(6700).ListItem.Genre,  &#183;  ]"/>
 					</include>
-					<include content="HomeFocusedItemHero" condition="Library.HasContent(tvshows) + Skin.HasSetting(home_tvshows_unwatched_widget) + !Skin.HasSetting(home_no_tvshows_hero)">
+					<include content="HomeFocusedItemHero" condition="Library.HasContent(tvshows) + Skin.HasSetting(home_tvshows_unwatched_widget)">
 						<param name="id" value="6750001"/>
 						<param name="hero_top" value="200"/>
 						<param name="compact_split" value="true"/>
@@ -764,7 +764,7 @@
 						<param name="visible" value="String.IsEqual(Window(home).Property(Home.tvshows.Hero),6750)"/>
 						<param name="metadata" value="$INFO[Container(6750).ListItem.Year]$INFO[Container(6750).ListItem.Genre,  &#183;  ]"/>
 					</include>
-					<include content="HomeFocusedItemHero" condition="Library.HasContent(tvshows) + !Skin.HasSetting(home_no_tvshows_highrated_widget) + !Skin.HasSetting(home_no_tvshows_hero)">
+					<include content="HomeFocusedItemHero" condition="Library.HasContent(tvshows) + !Skin.HasSetting(home_no_tvshows_highrated_widget)">
 						<param name="id" value="6300001"/>
 						<param name="hero_top" value="200"/>
 						<param name="compact_split" value="true"/>
@@ -777,7 +777,7 @@
 						<param name="visible" value="String.IsEqual(Window(home).Property(Home.tvshows.Hero),6300)"/>
 						<param name="metadata" value="$INFO[Container(6300).ListItem.Year]$INFO[Container(6300).ListItem.Genre,  &#183;  ]"/>
 					</include>
-					<include content="HomeFocusedItemHero" condition="Library.HasContent(tvshows) + !Skin.HasSetting(home_no_tvshows_random_widget) + !Skin.HasSetting(home_no_tvshows_hero)">
+					<include content="HomeFocusedItemHero" condition="Library.HasContent(tvshows) + !Skin.HasSetting(home_no_tvshows_random_widget)">
 						<param name="id" value="6800001"/>
 						<param name="hero_top" value="200"/>
 						<param name="compact_split" value="true"/>
@@ -794,7 +794,7 @@
 						<include>HomeVideoGroupListCommon</include>
 						<include content="HomeVideoPage">
 							<param name="id" value="6002"/>
-							<param name="visible" value="[Integer.IsGreater(Container(6100).NumItems,0) | Container(6100).IsUpdating] | $EXP[NaraHomeTVShowLibrariesVisible]"/>
+							<param name="visible" value="!Skin.HasSetting(home_no_tvshows_libraries_widget) + [[Integer.IsGreater(Container(6100).NumItems,0) | Container(6100).IsUpdating] | $EXP[NaraHomeTVShowLibrariesVisible]]"/>
 							<include content="HomeVideoPageContent">
 								<param name="top" value="0"/>
 								<param name="active" value="String.IsEmpty(Window(home).Property(Home.tvshows.Page)) | String.IsEqual(Window(home).Property(Home.tvshows.Page),first)"/>
