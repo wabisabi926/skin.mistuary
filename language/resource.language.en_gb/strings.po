@@ -1157,8 +1157,8 @@ msgid "Source of the main rating: TMDb, IMDb, Douban or Auto. Default TMDb."
 msgstr "Source of the main rating: TMDb, IMDb, Douban or Auto. Default TMDb."
 
 msgctxt "#31741"
-msgid "Follows the language setting; or fixes the original title, or the order of original/localised titles."
-msgstr "Follows the language setting; or fixes the original title, or the order of original/localised titles."
+msgid "Follows the language setting; fixes the original title, or puts the original/localised title first."
+msgstr "Follows the language setting; fixes the original title, or puts the original/localised title first."
 
 msgctxt "#31742"
 msgid "Opacity for pages, the settings page/sidebar and cards; higher is more opaque. Balanced by default."
