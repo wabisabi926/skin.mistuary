@@ -9,7 +9,7 @@
 				<left>30</left>
 				<top>0</top>
 				<right>30</right>
-				<font>font36_title</font>
+				<font>font13</font>
 				<aligny>center</aligny>
 				<visible>$PARAM[only_label_condition]</visible>
 				<label>$INFO[ListItem.Label]</label>
@@ -44,6 +44,7 @@
 					<right>120</right>
 					<top>10</top>
 					<height>30</height>
+					<font>font13</font>
 					<aligny>top</aligny>
 					<label>$PARAM[label1]</label>
 					<textcolor>$PARAM[textcolor]</textcolor>
