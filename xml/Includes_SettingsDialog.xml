@@ -311,12 +311,21 @@
 			<onclick condition="!System.HasAddon(plugin.library.node.editor)">InstallAddon(plugin.library.node.editor)</onclick>
 			<enable>!Skin.HasSetting(home_no_movies_categories_widget)</enable>
 		</control>
+		<!-- 原 22102「正在观看的电影」已移到首页，此开关控制的行在电影页 rail_visible=false，
+		     对话框里再显示就是空壳，改为电影页真正可见的 Hero + 媒体库两行。 -->
 		<control type="radiobutton" id="22102">
 			<textcolor>text_primary</textcolor>
 			<include>NaraSkinSettingButton</include>
-			<label>$LOCALIZE[31010]</label>
-			<onclick>Skin.ToggleSetting(home_no_movies_inprogress_widget)</onclick>
-			<selected>!Skin.HasSetting(home_no_movies_inprogress_widget)</selected>
+			<label>$LOCALIZE[31866]</label>
+			<onclick>Skin.ToggleSetting(home_no_movies_hero)</onclick>
+			<selected>!Skin.HasSetting(home_no_movies_hero)</selected>
+		</control>
+		<control type="radiobutton" id="22112">
+			<textcolor>text_primary</textcolor>
+			<include>NaraSkinSettingButton</include>
+			<label>$LOCALIZE[31867]</label>
+			<onclick>Skin.ToggleSetting(home_no_movies_libraries_widget)</onclick>
+			<selected>!Skin.HasSetting(home_no_movies_libraries_widget)</selected>
 		</control>
 		<control type="radiobutton" id="22103">
 			<textcolor>text_primary</textcolor>
@@ -386,12 +395,21 @@
 			<onclick condition="!System.HasAddon(plugin.library.node.editor)">InstallAddon(plugin.library.node.editor)</onclick>
 			<enable>!Skin.HasSetting(home_no_tvshows_categories_widget)</enable>
 		</control>
+		<!-- 原 22102「正在观看的剧集」已移到首页，此开关控制的行在电视剧页 rail_visible=false，
+		     对话框里再显示就是空壳，改为电视剧页真正可见的 Hero + 媒体库两行。 -->
 		<control type="radiobutton" id="22102">
 			<textcolor>text_primary</textcolor>
 			<include>NaraSkinSettingButton</include>
-			<label>$LOCALIZE[626]</label>
-			<onclick>Skin.ToggleSetting(home_no_tvshows_inprogress_widget)</onclick>
-			<selected>!Skin.HasSetting(home_no_tvshows_inprogress_widget)</selected>
+			<label>$LOCALIZE[31866]</label>
+			<onclick>Skin.ToggleSetting(home_no_tvshows_hero)</onclick>
+			<selected>!Skin.HasSetting(home_no_tvshows_hero)</selected>
+		</control>
+		<control type="radiobutton" id="22112">
+			<textcolor>text_primary</textcolor>
+			<include>NaraSkinSettingButton</include>
+			<label>$LOCALIZE[31867]</label>
+			<onclick>Skin.ToggleSetting(home_no_tvshows_libraries_widget)</onclick>
+			<selected>!Skin.HasSetting(home_no_tvshows_libraries_widget)</selected>
 		</control>
 		<control type="radiobutton" id="22103">
 			<textcolor>text_primary</textcolor>

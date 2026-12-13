@@ -1597,3 +1597,11 @@ msgctxt "#31611"
 msgid "System"
 msgstr "System"
 
+msgctxt "#31866"
+msgid "Hero banner"
+msgstr "Hero banner"
+
+msgctxt "#31867"
+msgid "Media library row"
+msgstr "Media library row"
+

@@ -295,7 +295,7 @@
 				<control type="group" id="5000">
 					<visible>String.IsEqual(Window(home).Property(Home.Section),movies)</visible>
 					<include>Visible_Fade</include>
-					<include content="HomeFocusedItemHero" condition="Library.HasContent(movies) + !Skin.HasSetting(home_no_movies_recentlyadded_widget)">
+					<include content="HomeFocusedItemHero" condition="Library.HasContent(movies) + !Skin.HasSetting(home_no_movies_recentlyadded_widget) + !Skin.HasSetting(home_no_movies_hero)">
 						<param name="id" value="5200001"/>
 						<param name="hero_top" value="200"/>
 						<param name="compact_split" value="true"/>
@@ -308,7 +308,7 @@
 						<param name="visible" value="String.IsEmpty(Window(home).Property(Home.movies.Hero)) | String.IsEqual(Window(home).Property(Home.movies.Hero),5200)"/>
 						<param name="metadata" value="$INFO[Container(5200).ListItem.Year]$INFO[Container(5200).ListItem.Duration,  &#183;  ]$INFO[Container(5200).ListItem.Genre,  &#183;  ]"/>
 					</include>
-					<include content="HomeFocusedItemHero" condition="Library.HasContent(movies) + !Skin.HasSetting(home_no_movies_premieres_widget)">
+					<include content="HomeFocusedItemHero" condition="Library.HasContent(movies) + !Skin.HasSetting(home_no_movies_premieres_widget) + !Skin.HasSetting(home_no_movies_hero)">
 						<param name="id" value="5800001"/>
 						<param name="hero_top" value="200"/>
 						<param name="compact_split" value="true"/>
@@ -321,7 +321,7 @@
 						<param name="visible" value="String.IsEqual(Window(home).Property(Home.movies.Hero),5800)"/>
 						<param name="metadata" value="$INFO[Container(5800).ListItem.Year]$INFO[Container(5800).ListItem.Duration,  &#183;  ]$INFO[Container(5800).ListItem.Genre,  &#183;  ]"/>
 					</include>
-					<include content="HomeFocusedItemHero" condition="Library.HasContent(movies) + Skin.HasSetting(home_movies_unwatched_widget)">
+					<include content="HomeFocusedItemHero" condition="Library.HasContent(movies) + Skin.HasSetting(home_movies_unwatched_widget) + !Skin.HasSetting(home_no_movies_hero)">
 						<param name="id" value="5750001"/>
 						<param name="hero_top" value="200"/>
 						<param name="compact_split" value="true"/>
@@ -334,7 +334,7 @@
 						<param name="visible" value="String.IsEqual(Window(home).Property(Home.movies.Hero),5750)"/>
 						<param name="metadata" value="$INFO[Container(5750).ListItem.Year]$INFO[Container(5750).ListItem.Duration,  &#183;  ]$INFO[Container(5750).ListItem.Genre,  &#183;  ]"/>
 					</include>
-					<include content="HomeFocusedItemHero" condition="Library.HasContent(movies) + !Skin.HasSetting(home_no_movies_highrated_widget)">
+					<include content="HomeFocusedItemHero" condition="Library.HasContent(movies) + !Skin.HasSetting(home_no_movies_highrated_widget) + !Skin.HasSetting(home_no_movies_hero)">
 						<param name="id" value="5300001"/>
 						<param name="hero_top" value="200"/>
 						<param name="compact_split" value="true"/>
@@ -347,7 +347,7 @@
 						<param name="visible" value="String.IsEqual(Window(home).Property(Home.movies.Hero),5300)"/>
 						<param name="metadata" value="$INFO[Container(5300).ListItem.Year]$INFO[Container(5300).ListItem.Duration,  &#183;  ]$INFO[Container(5300).ListItem.Genre,  &#183;  ]"/>
 					</include>
-					<include content="HomeFocusedItemHero" condition="Library.HasContent(movies) + !Skin.HasSetting(home_no_movies_random_widget)">
+					<include content="HomeFocusedItemHero" condition="Library.HasContent(movies) + !Skin.HasSetting(home_no_movies_random_widget) + !Skin.HasSetting(home_no_movies_hero)">
 						<param name="id" value="5400001"/>
 						<param name="hero_top" value="200"/>
 						<param name="compact_split" value="true"/>
@@ -360,7 +360,7 @@
 						<param name="visible" value="String.IsEqual(Window(home).Property(Home.movies.Hero),5400)"/>
 						<param name="metadata" value="$INFO[Container(5400).ListItem.Year]$INFO[Container(5400).ListItem.Duration,  &#183;  ]$INFO[Container(5400).ListItem.Genre,  &#183;  ]"/>
 					</include>
-					<include content="HomeFocusedItemHero" condition="Library.HasContent(movies) + !Skin.HasSetting(home_no_movies_sets_widget)">
+					<include content="HomeFocusedItemHero" condition="Library.HasContent(movies) + !Skin.HasSetting(home_no_movies_sets_widget) + !Skin.HasSetting(home_no_movies_hero)">
 						<param name="id" value="5600001"/>
 						<param name="hero_top" value="200"/>
 						<param name="compact_split" value="true"/>
@@ -412,7 +412,7 @@
 										<param name="update_hero" value="false"/>
 									</include>
 									<!-- 2026-11-18：首页改为跨类型续播，库墙回到电影页正常显示。 -->
-									<include content="HomeMediaLibraryRail" condition="Library.HasContent(movies) + System.AddonIsEnabled(plugin.service.emby-next-gen) + [Skin.HasSetting(nara_libsrc_emby) | [!Skin.HasSetting(nara_libsrc_emby) + !Skin.HasSetting(nara_libsrc_local)]]">
+									<include content="HomeMediaLibraryRail" condition="Library.HasContent(movies) + System.AddonIsEnabled(plugin.service.emby-next-gen) + [Skin.HasSetting(nara_libsrc_emby) | [!Skin.HasSetting(nara_libsrc_emby) + !Skin.HasSetting(nara_libsrc_local)]] + !Skin.HasSetting(home_no_movies_libraries_widget)">
 										<param name="content_path" value="videodb://movies/tags/"/>
 										<param name="widget_header" value="$LOCALIZE[31616]"/>
 										<param name="widget_target" value="videos"/>
@@ -430,7 +430,7 @@
 									</include>
 									<!-- 本地档，或自动档且无 E4K：helper 把 sources.xml 的 video source 列成媒体库。
 									     与上面的 E4K include 互斥，避免同 id 容器重复。 -->
-									<include content="HomeMediaLibraryRail" condition="Library.HasContent(movies) + System.AddonIsEnabled(script.mistuary.helper) + [Skin.HasSetting(nara_libsrc_local) | [!Skin.HasSetting(nara_libsrc_emby) + !Skin.HasSetting(nara_libsrc_local) + !System.AddonIsEnabled(plugin.service.emby-next-gen)]]">
+									<include content="HomeMediaLibraryRail" condition="Library.HasContent(movies) + System.AddonIsEnabled(script.mistuary.helper) + [Skin.HasSetting(nara_libsrc_local) | [!Skin.HasSetting(nara_libsrc_emby) + !Skin.HasSetting(nara_libsrc_local) + !System.AddonIsEnabled(plugin.service.emby-next-gen)]] + !Skin.HasSetting(home_no_movies_libraries_widget)">
 										<param name="content_path" value="plugin://script.mistuary.helper/?mode=libraries&amp;type=movies"/>
 										<param name="widget_header" value="$LOCALIZE[31616]"/>
 										<param name="widget_target" value="videos"/>
@@ -723,7 +723,7 @@
 				<control type="group" id="6000">
 					<visible>String.IsEqual(Window(home).Property(Home.Section),tvshows)</visible>
 					<include>Visible_Fade</include>
-					<include content="HomeFocusedItemHero" condition="Library.HasContent(tvshows) + !Skin.HasSetting(home_no_tvshows_recentlyaddedepisodes_widget)">
+					<include content="HomeFocusedItemHero" condition="Library.HasContent(tvshows) + !Skin.HasSetting(home_no_tvshows_recentlyaddedepisodes_widget) + !Skin.HasSetting(home_no_tvshows_hero)">
 						<param name="id" value="6200001"/>
 						<param name="hero_top" value="200"/>
 						<param name="compact_split" value="true"/>
@@ -736,7 +736,7 @@
 						<param name="visible" value="String.IsEmpty(Window(home).Property(Home.tvshows.Hero)) | String.IsEqual(Window(home).Property(Home.tvshows.Hero),6200)"/>
 						<param name="metadata" value="$INFO[Container(6200).ListItem.Year]$INFO[Container(6200).ListItem.Genre,  &#183;  ]"/>
 					</include>
-					<include content="HomeFocusedItemHero" condition="Library.HasContent(tvshows) + !Skin.HasSetting(home_no_tvshows_premieres_widget)">
+					<include content="HomeFocusedItemHero" condition="Library.HasContent(tvshows) + !Skin.HasSetting(home_no_tvshows_premieres_widget) + !Skin.HasSetting(home_no_tvshows_hero)">
 						<param name="id" value="6700001"/>
 						<param name="hero_top" value="200"/>
 						<param name="compact_split" value="true"/>
@@ -749,7 +749,7 @@
 						<param name="visible" value="String.IsEqual(Window(home).Property(Home.tvshows.Hero),6700)"/>
 						<param name="metadata" value="$INFO[Container(6700).ListItem.Year]$INFO[Container(6700).ListItem.Genre,  &#183;  ]"/>
 					</include>
-					<include content="HomeFocusedItemHero" condition="Library.HasContent(tvshows) + Skin.HasSetting(home_tvshows_unwatched_widget)">
+					<include content="HomeFocusedItemHero" condition="Library.HasContent(tvshows) + Skin.HasSetting(home_tvshows_unwatched_widget) + !Skin.HasSetting(home_no_tvshows_hero)">
 						<param name="id" value="6750001"/>
 						<param name="hero_top" value="200"/>
 						<param name="compact_split" value="true"/>
@@ -762,7 +762,7 @@
 						<param name="visible" value="String.IsEqual(Window(home).Property(Home.tvshows.Hero),6750)"/>
 						<param name="metadata" value="$INFO[Container(6750).ListItem.Year]$INFO[Container(6750).ListItem.Genre,  &#183;  ]"/>
 					</include>
-					<include content="HomeFocusedItemHero" condition="Library.HasContent(tvshows) + !Skin.HasSetting(home_no_tvshows_highrated_widget)">
+					<include content="HomeFocusedItemHero" condition="Library.HasContent(tvshows) + !Skin.HasSetting(home_no_tvshows_highrated_widget) + !Skin.HasSetting(home_no_tvshows_hero)">
 						<param name="id" value="6300001"/>
 						<param name="hero_top" value="200"/>
 						<param name="compact_split" value="true"/>
@@ -775,7 +775,7 @@
 						<param name="visible" value="String.IsEqual(Window(home).Property(Home.tvshows.Hero),6300)"/>
 						<param name="metadata" value="$INFO[Container(6300).ListItem.Year]$INFO[Container(6300).ListItem.Genre,  &#183;  ]"/>
 					</include>
-					<include content="HomeFocusedItemHero" condition="Library.HasContent(tvshows) + !Skin.HasSetting(home_no_tvshows_random_widget)">
+					<include content="HomeFocusedItemHero" condition="Library.HasContent(tvshows) + !Skin.HasSetting(home_no_tvshows_random_widget) + !Skin.HasSetting(home_no_tvshows_hero)">
 						<param name="id" value="6800001"/>
 						<param name="hero_top" value="200"/>
 						<param name="compact_split" value="true"/>
@@ -831,7 +831,7 @@
 										<param name="update_hero" value="false"/>
 									</include>
 									<!-- 2026-11-18：首页改为跨类型续播，库墙回到电视剧页正常显示。 -->
-									<include content="HomeMediaLibraryRail" condition="Library.HasContent(tvshows) + System.AddonIsEnabled(plugin.service.emby-next-gen) + [Skin.HasSetting(nara_libsrc_emby) | [!Skin.HasSetting(nara_libsrc_emby) + !Skin.HasSetting(nara_libsrc_local)]]">
+									<include content="HomeMediaLibraryRail" condition="Library.HasContent(tvshows) + System.AddonIsEnabled(plugin.service.emby-next-gen) + [Skin.HasSetting(nara_libsrc_emby) | [!Skin.HasSetting(nara_libsrc_emby) + !Skin.HasSetting(nara_libsrc_local)]] + !Skin.HasSetting(home_no_tvshows_libraries_widget)">
 										<param name="content_path" value="videodb://tvshows/tags/"/>
 										<param name="widget_header" value="$LOCALIZE[31616]"/>
 										<param name="widget_target" value="videos"/>
@@ -849,7 +849,7 @@
 									</include>
 									<!-- 本地档，或自动档且无 E4K：helper 按 MyVideos 的入库类型分电影/剧集，
 									     未设类型的源只在电影页兜底出现。 -->
-									<include content="HomeMediaLibraryRail" condition="Library.HasContent(tvshows) + System.AddonIsEnabled(script.mistuary.helper) + [Skin.HasSetting(nara_libsrc_local) | [!Skin.HasSetting(nara_libsrc_emby) + !Skin.HasSetting(nara_libsrc_local) + !System.AddonIsEnabled(plugin.service.emby-next-gen)]]">
+									<include content="HomeMediaLibraryRail" condition="Library.HasContent(tvshows) + System.AddonIsEnabled(script.mistuary.helper) + [Skin.HasSetting(nara_libsrc_local) | [!Skin.HasSetting(nara_libsrc_emby) + !Skin.HasSetting(nara_libsrc_local) + !System.AddonIsEnabled(plugin.service.emby-next-gen)]] + !Skin.HasSetting(home_no_tvshows_libraries_widget)">
 										<param name="content_path" value="plugin://script.mistuary.helper/?mode=libraries&amp;type=tvshows"/>
 										<param name="widget_header" value="$LOCALIZE[31616]"/>
 										<param name="widget_target" value="videos"/>
