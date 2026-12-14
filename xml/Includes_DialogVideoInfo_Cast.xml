@@ -30,7 +30,9 @@
 				<label>$LOCALIZE[20457]</label>
 				<visible>Container.Content(Sets)</visible>
 			</control>
-			<control type="panel" id="50">
+			<!-- 必须用 list 而不是 panel：Kodi 的水平 panel 会把 Down 映射成 MoveRight
+			     并在成功后直接 return，<ondown> 永远不执行（实测 2026-12-14）。 -->
+			<control type="list" id="50">
 				<top>24</top>
 				<width>1760</width>
 				<height>208</height>
@@ -41,6 +43,10 @@
 				<onright>50</onright>
 				<!-- 展开时标签行/剧集面板均隐藏，向上一律回到「演员」图标开关 -->
 				<onup>5107</onup>
+				<!-- 下键打开演员信息：$ESCINFO 把名字里的逗号/引号转义成 RunScript 的一个参数，
+				     helper 从 Emby 取简介/生日/作品并打开 1117 圆角玻璃窗口。
+				     未装/未启用 helper 时 fallback 到原行为（留在自己）。 -->
+				<ondown condition="System.AddonIsEnabled(script.mistuary.helper) + !Container.Content(Sets)">RunScript(script.mistuary.helper,action=actor_info,query=$ESCINFO[Container(50).ListItem.Label])</ondown>
 				<ondown>50</ondown>
 				<onclick condition="System.AddonIsEnabled(script.embuary.info) + !String.IsEqual(ListItem.DBType,set)">RunScript(script.embuary.info,call=person,query='$ESCINFO[Container(50).ListItem.Label]')</onclick>
 				<onclick condition="System.HasAddon(script.embuary.info) + !System.AddonIsEnabled(script.embuary.info) + !String.IsEqual(ListItem.DBType,set)">EnableAddon(script.embuary.info)</onclick>

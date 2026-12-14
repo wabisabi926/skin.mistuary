@@ -1602,3 +1602,23 @@ msgctxt "#31867"
 msgid "Media library row"
 msgstr "Media library row"
 
+msgctxt "#31870"
+msgid "Actor info"
+msgstr "Actor info"
+
+msgctxt "#31871"
+msgid "Credits"
+msgstr "Credits"
+
+msgctxt "#31872"
+msgid "No credits"
+msgstr "No credits"
+
+msgctxt "#31873"
+msgid "credits"
+msgstr "credits"
+
+msgctxt "#31874"
+msgid "credits (first 8 shown)"
+msgstr "credits (first 8 shown)"
+
