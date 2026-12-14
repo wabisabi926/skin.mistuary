@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window id="1117" type="dialog">
+	<defaultcontrol always="true">9001</defaultcontrol>
+	<include>Animation_DialogPopupOpenClose</include>
+	<depth>DepthDialog+</depth>
+	<!-- textbox 不能接焦点；默认焦点给面板外的关闭按钮 -->
+	<!-- 焦点在生平 textbox 上时，Back 默认不会关窗，必须显式绑定 -->
+	<onback>Action(close)</onback>
+	<onunload>ClearProperty(Mistuary.ActorInfo.Query,home)</onunload>
+	<controls>
+		<include content="NaraDialogScrim">
+			<param name="tint" value="$VAR[NaraGlassFloatScrimVar]" />
+		</include>
+		<!-- 点面板外关闭 -->
+		<control type="button" id="9001">
+			<include>FullScreenDimensions</include>
+			<texturefocus />
+			<texturenofocus />
+			<onclick>Action(close)</onclick>
+		</control>
+
+		<!-- 居中 1200×570 圆角玻璃面板，与播放器进程信息窗口同规格 -->
+		<control type="group">
+			<centerleft>50%</centerleft>
+			<centertop>50%</centertop>
+			<width>1200</width>
+			<height>570</height>
+			<control type="image">
+				<width>1200</width>
+				<height>570</height>
+				<texture colordiffuse="$VAR[NaraGlassFloatScrimVar]" border="20">shapes/round20.png</texture>
+			</control>
+			<control type="image">
+				<width>1200</width>
+				<height>570</height>
+				<texture colordiffuse="$VAR[NaraGlassFloatTintVar]" border="20">shapes/glass20.png</texture>
+			</control>
+
+			<!-- 标题 + 状态 -->
+			<control type="label">
+				<left>28</left>
+				<top>12</top>
+				<width>700</width>
+				<height>42</height>
+				<aligny>center</aligny>
+				<font>font24_title</font>
+				<label>$LOCALIZE[31870]</label>
+			</control>
+			<control type="label">
+				<left>28</left>
+				<top>12</top>
+				<width>1144</width>
+				<height>42</height>
+				<aligny>center</aligny>
+				<align>right</align>
+				<font>font12</font>
+				<textcolor>text_secondary</textcolor>
+				<label>$INFO[Window(home).Property(Mistuary.ActorInfo.Status)]</label>
+				<visible>!String.IsEqual(Window(home).Property(Mistuary.ActorInfo.Status),ok)</visible>
+			</control>
+			<control type="image">
+				<left>28</left>
+				<right>28</right>
+				<top>58</top>
+				<height>1</height>
+				<texture colordiffuse="border_default">colors/white.png</texture>
+			</control>
+
+			<!-- 左侧：竖版演员图 224×300，用现成 r12 圆角遮罩；底部距作品分隔线 12px -->
+			<control type="image">
+				<left>28</left>
+				<top>74</top>
+				<width>224</width>
+				<height>300</height>
+				<aspectratio>scale</aspectratio>
+				<texture diffuse="shapes/mask_224x300_r12.png" background="true">$INFO[Window(home).Property(Mistuary.ActorInfo.Thumb)]</texture>
+			</control>
+
+			<!-- 右侧：名字 / 生日 / 生平（状态为 ok 才显示） -->
+			<control type="group">
+				<visible>String.IsEqual(Window(home).Property(Mistuary.ActorInfo.Status),ok)</visible>
+				<left>280</left>
+				<top>74</top>
+				<width>892</width>
+				<height>300</height>
+				<control type="label">
+					<width>892</width>
+					<height>40</height>
+					<font>font24_title</font>
+					<label>$INFO[Window(home).Property(Mistuary.ActorInfo.Name)]</label>
+				</control>
+				<control type="label">
+					<top>44</top>
+					<width>892</width>
+					<height>30</height>
+					<font>font12</font>
+					<textcolor>text_secondary</textcolor>
+					<label>$INFO[Window(home).Property(Mistuary.ActorInfo.BirthLine)]</label>
+				</control>
+				<control type="textbox">
+					<top>82</top>
+					<width>892</width>
+					<height>218</height>
+					<font>font12</font>
+					<textcolor>text_primary</textcolor>
+					<label>$INFO[Window(home).Property(Mistuary.ActorInfo.Bio)]</label>
+				</control>
+			</control>
+
+			<!-- 底部：参演作品横排 -->
+			<control type="image">
+				<left>28</left>
+				<right>28</right>
+				<top>386</top>
+				<height>1</height>
+				<texture colordiffuse="border_subtle">colors/white.png</texture>
+			</control>
+			<control type="label">
+				<left>28</left>
+				<top>396</top>
+				<width>300</width>
+				<height>30</height>
+				<font>font20_title</font>
+				<label>$LOCALIZE[31871]</label>
+			</control>
+			<control type="label">
+				<left>328</left>
+				<top>396</top>
+				<width>844</width>
+				<height>30</height>
+				<align>right</align>
+				<aligny>center</aligny>
+				<font>font12</font>
+				<textcolor>text_secondary</textcolor>
+				<label>$INFO[Window(home).Property(Mistuary.ActorInfo.Count)] $LOCALIZE[31873]</label>
+				<visible>!String.IsEqual(Window(home).Property(Mistuary.ActorInfo.Count),0) + !Integer.IsGreater(Window(home).Property(Mistuary.ActorInfo.Count),8)</visible>
+			</control>
+			<control type="label">
+				<left>328</left>
+				<top>396</top>
+				<width>844</width>
+				<height>30</height>
+				<align>right</align>
+				<aligny>center</aligny>
+				<font>font12</font>
+				<textcolor>text_secondary</textcolor>
+				<label>$INFO[Window(home).Property(Mistuary.ActorInfo.Count)] $LOCALIZE[31874]</label>
+				<visible>Integer.IsGreater(Window(home).Property(Mistuary.ActorInfo.Count),8)</visible>
+			</control>
+			<control type="label">
+				<left>28</left>
+				<top>430</top>
+				<width>1144</width>
+				<height>30</height>
+				<font>font12</font>
+				<textcolor>text_secondary</textcolor>
+				<label>$LOCALIZE[31872]</label>
+				<visible>String.IsEqual(Window(home).Property(Mistuary.ActorInfo.Count),0)</visible>
+			</control>
+			<!-- 参演作品：双栏各 4 行，共 8 部；只读展示，不造不存在的 mode -->
+			<control type="textbox">
+				<left>28</left>
+				<top>430</top>
+				<width>552</width>
+				<height>120</height>
+				<font>font12</font>
+				<textcolor>text_secondary</textcolor>
+				<label>$INFO[Window(home).Property(Mistuary.ActorInfo.CreditsText)]</label>
+			</control>
+			<control type="textbox">
+				<left>620</left>
+				<top>430</top>
+				<width>552</width>
+				<height>120</height>
+				<font>font12</font>
+				<textcolor>text_secondary</textcolor>
+				<label>$INFO[Window(home).Property(Mistuary.ActorInfo.CreditsTextRight)]</label>
+			</control>
+		</control>
+	</controls>
+</window>
