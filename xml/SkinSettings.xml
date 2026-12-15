@@ -257,6 +257,16 @@
 					<selected>!Skin.HasSetting(no_home_fanart_rotation)</selected>
 					<enable>!Skin.HasSetting(no_fanart)</enable>
 				</control>
+<control type="radiobutton" id="733">
+					<textcolor>text_primary</textcolor>
+					<label>$LOCALIZE[31875]</label>
+					<include content="NaraSettingsRow">
+					<param name="text" value="text_primary" />
+				</include>
+					<onclick>Skin.ToggleSetting(no_music_player_fanart)</onclick>
+					<selected>!Skin.HasSetting(no_music_player_fanart)</selected>
+					<enable>!Skin.HasSetting(no_fanart)</enable>
+				</control>
 <control type="button" id="730">
 					<textcolor>text_primary</textcolor>
 					<label>$LOCALIZE[31839]</label>

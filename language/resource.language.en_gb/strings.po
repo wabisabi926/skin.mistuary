@@ -1622,3 +1622,11 @@ msgctxt "#31874"
 msgid "credits (first 8 shown)"
 msgstr "credits (first 8 shown)"
 
+msgctxt "#31875"
+msgid "Follow song artwork on music player"
+msgstr "Follow song artwork on music player"
+
+msgctxt "#31876"
+msgid "Music player prefers the current song's artist or album artwork; when off, uses the music background image. Default on."
+msgstr "Music player prefers the current song's artist or album artwork; when off, uses the music background image. Default on."
+

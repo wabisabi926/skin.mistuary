@@ -1401,3 +1401,11 @@ msgctxt "#31874"
 msgid "credits (first 8 shown)"
 msgstr "部作品（仅显示前 8）"
 
+msgctxt "#31875"
+msgid "Follow song artwork on music player"
+msgstr "音乐播放页背景跟随歌曲"
+
+msgctxt "#31876"
+msgid "Music player prefers the current song's artist or album artwork; when off, uses the music background image. Default on."
+msgstr "音乐播放页优先显示当前歌曲的艺人或专辑背景图；关闭后使用音乐背景图。默认开启。"
+
