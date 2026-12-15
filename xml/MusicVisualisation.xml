@@ -120,7 +120,7 @@
 				<top>674</top>
 				<width>640</width>
 				<height>56</height>
-				<font>font40_title</font>
+				<font>font36_title</font>
 				<align>center</align>
 				<label>$INFO[Player.Title]</label>
 				<scroll>true</scroll>
