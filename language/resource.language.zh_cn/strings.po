@@ -948,8 +948,8 @@ msgid "Opacity for the playback OSD and player controls; higher is more opaque. 
 msgstr "播放中 OSD 与播放控制条的不透明度；档位越高越不透明。默认通透。"
 
 msgctxt "#31744"
-msgid "Media pages use fanart as background, other pages use the fallback image. On by default."
-msgstr "媒体页面以背景图为底，其余页面使用兜底图。默认开启。"
+msgid "Show fanart backgrounds for video and music; when off, all pages use the fallback image. On by default."
+msgstr "显示影视和音乐的剧照背景图；关闭后各页面改用兜底背景图。默认开启。"
 
 msgctxt "#31745"
 msgid "Show posters for music videos in lists; off shows thumbnails. Off by default."
@@ -1416,4 +1416,28 @@ msgstr "音乐播放页背景跟随歌曲"
 msgctxt "#31876"
 msgid "Music player prefers the current song's artist or album artwork; when off, uses the music background image. Default on."
 msgstr "音乐播放页优先显示当前歌曲的艺人或专辑背景图；关闭后使用音乐背景图。默认开启。"
+
+msgctxt "#31877"
+msgid "Background"
+msgstr "背景"
+
+msgctxt "#31878"
+msgid "Music background"
+msgstr "音乐背景图"
+
+msgctxt "#31879"
+msgid "Background used on music pages when no fanart is available; built-in music background when unset. Default."
+msgstr "无 fanart 时音乐页使用的背景图；未设置时使用内置音乐背景。默认。"
+
+msgctxt "#31880"
+msgid "Restore default music background"
+msgstr "恢复默认音乐背景图"
+
+msgctxt "#31881"
+msgid "Clears the chosen music background image and restores the built-in one."
+msgstr "清除已选音乐背景图，恢复内置音乐背景。"
+
+msgctxt "#31882"
+msgid "Media info"
+msgstr "媒体信息"
 

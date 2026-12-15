@@ -207,6 +207,54 @@
 					<onclick>Skin.SelectBool(31731, 31723|glass_play_op_1, 31724|glass_play_op_2, 31725|glass_play_op_3, 31726|glass_play_op_4, 31727|glass_play_op_5, 31728|glass_play_op_6)</onclick>
 					<label2>$VAR[NaraGlassPlaybackLabelVar]</label2>
 				</control>
+<control type="radiobutton" id="702">
+					<textcolor>text_primary</textcolor>
+					<label>$LOCALIZE[20189]</label>
+					<include content="NaraSettingsRow">
+					<param name="text" value="text_primary" />
+				</include>
+					<onclick>Skin.ToggleSetting(autoscroll)</onclick>
+					<selected>Skin.HasSetting(autoscroll)</selected>
+				</control>
+<control type="radiobutton" id="6067">
+					<textcolor>text_primary</textcolor>
+					<label>$LOCALIZE[31168]</label>
+					<include content="NaraSettingsRow">
+					<param name="text" value="text_primary" />
+				</include>
+					<onclick>Skin.ToggleSetting(show_musicvideoposter)</onclick>
+					<selected>Skin.HasSetting(show_musicvideoposter)</selected>
+				</control>
+<control type="radiobutton" id="716">
+					<textcolor>text_primary</textcolor>
+					<label>$LOCALIZE[31697]</label>
+					<include content="NaraSettingsRow">
+					<param name="text" value="text_primary" />
+				</include>
+					<onclick>Skin.ToggleSetting(home_fav_landscape)</onclick>
+					<selected>Skin.HasSetting(home_fav_landscape)</selected>
+				</control>
+				<control type="button" id="717">
+					<textcolor>text_primary</textcolor>
+					<label>$LOCALIZE[31795]</label>
+					<include content="NaraSettingsRow">
+					<param name="text" value="text_primary" />
+				</include>
+					<onclick>Skin.SetPath(favorites_art_folder)</onclick>
+					<label2>$VAR[FavoritesArtFolderLabel]</label2>
+				</control>
+				<top>161</top>
+				<width>1315</width>
+				<height>708</height>
+			</control>
+			<control type="grouplist" id="634">
+				<left>0</left>
+				<onleft>9000</onleft>
+				<onright>60</onright>
+				<onup>634</onup>
+				<pagecontrol>60</pagecontrol>
+				<ondown>634</ondown>
+				<visible>Container(9000).HasFocus(5)</visible>
 <control type="radiobutton" id="605">
 					<textcolor>text_primary</textcolor>
 					<label>$LOCALIZE[31002]</label>
@@ -237,6 +285,25 @@
 					     而 731 的 label2 已经显示「默认」把状态说清了。 -->
 					<visible>!String.IsEmpty(Skin.String(NaraFallbackBackground))</visible>
 				</control>
+<control type="button" id="734">
+					<textcolor>text_primary</textcolor>
+					<label>$LOCALIZE[31878]</label>
+					<include content="NaraSettingsRow">
+					<param name="text" value="text_primary" />
+				</include>
+					<onclick>Skin.SetImage(Nara.MusicBackground)</onclick>
+					<label2>$VAR[NaraMusicBackgroundLabelVar]</label2>
+				</control>
+<control type="button" id="735">
+					<textcolor>text_primary</textcolor>
+					<label>$LOCALIZE[31880]</label>
+					<include content="NaraSettingsRow">
+					<param name="text" value="text_primary" />
+				</include>
+					<onclick>Skin.Reset(Nara.MusicBackground)</onclick>
+					<onclick>SetFocus(734)</onclick>
+					<visible>!String.IsEmpty(Skin.String(Nara.MusicBackground))</visible>
+				</control>
 <control type="button" id="726">
 					<textcolor>text_primary</textcolor>
 					<label>$LOCALIZE[31825]</label>
@@ -245,6 +312,16 @@
 				</include>
 					<onclick>Skin.SelectBool(31825, 31826|fanart_veil_35, 31827|fanart_veil_50, 31828|fanart_veil_60, 31829|fanart_veil_100)</onclick>
 					<label2>$VAR[NaraFanartVeilLabelVar]</label2>
+					<enable>!Skin.HasSetting(no_fanart)</enable>
+				</control>
+<control type="button" id="730">
+					<textcolor>text_primary</textcolor>
+					<label>$LOCALIZE[31839]</label>
+					<include content="NaraSettingsRow">
+					<param name="text" value="text_primary" />
+				</include>
+					<onclick>Skin.SelectBool(31839, 31840|fanart_glow_off, 31841|fanart_glow_weak, 31842|fanart_glow_standard)</onclick>
+					<label2>$VAR[NaraFanartGlowLabelVar]</label2>
 					<enable>!Skin.HasSetting(no_fanart)</enable>
 				</control>
 <control type="radiobutton" id="729">
@@ -266,43 +343,6 @@
 					<onclick>Skin.ToggleSetting(no_music_player_fanart)</onclick>
 					<selected>!Skin.HasSetting(no_music_player_fanart)</selected>
 					<enable>!Skin.HasSetting(no_fanart)</enable>
-				</control>
-<control type="button" id="730">
-					<textcolor>text_primary</textcolor>
-					<label>$LOCALIZE[31839]</label>
-					<include content="NaraSettingsRow">
-					<param name="text" value="text_primary" />
-				</include>
-					<onclick>Skin.SelectBool(31839, 31840|fanart_glow_off, 31841|fanart_glow_weak, 31842|fanart_glow_standard)</onclick>
-					<label2>$VAR[NaraFanartGlowLabelVar]</label2>
-					<enable>!Skin.HasSetting(no_fanart)</enable>
-				</control>
-<control type="radiobutton" id="702">
-					<textcolor>text_primary</textcolor>
-					<label>$LOCALIZE[20189]</label>
-					<include content="NaraSettingsRow">
-					<param name="text" value="text_primary" />
-				</include>
-					<onclick>Skin.ToggleSetting(autoscroll)</onclick>
-					<selected>Skin.HasSetting(autoscroll)</selected>
-				</control>
-<control type="radiobutton" id="716">
-					<textcolor>text_primary</textcolor>
-					<label>$LOCALIZE[31697]</label>
-					<include content="NaraSettingsRow">
-					<param name="text" value="text_primary" />
-				</include>
-					<onclick>Skin.ToggleSetting(home_fav_landscape)</onclick>
-					<selected>Skin.HasSetting(home_fav_landscape)</selected>
-				</control>
-				<control type="button" id="717">
-					<textcolor>text_primary</textcolor>
-					<label>$LOCALIZE[31795]</label>
-					<include content="NaraSettingsRow">
-					<param name="text" value="text_primary" />
-				</include>
-					<onclick>Skin.SetPath(favorites_art_folder)</onclick>
-					<label2>$VAR[FavoritesArtFolderLabel]</label2>
 				</control>
 				<top>161</top>
 				<width>1315</width>
@@ -336,87 +376,7 @@
 				</include>
 					<onclick>RunScript(script.mistuary.helper,action=library_icons_sync)</onclick>
 				</control>
-<control type="button" id="707">
-					<textcolor>text_primary</textcolor>
-					<label>$LOCALIZE[31733]</label>
-					<include content="NaraSettingsRow">
-					<param name="text" value="text_primary" />
-				</include>
-					<onclick>Skin.SelectBool(31733, 31764|rating_src_tmdb, 31766|rating_src_imdb, 31790|douban_rating, 31791|rating_src_auto)</onclick>
-					<label2>$VAR[NaraDefaultRatingSourceVar]</label2>
-				</control>
-<control type="radiobutton" id="715">
-					<textcolor>text_primary</textcolor>
-					<label>$LOCALIZE[31782]</label>
-					<include content="NaraSettingsRow">
-					<param name="text" value="text_primary" />
-				</include>
-					<onclick>Skin.ToggleSetting(hide_sec_douban)</onclick>
-					<selected>!Skin.HasSetting(hide_sec_douban)</selected>
-				</control>
-<control type="radiobutton" id="720">
-					<textcolor>text_primary</textcolor>
-					<label>$LOCALIZE[31808]</label>
-					<include content="NaraSettingsRow">
-					<param name="text" value="text_primary" />
-				</include>
-					<onclick>RunScript(script.mistuary.helper,action=toggle_setting,key=douban_enabled)</onclick>
-					<selected>String.IsEqual(Window(home).Property(Mistuary.Helper.DoubanEnabled),true)</selected>
-					<visible>!Skin.HasSetting(hide_sec_douban) + !Skin.HasSetting(douban_rating)</visible>
-				</control>
-<control type="button" id="706">
-					<textcolor>text_primary</textcolor>
-					<label>$LOCALIZE[31024]</label>
-					<include content="NaraSettingsRow">
-					<param name="text" value="text_primary" />
-				</include>
-					<onclick>Skin.SelectBool(31024, 38018|circle_userrating, 31807|circle_rating, 16018|circle_none)</onclick>
-					<label2>$VAR[RatingSettingLabel2Var]</label2>
-				</control>
-<control type="button" id="708">
-					<textcolor>text_primary</textcolor>
-					<label>$LOCALIZE[31047]</label>
-					<include content="NaraSettingsRow">
-					<param name="text" value="text_primary" />
-				</include>
-					<onclick>Skin.SelectBool(31047, 571|OriginalTitleFormat_Default, 31049|OriginalTitleFormat_Only, 31050|OriginalTitleFormat_1st, 31051|OriginalTitleFormat_2nd)</onclick>
-					<label2>$VAR[OriginalTitleSetting]</label2>
-				</control>
-<control type="radiobutton" id="705">
-					<textcolor>text_primary</textcolor>
-					<label>$LOCALIZE[31160]</label>
-					<include content="NaraSettingsRow">
-					<param name="text" value="text_primary" />
-				</include>
-					<onclick>Skin.ToggleSetting(hide_mediaflags)</onclick>
-					<selected>!Skin.HasSetting(hide_mediaflags)</selected>
-				</control>
-<control type="radiobutton" id="709">
-					<textcolor>text_primary</textcolor>
-					<label>$LOCALIZE[31762]</label>
-					<include content="NaraSettingsRow">
-					<param name="text" value="text_primary" />
-				</include>
-					<onclick>Skin.ToggleSetting(hide_techflag_icons)</onclick>
-					<selected>!Skin.HasSetting(hide_techflag_icons)</selected>
-				</control>
-<control type="radiobutton" id="6067">
-					<textcolor>text_primary</textcolor>
-					<label>$LOCALIZE[31168]</label>
-					<include content="NaraSettingsRow">
-					<param name="text" value="text_primary" />
-				</include>
-					<onclick>Skin.ToggleSetting(show_musicvideoposter)</onclick>
-					<selected>Skin.HasSetting(show_musicvideoposter)</selected>
-				</control>
-				<left>0</left>
-				<onleft>9000</onleft>
-				<onright>60</onright>
-				<onup>610</onup>
-				<pagecontrol>60</pagecontrol>
-				<ondown>610</ondown>
-				<visible>Container(9000).HasFocus(2)</visible>
-				<!-- helper 转必需后并入「媒体」页：服务端搜索 / 豆瓣评分 / 高级设置 -->
+				<!-- helper 转必需后并入「媒体」页：服务端搜索 / 高级设置 -->
 				<control type="radiobutton" id="714">
 					<textcolor>text_primary</textcolor>
 					<label>$LOCALIZE[31780]</label>
@@ -434,6 +394,89 @@
 					<param name="text" value="text_primary" />
 				</include>
 					<onclick>Addon.OpenSettings(script.mistuary.helper)</onclick>
+				</control>
+				<left>0</left>
+				<onleft>9000</onleft>
+				<onright>60</onright>
+				<onup>610</onup>
+				<pagecontrol>60</pagecontrol>
+				<ondown>610</ondown>
+				<visible>Container(9000).HasFocus(2)</visible>
+				<top>161</top>
+				<width>1315</width>
+				<height>708</height>
+			</control>
+			<control type="grouplist" id="636">
+				<left>0</left>
+				<onleft>9000</onleft>
+				<onright>60</onright>
+				<onup>636</onup>
+				<pagecontrol>60</pagecontrol>
+				<ondown>636</ondown>
+				<visible>Container(9000).HasFocus(6)</visible>
+				<control type="button" id="707">
+					<textcolor>text_primary</textcolor>
+					<label>$LOCALIZE[31733]</label>
+					<include content="NaraSettingsRow">
+					<param name="text" value="text_primary" />
+				</include>
+					<onclick>Skin.SelectBool(31733, 31764|rating_src_tmdb, 31766|rating_src_imdb, 31790|douban_rating, 31791|rating_src_auto)</onclick>
+					<label2>$VAR[NaraDefaultRatingSourceVar]</label2>
+				</control>
+				<control type="radiobutton" id="715">
+					<textcolor>text_primary</textcolor>
+					<label>$LOCALIZE[31782]</label>
+					<include content="NaraSettingsRow">
+					<param name="text" value="text_primary" />
+				</include>
+					<onclick>Skin.ToggleSetting(hide_sec_douban)</onclick>
+					<selected>!Skin.HasSetting(hide_sec_douban)</selected>
+				</control>
+				<control type="radiobutton" id="720">
+					<textcolor>text_primary</textcolor>
+					<label>$LOCALIZE[31808]</label>
+					<include content="NaraSettingsRow">
+					<param name="text" value="text_primary" />
+				</include>
+					<onclick>RunScript(script.mistuary.helper,action=toggle_setting,key=douban_enabled)</onclick>
+					<selected>String.IsEqual(Window(home).Property(Mistuary.Helper.DoubanEnabled),true)</selected>
+					<visible>!Skin.HasSetting(hide_sec_douban) + !Skin.HasSetting(douban_rating)</visible>
+				</control>
+				<control type="button" id="706">
+					<textcolor>text_primary</textcolor>
+					<label>$LOCALIZE[31024]</label>
+					<include content="NaraSettingsRow">
+					<param name="text" value="text_primary" />
+				</include>
+					<onclick>Skin.SelectBool(31024, 38018|circle_userrating, 31807|circle_rating, 16018|circle_none)</onclick>
+					<label2>$VAR[RatingSettingLabel2Var]</label2>
+				</control>
+				<control type="button" id="708">
+					<textcolor>text_primary</textcolor>
+					<label>$LOCALIZE[31047]</label>
+					<include content="NaraSettingsRow">
+					<param name="text" value="text_primary" />
+				</include>
+					<onclick>Skin.SelectBool(31047, 571|OriginalTitleFormat_Default, 31049|OriginalTitleFormat_Only, 31050|OriginalTitleFormat_1st, 31051|OriginalTitleFormat_2nd)</onclick>
+					<label2>$VAR[OriginalTitleSetting]</label2>
+				</control>
+				<control type="radiobutton" id="705">
+					<textcolor>text_primary</textcolor>
+					<label>$LOCALIZE[31160]</label>
+					<include content="NaraSettingsRow">
+					<param name="text" value="text_primary" />
+				</include>
+					<onclick>Skin.ToggleSetting(hide_mediaflags)</onclick>
+					<selected>!Skin.HasSetting(hide_mediaflags)</selected>
+				</control>
+				<control type="radiobutton" id="709">
+					<textcolor>text_primary</textcolor>
+					<label>$LOCALIZE[31762]</label>
+					<include content="NaraSettingsRow">
+					<param name="text" value="text_primary" />
+				</include>
+					<onclick>Skin.ToggleSetting(hide_techflag_icons)</onclick>
+					<selected>!Skin.HasSetting(hide_techflag_icons)</selected>
 				</control>
 				<top>161</top>
 				<width>1315</width>
@@ -576,12 +619,20 @@
 						<label>$LOCALIZE[31770]</label>
 						<onclick>noop</onclick>
 					</item>
-					<item id="3">
-						<label>$LOCALIZE[31771]</label>
+					<item id="6">
+						<label>$LOCALIZE[31882]</label>
 						<onclick>noop</onclick>
 					</item>
 					<item id="4">
 						<label>$LOCALIZE[31772]</label>
+						<onclick>noop</onclick>
+					</item>
+					<item id="3">
+						<label>$LOCALIZE[31771]</label>
+						<onclick>noop</onclick>
+					</item>
+					<item id="5">
+						<label>$LOCALIZE[31877]</label>
 						<onclick>noop</onclick>
 					</item>
 				</content>
