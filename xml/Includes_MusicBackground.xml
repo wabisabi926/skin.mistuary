@@ -1,10 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
 	<include name="NaraMusicPlayerBackground">
+		<!-- 兜底：音乐背景图（自定义 Nara.MusicBackground 或默认 music-background.jpg） -->
 		<control type="image">
 			<include>FullScreenDimensions</include>
 			<aspectratio>scale</aspectratio>
 			<texture background="true">$VAR[NaraImgSkinStringNaraMusicBackgroundDefMusicBackground]</texture>
+		</control>
+		<!-- 优先：当前播放项的 fanart（艺人 / 专辑），没有或开关关闭时退回兜底图 -->
+		<control type="image">
+			<include>FullScreenDimensions</include>
+			<aspectratio>scale</aspectratio>
+			<fadetime>400</fadetime>
+			<texture background="true" colordiffuse="$VAR[NaraFanartDimVar]">$INFO[Player.Art(fanart)]</texture>
+			<visible>!Skin.HasSetting(no_fanart) + !Skin.HasSetting(no_music_player_fanart) + !String.IsEmpty(Player.Art(fanart))</visible>
+		</control>
+		<!-- 40% 黑遮罩：与音乐库页 NaraPageScrim 同口径，只在 fanart 显示时叠加 -->
+		<control type="image">
+			<include>FullScreenDimensions</include>
+			<texture colordiffuse="66000000">colors/black.png</texture>
+			<visible>!Skin.HasSetting(no_fanart) + !Skin.HasSetting(no_music_player_fanart) + !String.IsEmpty(Player.Art(fanart))</visible>
 		</control>
 	</include>
 </includes>

@@ -841,8 +841,10 @@ E4K 不写票数，`ListItem.Votes(...)` 恒空；个人评分不进 `Ratings`�
   收不到方向键导航。也不要用 timer 把 OSD 顶在歌词窗口上面——会把歌词上下键锁死。
 - **评分**：OSD 有「我的评分」按钮（`SetRating`，写 Kodi 用户评分）。
 - **背景**：默认图是 `media/osd/nara/music-background.jpg`（进 XBT）；
-  用户可在「设置 → 外观 → 音乐背景」换图，变量
+  用户可在音乐播放页齿轮（窗口 1113）→「自定义背景」换图，变量
   `NaraImgSkinStringNaraMusicBackgroundDefMusicBackground` 给播放页和音乐库背景兜底。
+  播放页背景优先用当前播放项的 `Player.Art(fanart)`（跟 `NaraFanartDimVar` + 40% 黑遮罩），
+  没有 fanart 或设置 `no_music_player_fanart`（外观 → 音乐播放页背景跟随歌曲）关闭时退回音乐背景图。
   音乐信息页（2026-10-29 重做）在**没有 fanart** 时也用它兜底；有 fanart 时优先 fanart，
   `primary.jpg` 原色常驻最底层。
 - **豆瓣**：StrmAssistant 的豆瓣覆盖改写的是 Emby `CommunityRating`（Kodi 侧为默认类型，
