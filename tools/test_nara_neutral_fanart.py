@@ -2,11 +2,12 @@
 
 现在底层亮度跟随「背景压暗」四档（`NaraFanartDimVar`），定义在 `colors/defaults.xml`：
 
-- `fanart_dim_35` = `FF595959`（×0.35）
+- `fanart_dim_35` = `FFCCCCCC`（×0.80，最轻）
 - `fanart_dim_50` = `FF808080`（×0.50，默认）
-- `fanart_dim_60` = `FF999999`（×0.60）
-- `fanart_dim_100` = `FFFFFFFF`（×1.00）
+- `fanart_dim_60` = `FF595959`（×0.35，均衡）
+- `fanart_dim_100` = `FF404040`（×0.25，最重）
 
+档位越高越暗（与 `veil_*` 方向一致）。
 阅读遮罩另走 `NaraFanartVeilVar`，两个变量共用 `fanart_veil_*` 设置。
 `primary_dim` 仍然是缺 fanart 时 `primary.jpg` 的固定 0.60 兜底，不参与四档。
 
@@ -178,10 +179,10 @@ class FanartDimTest(unittest.TestCase):
     def test_tokens_are_neutral_opaque_and_in_range(self):
         palette = colors()
         expected_red = {
-            'fanart_dim_35': 0x59,
+            'fanart_dim_35': 0xCC,
             'fanart_dim_50': 0x80,
-            'fanart_dim_60': 0x99,
-            'fanart_dim_100': 0xFF,
+            'fanart_dim_60': 0x59,
+            'fanart_dim_100': 0x40,
             'primary_dim': 0x99,
         }
         for name, red_value in expected_red.items():
@@ -195,7 +196,7 @@ class FanartDimTest(unittest.TestCase):
             self.assertEqual(red, green, f'{name} 必须是中性系数，不能带色偏')
             self.assertEqual(green, blue, f'{name} 必须是中性系数，不能带色偏')
             self.assertEqual(red, red_value, f'{name} 的压暗系数变了')
-            self.assertTrue(0x50 <= red <= 0xFF, f'{name} 偏离 0.35~1.00 的约定范围')
+            self.assertTrue(0x40 <= red <= 0xCC, f'{name} 偏离 0.25~0.80 的约定范围')
 
     def test_addon_info_plugin_fanart_uses_dim_variable(self):
         root = parse('DialogAddonInfo.xml')
