@@ -1169,8 +1169,8 @@ msgid "Opacity for the playback OSD and player controls; higher is more opaque. 
 msgstr "Opacity for the playback OSD and player controls; higher is more opaque. Light by default."
 
 msgctxt "#31744"
-msgid "Media pages use fanart as background, other pages use the fallback image. On by default."
-msgstr "Media pages use fanart as background, other pages use the fallback image. On by default."
+msgid "Show fanart backgrounds for video and music; when off, all pages use the fallback image. On by default."
+msgstr "Show fanart backgrounds for video and music; when off, all pages use the fallback image. On by default."
 
 msgctxt "#31745"
 msgid "Show posters for music videos in lists; off shows thumbnails. Off by default."
@@ -1629,4 +1629,28 @@ msgstr "Follow song artwork on music player"
 msgctxt "#31876"
 msgid "Music player prefers the current song's artist or album artwork; when off, uses the music background image. Default on."
 msgstr "Music player prefers the current song's artist or album artwork; when off, uses the music background image. Default on."
+
+msgctxt "#31877"
+msgid "Background"
+msgstr "Background"
+
+msgctxt "#31878"
+msgid "Music background"
+msgstr "Music background"
+
+msgctxt "#31879"
+msgid "Background used on music pages when no fanart is available; built-in music background when unset. Default."
+msgstr "Background used on music pages when no fanart is available; built-in music background when unset. Default."
+
+msgctxt "#31880"
+msgid "Restore default music background"
+msgstr "Restore default music background"
+
+msgctxt "#31881"
+msgid "Clears the chosen music background image and restores the built-in one."
+msgstr "Clears the chosen music background image and restores the built-in one."
+
+msgctxt "#31882"
+msgid "Media info"
+msgstr "Media info"
 

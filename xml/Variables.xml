@@ -353,6 +353,8 @@
 		<value condition="Control.HasFocus(726)">$LOCALIZE[31830]</value>
 		<value condition="Control.HasFocus(729)">$LOCALIZE[31838]</value>
 		<value condition="Control.HasFocus(733)">$LOCALIZE[31876]</value>
+		<value condition="Control.HasFocus(734)">$LOCALIZE[31879]</value>
+		<value condition="Control.HasFocus(735)">$LOCALIZE[31881]</value>
 		<value condition="Control.HasFocus(730)">$LOCALIZE[31843]</value>
 		<value condition="Control.HasFocus(6067)">$LOCALIZE[31745]</value>
 		<value condition="Control.HasFocus(714)">$LOCALIZE[31781]</value>
@@ -1714,6 +1716,10 @@
 	     否则 label2 空着，用户看不出当前是默认还是没设。 -->
 	<variable name="NaraFallbackBackgroundLabelVar">
 		<value condition="!String.IsEmpty(Skin.String(NaraFallbackBackground))">$INFO[Skin.String(NaraFallbackBackground)]</value>
+		<value>$LOCALIZE[31859]</value>
+	</variable>
+	<variable name="NaraMusicBackgroundLabelVar">
+		<value condition="!String.IsEmpty(Skin.String(Nara.MusicBackground))">$INFO[Skin.String(Nara.MusicBackground)]</value>
 		<value>$LOCALIZE[31859]</value>
 	</variable>
 	<!-- BEGIN generated: technical flag maps -->
