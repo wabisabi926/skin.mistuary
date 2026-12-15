@@ -28,7 +28,7 @@
 				<include>FullScreenDimensions</include>
 				<aspectratio align="right">scale</aspectratio>
 				<fadetime>250</fadetime>
-				<texture background="true">$INFO[Container(501).ListItem.Art(fanart)]</texture>
+				<texture background="true" colordiffuse="$VAR[NaraFanartDimVar]">$INFO[Container(501).ListItem.Art(fanart)]</texture>
 				<visible>!Skin.HasSetting(no_fanart) + !String.IsEmpty(Container(501).ListItem.Art(fanart))</visible>
 			</control>
 			<include content="NaraFanartReveal">
@@ -38,7 +38,7 @@
 				<width>1200</width>
 				<height>1080</height>
 				<aspectratio>stretch</aspectratio>
-				<texture>overlays/detail-left-scrim.png</texture>
+				<texture colordiffuse="$VAR[NaraFanartVeilVar]">overlays/detail-left-scrim.png</texture>
 				<visible>!Skin.HasSetting(no_fanart) + !String.IsEmpty(Container(501).ListItem.Art(fanart))</visible>
 			</control>
 			<control type="image">
