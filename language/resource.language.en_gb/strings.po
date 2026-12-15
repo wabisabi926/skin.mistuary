@@ -1465,8 +1465,8 @@ msgid "Heaviest"
 msgstr "Heaviest"
 
 msgctxt "#31830"
-msgid "Background dimming levels; affects the scrim and artwork brightness. Default Light. Fixed fallback images on some pages do not follow this setting."
-msgstr "Background dimming levels; affects the scrim and artwork brightness. Default Light. Fixed fallback images on some pages do not follow this setting."
+msgid "Background dimming levels; higher levels dim more. Default Light. Fixed backdrop on utility pages such as Settings does not follow this setting."
+msgstr "Background dimming levels; higher levels dim more. Default Light. Fixed backdrop on utility pages such as Settings does not follow this setting."
 
 msgctxt "#31835"
 msgid "No media library found. Add a local video library or install the Emby add-on and sync."
