@@ -20,19 +20,8 @@
 				<left>40</left>
 				<top>28</top>
 				<width>800</width>
-				<height>36</height>
-				<font>font27</font>
-				<aligny>center</aligny>
-				<textcolor>text_primary</textcolor>
-				<label>$LOCALIZE[31000]...</label>
-				<visible>!PVR.IsPlayingRadio</visible>
-			</control>
-			<control type="label">
-				<left>40</left>
-				<top>64</top>
-				<width>800</width>
-				<height>32</height>
-				<font>font12_large</font>
+				<height>68</height>
+				<font>font_home_clock</font>
 				<aligny>center</aligny>
 				<textcolor>text_secondary</textcolor>
 				<label>$LOCALIZE[554] $INFO[Playlist.Position(music)] / $INFO[Playlist.Length(music)]</label>
