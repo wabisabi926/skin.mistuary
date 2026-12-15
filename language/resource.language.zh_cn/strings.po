@@ -1332,8 +1332,8 @@ msgid "Description"
 msgstr "简介"
 
 msgctxt "#31856"
-msgid "Custom fallback background image"
-msgstr "自定义兜底背景图"
+msgid "Page background"
+msgstr "页面默认背景图"
 
 msgctxt "#31857"
 msgid "Used on pages without background artwork; built-in gradient when unset. Not affected by Show media fanart."
@@ -1440,4 +1440,8 @@ msgstr "清除已选音乐背景图，恢复内置音乐背景。"
 msgctxt "#31882"
 msgid "Media info"
 msgstr "媒体信息"
+
+msgctxt "#31883"
+msgid "Restore default page background"
+msgstr "恢复默认页面背景图"
 

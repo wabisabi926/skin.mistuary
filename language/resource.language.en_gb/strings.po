@@ -1553,8 +1553,8 @@ msgid "Description"
 msgstr "Description"
 
 msgctxt "#31856"
-msgid "Custom fallback background image"
-msgstr "Custom fallback background image"
+msgid "Page background"
+msgstr "Page background"
 
 msgctxt "#31857"
 msgid "Used on pages without background artwork; built-in gradient when unset. Not affected by Show media fanart."
@@ -1661,4 +1661,8 @@ msgstr "Clears the chosen music background image and restores the built-in one."
 msgctxt "#31882"
 msgid "Media info"
 msgstr "Media info"
+
+msgctxt "#31883"
+msgid "Restore default page background"
+msgstr "Restore default page background"
 
