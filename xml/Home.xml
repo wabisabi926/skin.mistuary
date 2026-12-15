@@ -885,10 +885,8 @@
 									<param name="widget_header" value="$LOCALIZE[31618]"/>
 									<param name="widget_target" value="videos"/>
 									<param name="list_id" value="6200"/>
-									<param name="onclick_condition" value="!String.IsEqual(ListItem.Property(node.type),target_folder)"/>
-									<param name="onclick_action" value="RunScript(script.mistuary.helper,action=video_item_action)"/>
-									<param name="onclick_condition_2" value="String.IsEqual(ListItem.Property(node.type),target_folder)"/>
-									<param name="onclick_action_2" value="ActivateWindow(videos,special://skin/extras/playlists/all_recent_unwatched_tvshows.xsp,return)"/>
+									<param name="onclick_condition" value="String.IsEqual(ListItem.Property(node.type),target_folder)"/>
+									<param name="onclick_action" value="ActivateWindow(videos,special://skin/extras/playlists/all_recent_unwatched_tvshows.xsp,return)"/>
 									<param name="navigation" value="HomeVideoRowNavigation"/>
 									<param name="section" value="tvshows"/>
 									<param name="pages_id" value="6001"/>
@@ -914,10 +912,8 @@
 									<param name="widget_header" value="$LOCALIZE[31712]"/>
 									<param name="widget_target" value="videos"/>
 									<param name="list_id" value="6700"/>
-									<param name="onclick_condition" value="!String.IsEqual(ListItem.Property(node.type),target_folder)"/>
-									<param name="onclick_action" value="RunScript(script.mistuary.helper,action=video_item_action)"/>
-									<param name="onclick_condition_2" value="String.IsEqual(ListItem.Property(node.type),target_folder)"/>
-									<param name="onclick_action_2" value="ActivateWindow(videos,special://skin/extras/playlists/all_recent_premieres_tvshows.xsp,return)"/>
+									<param name="onclick_condition" value="String.IsEqual(ListItem.Property(node.type),target_folder)"/>
+									<param name="onclick_action" value="ActivateWindow(videos,special://skin/extras/playlists/all_recent_premieres_tvshows.xsp,return)"/>
 									<param name="navigation" value="HomeVideoRowNavigation"/>
 									<param name="section" value="tvshows"/>
 									<param name="pages_id" value="6001"/>
@@ -943,10 +939,8 @@
 									<param name="widget_header" value="$LOCALIZE[31797]"/>
 									<param name="widget_target" value="videos"/>
 									<param name="list_id" value="6750"/>
-									<param name="onclick_condition" value="!String.IsEqual(ListItem.Property(node.type),target_folder)"/>
-									<param name="onclick_action" value="RunScript(script.mistuary.helper,action=video_item_action)"/>
-									<param name="onclick_condition_2" value="String.IsEqual(ListItem.Property(node.type),target_folder)"/>
-									<param name="onclick_action_2" value="ActivateWindow(videos,special://skin/extras/playlists/all_unwatched_tvshows.xsp,return)"/>
+									<param name="onclick_condition" value="String.IsEqual(ListItem.Property(node.type),target_folder)"/>
+									<param name="onclick_action" value="ActivateWindow(videos,special://skin/extras/playlists/all_unwatched_tvshows.xsp,return)"/>
 									<param name="navigation" value="HomeVideoRowNavigation"/>
 									<param name="section" value="tvshows"/>
 									<param name="pages_id" value="6001"/>
@@ -972,10 +966,8 @@
 									<param name="widget_header" value="$LOCALIZE[31710]"/>
 									<param name="widget_target" value="videos"/>
 									<param name="list_id" value="6300"/>
-									<param name="onclick_condition" value="!String.IsEqual(ListItem.Property(node.type),target_folder)"/>
-									<param name="onclick_action" value="RunScript(script.mistuary.helper,action=video_item_action)"/>
-									<param name="onclick_condition_2" value="String.IsEqual(ListItem.Property(node.type),target_folder)"/>
-									<param name="onclick_action_2" value="ActivateWindow(videos,special://skin/extras/playlists/all_highrated_unwatched_tvshows.xsp,return)"/>
+									<param name="onclick_condition" value="String.IsEqual(ListItem.Property(node.type),target_folder)"/>
+									<param name="onclick_action" value="ActivateWindow(videos,special://skin/extras/playlists/all_highrated_unwatched_tvshows.xsp,return)"/>
 									<param name="navigation" value="HomeVideoRowNavigation"/>
 									<param name="section" value="tvshows"/>
 									<param name="pages_id" value="6001"/>
@@ -1002,8 +994,6 @@
 									<param name="widget_target" value="videos"/>
 									<param name="browse_mode" value="never"/>
 									<param name="list_id" value="6800"/>
-									<param name="onclick_condition" value="!String.IsEqual(ListItem.Property(node.type),target_folder)"/>
-									<param name="onclick_action" value="RunScript(script.mistuary.helper,action=video_item_action)"/>
 									<param name="navigation" value="HomeVideoRowNavigation"/>
 									<param name="section" value="tvshows"/>
 									<param name="pages_id" value="6001"/>
