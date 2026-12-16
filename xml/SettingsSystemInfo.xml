@@ -24,15 +24,24 @@
 				<width>1259</width>
 				<height>644</height>
 				<orientation>vertical</orientation>
+				<!-- PVR 页（id=99）只留 7 行：地址 / 后端 / 版本 / 频道组 / 频道 / 录制 / 定时器：
+				     id 2/3/7/12 是恒值或空行（客户端号、空行、磁盘空间、已删除录像），
+				     id 8「提供者」本来就在摘要页隐藏，这里追加 PVR 隐藏。
+				     保留 id 6「地址」是因为换用 TVHeadend / NextPVR 等后端时会显示真实主机，
+				     有排障价值（IPTV Simple 下恒为 connected）。
+				     7 行 × 47 = 329px，193→522，避开下方 group 104（从 y=550 起）
+				     的内存 / CPU 进度条，留 28px；否则 PVR 页填满 12 行时两组会叠在一起。 -->
 				<control type="label" id="2">
 					<height>47</height>
 					<width>1259</width>
 					<font>Mono26</font>
+					<visible>!Control.HasFocus(99)</visible>
 				</control>
 				<control type="label" id="3">
 					<height>47</height>
 					<width>1259</width>
 					<font>Mono26</font>
+					<visible>!Control.HasFocus(99)</visible>
 				</control>
 				<control type="label" id="4">
 					<height>47</height>
@@ -58,12 +67,13 @@
 					<height>47</height>
 					<width>1259</width>
 					<font>Mono26</font>
+					<visible>!Control.HasFocus(99)</visible>
 				</control>
 				<control type="label" id="8">
 					<height>47</height>
 					<width>1259</width>
 					<font>Mono26</font>
-					<visible>!Control.HasFocus(95)</visible>
+					<visible>!Control.HasFocus(95) And !Control.HasFocus(99)</visible>
 				</control>
 				<control type="label" id="9">
 					<height>47</height>
@@ -84,6 +94,7 @@
 					<height>47</height>
 					<width>1259</width>
 					<font>Mono26</font>
+					<visible>!Control.HasFocus(99)</visible>
 				</control>
 				<control type="label" id="13">
 					<height>47</height>
