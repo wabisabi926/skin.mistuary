@@ -88,7 +88,7 @@ class UnpackBoundaryTests(unittest.TestCase):
             self.assertTrue((out / "shapes" / "ok.png").exists())
 
     def test_unpacks_opaque_jpeg_entry(self):
-        """media/ 下确实有 .jpg（osd/nara/music-background.jpg）。
+        """media/ 下确实有 .jpg（osd 背景图）。
 
         XBT 里的帧统一是 RGBA，直接 save 会让 Pillow 走 JPEG 编码器并抛
         "cannot write mode RGBA as JPEG"。全不透明时应转 RGB 存回 .jpg。

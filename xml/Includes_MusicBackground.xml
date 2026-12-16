@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
 	<include name="NaraMusicPlayerBackground">
-		<!-- 兜底：音乐背景图（自定义 Nara.MusicBackground 或默认 music-background.jpg） -->
+		<!-- 兜底：音乐背景图（自定义 Nara.MusicBackground，或默认与页面背景共用的 primary.jpg） -->
 		<control type="image">
 			<include>FullScreenDimensions</include>
 			<aspectratio>scale</aspectratio>

@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <colors>
 	<!-- Base surfaces -->
-	<!-- primary.jpg 兜底背景一律不压：这张图本身平均亮度只有 75/255（深蓝紫渐变），
-	     再乘 25% 只剩 19/255，等于没有背景（2026-10-31 用户反馈「黑乎乎」）。
+	<!-- primary.jpg 兜底背景一律不压：图本身平均亮度约 50/255（深红渐变光带，
+	     2026-12-16 由深蓝紫换成音乐背景图并 gamma 提亮），再乘 25% 只剩 13/255，
+	     等于没有背景（2026-10-31 用户反馈「黑乎乎」）。
 	     三个名字保留，是为了以后想单独调某一处；默认全是 100%。 -->
 	<color name="primary_background">FFFFFFFF</color>
 	<color name="primary_background_info">FFFFFFFF</color>
