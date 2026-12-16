@@ -419,7 +419,7 @@ def _save_image(im, out_path, rel):
     """按目标后缀保存，返回实际写出的路径。
 
     XBT 里所有帧统一是 A8R8G8B8（RGBA），但 media/ 下确实存在 .jpg
-    （如 `osd/nara/music-background.jpg`）。直接 `im.save(out_path)` 会让
+    （如 osd 背景图）。直接 `im.save(out_path)` 会让
     Pillow 按后缀选 JPEG 编码器，而 JPEG 存不下 RGBA → `OSError: cannot
     write mode RGBA as JPEG`。
 

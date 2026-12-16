@@ -1702,7 +1702,8 @@
 	</variable>
 	<variable name="NaraImgSkinStringNaraMusicBackgroundDefMusicBackground">
 		<value condition="!String.IsEmpty(Skin.String(Nara.MusicBackground))">$INFO[Skin.String(Nara.MusicBackground)]</value>
-		<value>osd/nara/music-background.jpg</value>
+		<!-- 2026-12-16：与页面默认背景图共用 primary.jpg（extras，不进 xbt），删掉 media 里的 music-background.jpg -->
+		<value>special://skin/extras/backgrounds/primary.jpg</value>
 	</variable>
 	<!-- 全站兜底背景图（2026-11-23）：用户可在 设置→界面→兜底背景图 自选图片，
 	     替换所有原本铺 primary.jpg 的地方（设置页/浮窗/详情页缺图/海报墙兜底等）。
