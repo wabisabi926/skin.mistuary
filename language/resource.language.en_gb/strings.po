@@ -1221,8 +1221,8 @@ msgid "Hide the OSD automatically during playback. Off by default."
 msgstr "Hide the OSD automatically during playback. Off by default."
 
 msgctxt "#31758"
-msgid "Delay before the OSD hides. 4 seconds by default."
-msgstr "Delay before the OSD hides. 4 seconds by default."
+msgid "Delay before the OSD hides. 6 seconds by default."
+msgstr "Delay before the OSD hides. 6 seconds by default."
 
 msgctxt "#31768"
 msgid "Vinyl record effect"
@@ -1377,8 +1377,8 @@ msgid "Hide the music OSD automatically during playback. Off by default."
 msgstr "Hide the music OSD automatically during playback. Off by default."
 
 msgctxt "#31806"
-msgid "Delay before the music OSD hides. 4 seconds by default."
-msgstr "Delay before the music OSD hides. 4 seconds by default."
+msgid "Delay before the music OSD hides. 6 seconds by default."
+msgstr "Delay before the music OSD hides. 6 seconds by default."
 
 msgctxt "#31807"
 msgid "Library rating"

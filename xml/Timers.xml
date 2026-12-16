@@ -5,7 +5,7 @@
         <description>Timer to auto close the video OSD (if enabled in the skin settings)</description>
         <start reset="true">Window.IsActive(videoosd) + Skin.HasSetting(OSDAutoClose) + !String.IsEqual(window(home).Property(settingsdialog_content),osd) + !Window.IsActive(osdsubtitlesettings) + !Window.IsActive(osdaudiosettings) + !Window.IsActive(osdvideosettings) + !Window.IsActive(OSDCMSSettings)</start>
         <reset>Window.IsActive(videoosd) + !System.IdleTime(1) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(autoclosevideoosd), 1) | String.IsEqual(window(home).Property(settingsdialog_content),osd) | Window.IsActive(osdsubtitlesettings) | Window.IsActive(osdaudiosettings) | Window.IsActive(osdvideosettings) | Window.IsActive(OSDCMSSettings)</reset>
-        <stop>!Window.IsActive(videoosd) | String.IsEmpty(Skin.String(OSDAutoCloseTime)) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(autoclosevideoosd), 4) | !String.IsEmpty(Skin.String(OSDAutoCloseTime)) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(autoclosevideoosd),Skin.Numeric(OSDAutoCloseTime))</stop>
+        <stop>!Window.IsActive(videoosd) | String.IsEmpty(Skin.String(OSDAutoCloseTime)) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(autoclosevideoosd), 6) | !String.IsEmpty(Skin.String(OSDAutoCloseTime)) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(autoclosevideoosd),Skin.Numeric(OSDAutoCloseTime))</stop>
         <onstop>Dialog.Close(videoosd)</onstop>
     </timer>
     <timer>
@@ -20,7 +20,7 @@
         <description>Closes the MusicOSD window after the configured time without input (if auto hide is enabled)</description>
         <start reset="true">Window.IsActive(musicosd) + Skin.HasSetting(MusicOSDAutoClose)</start>
         <reset>!System.IdleTime(1) | Window.IsVisible(1113) | Window.IsVisible(1114) | Player.Seeking | Player.HasPerformedSeek(1) | Player.Paused | Control.HasFocus(87)</reset>
-        <stop>!Window.IsActive(musicosd) | String.IsEmpty(Skin.String(MusicOSDAutoCloseTime)) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(closemusicosdwindow), 4) | !String.IsEmpty(Skin.String(MusicOSDAutoCloseTime)) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(closemusicosdwindow),Skin.Numeric(MusicOSDAutoCloseTime))</stop>
+        <stop>!Window.IsActive(musicosd) | String.IsEmpty(Skin.String(MusicOSDAutoCloseTime)) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(closemusicosdwindow), 6) | !String.IsEmpty(Skin.String(MusicOSDAutoCloseTime)) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(closemusicosdwindow),Skin.Numeric(MusicOSDAutoCloseTime))</stop>
         <onstop>Dialog.Close(musicosd)</onstop>
     </timer>
     <timer>
