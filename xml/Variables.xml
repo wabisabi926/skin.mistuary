@@ -395,11 +395,11 @@
 	</variable>
 	<variable name="SkinSettingOSDAutoCloseTime">
 		<value condition="!String.IsEmpty(Skin.String(OSDAutoCloseTime))">$INFO[Skin.String(OSDAutoCloseTime)]</value>
-		<value condition="String.IsEmpty(Skin.String(OSDAutoCloseTime))">4</value> <!-- Default value -->
+		<value condition="String.IsEmpty(Skin.String(OSDAutoCloseTime))">6</value> <!-- Default value -->
 	</variable>
 	<variable name="SkinSettingMusicOSDAutoCloseTime">
 		<value condition="!String.IsEmpty(Skin.String(MusicOSDAutoCloseTime))">$INFO[Skin.String(MusicOSDAutoCloseTime)]</value>
-		<value condition="String.IsEmpty(Skin.String(MusicOSDAutoCloseTime))">4</value> <!-- Default value -->
+		<value condition="String.IsEmpty(Skin.String(MusicOSDAutoCloseTime))">6</value> <!-- Default value -->
 	</variable>
 	<variable name="VolumeIconVar">
 		<value condition="Player.Muted">dialogs/volume/mute.png</value>
