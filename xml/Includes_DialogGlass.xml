@@ -118,6 +118,7 @@
 			</include>
 		</definition>
 	</include>
+	<expression name="nara_can_reboot_to_android">System.HasAddon(service.coreelec.settings) | System.CanRebootToEmmc</expression>
 	<include name="NaraPowerMenuLayout">
 		<control type="image">
 			<width>100%</width>
@@ -141,7 +142,7 @@
 			<width>340</width>
 			<height>442</height>
 			<texture colordiffuse="$VAR[NaraGlassFloatTintVar]" border="20">shapes/glass20.png</texture>
-			<visible>!System.Platform.Windows + !System.AddonIsEnabled(service.coreelec.settings) + System.CanHibernate + System.ShowExitButton + System.CanReboot + System.CanPowerDown</visible>
+			<visible>!System.Platform.Windows + !$EXP[nara_can_reboot_to_android] + System.CanHibernate + System.ShowExitButton + System.CanReboot + System.CanPowerDown</visible>
 		</control>
 		<control type="image">
 			<centerleft>50%</centerleft>
@@ -149,7 +150,7 @@
 			<width>340</width>
 			<height>382</height>
 			<texture colordiffuse="$VAR[NaraGlassFloatTintVar]" border="20">shapes/glass20.png</texture>
-			<visible>!System.Platform.Windows + !System.AddonIsEnabled(service.coreelec.settings) + System.CanHibernate + !System.ShowExitButton + System.CanReboot + System.CanPowerDown</visible>
+			<visible>!System.Platform.Windows + !$EXP[nara_can_reboot_to_android] + System.CanHibernate + !System.ShowExitButton + System.CanReboot + System.CanPowerDown</visible>
 		</control>
 		<control type="image">
 			<centerleft>50%</centerleft>
@@ -157,7 +158,7 @@
 			<width>340</width>
 			<height>382</height>
 			<texture colordiffuse="$VAR[NaraGlassFloatTintVar]" border="20">shapes/glass20.png</texture>
-			<visible>!System.Platform.Windows + !System.AddonIsEnabled(service.coreelec.settings) + !System.CanHibernate + System.ShowExitButton + System.CanSuspend + System.CanReboot + System.CanPowerDown</visible>
+			<visible>!System.Platform.Windows + !$EXP[nara_can_reboot_to_android] + !System.CanHibernate + System.ShowExitButton + System.CanSuspend + System.CanReboot + System.CanPowerDown</visible>
 		</control>
 		<control type="image">
 			<centerleft>50%</centerleft>
@@ -165,7 +166,7 @@
 			<width>340</width>
 			<height>322</height>
 			<texture colordiffuse="$VAR[NaraGlassFloatTintVar]" border="20">shapes/glass20.png</texture>
-			<visible>!System.Platform.Windows + !System.AddonIsEnabled(service.coreelec.settings) + !System.CanHibernate + System.ShowExitButton + !System.CanSuspend + System.CanReboot + System.CanPowerDown</visible>
+			<visible>!System.Platform.Windows + !$EXP[nara_can_reboot_to_android] + !System.CanHibernate + System.ShowExitButton + !System.CanSuspend + System.CanReboot + System.CanPowerDown</visible>
 		</control>
 		<control type="image">
 			<centerleft>50%</centerleft>
@@ -173,7 +174,7 @@
 			<width>340</width>
 			<height>322</height>
 			<texture colordiffuse="$VAR[NaraGlassFloatTintVar]" border="20">shapes/glass20.png</texture>
-			<visible>!System.Platform.Windows + !System.AddonIsEnabled(service.coreelec.settings) + !System.CanHibernate + !System.ShowExitButton + System.CanSuspend + System.CanReboot + System.CanPowerDown</visible>
+			<visible>!System.Platform.Windows + !$EXP[nara_can_reboot_to_android] + !System.CanHibernate + !System.ShowExitButton + System.CanSuspend + System.CanReboot + System.CanPowerDown</visible>
 		</control>
 		<control type="image">
 			<centerleft>50%</centerleft>
@@ -181,7 +182,7 @@
 			<width>340</width>
 			<height>262</height>
 			<texture colordiffuse="$VAR[NaraGlassFloatTintVar]" border="20">shapes/glass20.png</texture>
-			<visible>!System.Platform.Windows + !System.AddonIsEnabled(service.coreelec.settings) + !System.CanHibernate + !System.ShowExitButton + !System.CanSuspend + System.CanReboot + System.CanPowerDown</visible>
+			<visible>!System.Platform.Windows + !$EXP[nara_can_reboot_to_android] + !System.CanHibernate + !System.ShowExitButton + !System.CanSuspend + System.CanReboot + System.CanPowerDown</visible>
 		</control>
 		<control type="image">
 			<centerleft>50%</centerleft>
@@ -189,7 +190,7 @@
 			<width>340</width>
 			<height>202</height>
 			<texture colordiffuse="$VAR[NaraGlassFloatTintVar]" border="20">shapes/glass20.png</texture>
-			<visible>!System.Platform.Windows + !System.AddonIsEnabled(service.coreelec.settings) + System.ShowExitButton + !System.CanReboot + !System.CanPowerDown</visible>
+			<visible>!System.Platform.Windows + !$EXP[nara_can_reboot_to_android] + System.ShowExitButton + !System.CanReboot + !System.CanPowerDown</visible>
 		</control>
 		<control type="image">
 			<centerleft>50%</centerleft>
@@ -197,7 +198,7 @@
 			<width>340</width>
 			<height>142</height>
 			<texture colordiffuse="$VAR[NaraGlassFloatTintVar]" border="20">shapes/glass20.png</texture>
-			<visible>!System.Platform.Windows + !System.AddonIsEnabled(service.coreelec.settings) + !System.ShowExitButton + !System.CanReboot + !System.CanPowerDown</visible>
+			<visible>!System.Platform.Windows + !$EXP[nara_can_reboot_to_android] + !System.ShowExitButton + !System.CanReboot + !System.CanPowerDown</visible>
 		</control>
 		<control type="image">
 			<centerleft>50%</centerleft>
@@ -205,7 +206,7 @@
 			<width>340</width>
 			<height>502</height>
 			<texture colordiffuse="$VAR[NaraGlassFloatTintVar]" border="20">shapes/glass20.png</texture>
-			<visible>!System.Platform.Windows + System.AddonIsEnabled(service.coreelec.settings) + System.ShowExitButton + System.CanHibernate + System.CanSuspend + System.CanReboot + System.CanPowerDown</visible>
+			<visible>!System.Platform.Windows + $EXP[nara_can_reboot_to_android] + System.ShowExitButton + System.CanHibernate + System.CanSuspend + System.CanReboot + System.CanPowerDown</visible>
 		</control>
 		<control type="image">
 			<centerleft>50%</centerleft>
@@ -213,7 +214,7 @@
 			<width>340</width>
 			<height>442</height>
 			<texture colordiffuse="$VAR[NaraGlassFloatTintVar]" border="20">shapes/glass20.png</texture>
-			<visible>!System.Platform.Windows + System.AddonIsEnabled(service.coreelec.settings) + System.ShowExitButton + System.CanHibernate + !System.CanSuspend + System.CanReboot + System.CanPowerDown</visible>
+			<visible>!System.Platform.Windows + $EXP[nara_can_reboot_to_android] + System.ShowExitButton + System.CanHibernate + !System.CanSuspend + System.CanReboot + System.CanPowerDown</visible>
 		</control>
 		<control type="image">
 			<centerleft>50%</centerleft>
@@ -221,7 +222,7 @@
 			<width>340</width>
 			<height>442</height>
 			<texture colordiffuse="$VAR[NaraGlassFloatTintVar]" border="20">shapes/glass20.png</texture>
-			<visible>!System.Platform.Windows + System.AddonIsEnabled(service.coreelec.settings) + System.ShowExitButton + !System.CanHibernate + System.CanSuspend + System.CanReboot + System.CanPowerDown</visible>
+			<visible>!System.Platform.Windows + $EXP[nara_can_reboot_to_android] + System.ShowExitButton + !System.CanHibernate + System.CanSuspend + System.CanReboot + System.CanPowerDown</visible>
 		</control>
 		<control type="image">
 			<centerleft>50%</centerleft>
@@ -229,7 +230,7 @@
 			<width>340</width>
 			<height>382</height>
 			<texture colordiffuse="$VAR[NaraGlassFloatTintVar]" border="20">shapes/glass20.png</texture>
-			<visible>!System.Platform.Windows + System.AddonIsEnabled(service.coreelec.settings) + System.ShowExitButton + !System.CanHibernate + !System.CanSuspend + System.CanReboot + System.CanPowerDown</visible>
+			<visible>!System.Platform.Windows + $EXP[nara_can_reboot_to_android] + System.ShowExitButton + !System.CanHibernate + !System.CanSuspend + System.CanReboot + System.CanPowerDown</visible>
 		</control>
 		<control type="image">
 			<centerleft>50%</centerleft>
@@ -237,7 +238,7 @@
 			<width>340</width>
 			<height>442</height>
 			<texture colordiffuse="$VAR[NaraGlassFloatTintVar]" border="20">shapes/glass20.png</texture>
-			<visible>!System.Platform.Windows + System.AddonIsEnabled(service.coreelec.settings) + !System.ShowExitButton + System.CanHibernate + System.CanSuspend + System.CanReboot + System.CanPowerDown</visible>
+			<visible>!System.Platform.Windows + $EXP[nara_can_reboot_to_android] + !System.ShowExitButton + System.CanHibernate + System.CanSuspend + System.CanReboot + System.CanPowerDown</visible>
 		</control>
 		<control type="image">
 			<centerleft>50%</centerleft>
@@ -245,7 +246,7 @@
 			<width>340</width>
 			<height>382</height>
 			<texture colordiffuse="$VAR[NaraGlassFloatTintVar]" border="20">shapes/glass20.png</texture>
-			<visible>!System.Platform.Windows + System.AddonIsEnabled(service.coreelec.settings) + !System.ShowExitButton + System.CanHibernate + !System.CanSuspend + System.CanReboot + System.CanPowerDown</visible>
+			<visible>!System.Platform.Windows + $EXP[nara_can_reboot_to_android] + !System.ShowExitButton + System.CanHibernate + !System.CanSuspend + System.CanReboot + System.CanPowerDown</visible>
 		</control>
 		<control type="image">
 			<centerleft>50%</centerleft>
@@ -253,7 +254,7 @@
 			<width>340</width>
 			<height>382</height>
 			<texture colordiffuse="$VAR[NaraGlassFloatTintVar]" border="20">shapes/glass20.png</texture>
-			<visible>!System.Platform.Windows + System.AddonIsEnabled(service.coreelec.settings) + !System.ShowExitButton + !System.CanHibernate + System.CanSuspend + System.CanReboot + System.CanPowerDown</visible>
+			<visible>!System.Platform.Windows + $EXP[nara_can_reboot_to_android] + !System.ShowExitButton + !System.CanHibernate + System.CanSuspend + System.CanReboot + System.CanPowerDown</visible>
 		</control>
 		<control type="image">
 			<centerleft>50%</centerleft>
@@ -261,7 +262,7 @@
 			<width>340</width>
 			<height>322</height>
 			<texture colordiffuse="$VAR[NaraGlassFloatTintVar]" border="20">shapes/glass20.png</texture>
-			<visible>!System.Platform.Windows + System.AddonIsEnabled(service.coreelec.settings) + !System.ShowExitButton + !System.CanHibernate + !System.CanSuspend + System.CanReboot + System.CanPowerDown</visible>
+			<visible>!System.Platform.Windows + $EXP[nara_can_reboot_to_android] + !System.ShowExitButton + !System.CanHibernate + !System.CanSuspend + System.CanReboot + System.CanPowerDown</visible>
 		</control>
 		<!-- Windows：按用户要求只保留「退出 / 设置」，高度回到 202 / 142。
 		     2 项 = 82 + 60×2 = 202；只有设置 = 82 + 60 = 142。
@@ -393,7 +394,7 @@
 				<label>$LOCALIZE[31817]</label>
 				<onclick>System.ExecWait(&quot;/usr/sbin/rebootfromnand&quot;)</onclick>
 				<onclick>Reset()</onclick>
-				<visible>System.AddonIsEnabled(service.coreelec.settings)</visible>
+				<visible>$EXP[nara_can_reboot_to_android]</visible>
 			</control>
 			<!-- 原来是「重载皮肤」（ReloadSkin），开发动作，普通用户用不到；
 			     换成「设置」——高频入口，和首页那个入口同一个窗口。 -->
