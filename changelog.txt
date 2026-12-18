@@ -1,3 +1,9 @@
+2.4.18 重启至 Android 支持 LibreELEC
+[新增]
+- 电源菜单「重启至 Android」同时支持 CoreELEC 与 LibreELEC 定制固件
+[修复]
+- CoreELEC 禁用设置插件后「重启至 Android」不再隐藏
+
 2.4.17 背景统一与 OSD 延迟调整
 [调整]
 - 页面默认背景图与音乐背景图统一为同一张，默认图改深红光带并提亮
