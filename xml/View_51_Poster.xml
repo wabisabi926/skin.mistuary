@@ -4,7 +4,7 @@
 	     foreground fade prevents Busy from exposing the shared primary artwork. -->
 	<include name="View_51_Poster_Background">
 		<control type="group">
-			<visible>Control.IsVisible(51) + [Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | $EXP[videoasset_true]]</visible>
+			<visible>Control.IsVisible(51) + [Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | $EXP[videoasset_true] | [Container.Content(seasons) + Skin.HasSetting(season_view_classic)]]</visible>
 			<animation effect="fade" start="0" end="100" time="260" reversible="false" condition="!Window.Previous(home)">WindowOpen</animation>
 			<animation effect="fade" start="100" end="0" time="180" condition="!Window.Next(home)">WindowClose</animation>
 			<animation effect="fade" time="220">VisibleChange</animation>
@@ -205,7 +205,7 @@
 					<font>font13</font>
 					<textcolor>text_secondary</textcolor>
 					<label>$VAR[NaraPosterHeroMetadataVar]</label>
-					<animation effect="slide" start="0,32" end="0,32" condition="String.IsEqual(Container(51).ListItem.DBType,season)">Conditional</animation>
+					<animation effect="slide" start="0,32" end="0,32" condition="String.IsEqual(Container(51).ListItem.DBType,season) + !Skin.HasSetting(season_view_classic)">Conditional</animation>
 				</control>
 			</control>
 			<control type="label">
@@ -216,7 +216,7 @@
 				<textcolor>text_secondary</textcolor>
 				<label>[I]$INFO[Container(51).ListItem.Tagline][/I]</label>
 				<visible>!String.IsEqual(Container(51).ListItem.DBType,tvshow) + !String.IsEmpty(Container(51).ListItem.Tagline)</visible>
-				<animation effect="slide" start="0,32" end="0,32" condition="String.IsEqual(Container(51).ListItem.DBType,season)">Conditional</animation>
+				<animation effect="slide" start="0,32" end="0,32" condition="String.IsEqual(Container(51).ListItem.DBType,season) + !Skin.HasSetting(season_view_classic)">Conditional</animation>
 			</control>
 			<control type="textbox">
 				<left>2</left>
@@ -227,7 +227,7 @@
 				<textcolor>text_secondary</textcolor>
 				<label fallback="19055">$VAR[NaraPosterHeroSynopsisVar]</label>
 				<animation effect="slide" start="0,-57" end="0,-57" condition="String.IsEqual(Container(51).ListItem.DBType,tvshow)">Conditional</animation>
-				<animation effect="slide" start="0,-64" end="0,-64" condition="String.IsEqual(Container(51).ListItem.DBType,season)">Conditional</animation>
+				<animation effect="slide" start="0,-64" end="0,-64" condition="String.IsEqual(Container(51).ListItem.DBType,season) + !Skin.HasSetting(season_view_classic)">Conditional</animation>
 			</control>
 			<!-- 评分 + 技术标识同一行，放在简介下方。
 			     位移必须和上面的简介框一致（tvshow -57 / season -64），否则间距会撑大。 -->
@@ -236,7 +236,7 @@
 				<width>725</width>
 				<height>36</height>
 				<animation effect="slide" start="0,-57" end="0,-57" condition="String.IsEqual(Container(51).ListItem.DBType,tvshow)">Conditional</animation>
-				<animation effect="slide" start="0,-64" end="0,-64" condition="String.IsEqual(Container(51).ListItem.DBType,season)">Conditional</animation>
+				<animation effect="slide" start="0,-64" end="0,-64" condition="String.IsEqual(Container(51).ListItem.DBType,season) + !Skin.HasSetting(season_view_classic)">Conditional</animation>
 				<include content="NaraOnlineRatingsRow">
 					<param name="item_prefix" value="Container(51).ListItem" />
 					<param name="width" value="725" />
@@ -273,25 +273,25 @@
 				<onfocus condition="Container.Content(seasons) + !Container.SortMethod(24)">Container.SetSortMethod(24)</onfocus>
 				<onfocus condition="Container.Content(seasons) + Container.SortDirection(descending)">Container.SetSortDirection</onfocus>
 				<!-- 季页：上到播放键，下到本季集卡片；其他内容沿用原导航。 -->
-				<onup condition="Container.Content(seasons)">5110</onup>
+				<onup condition="Container.Content(seasons) + !Skin.HasSetting(season_view_classic)">5110</onup>
 				<onup condition="$EXP[nara_tv_hierarchy_sidebar_locked]">51</onup>
 				<onup condition="!$EXP[nara_tv_hierarchy_sidebar_locked]">9000</onup>
-				<ondown condition="Container.Content(seasons)">5101</ondown>
+				<ondown condition="Container.Content(seasons) + !Skin.HasSetting(season_view_classic)">5101</ondown>
 				<ondown>5198</ondown>
 				<visible>Container.Content(movies) | Container.Content(seasons) | Container.Content(sets) | Container.Content(tvshows) | $EXP[videoasset_true]</visible>
 				<viewtype label="20021">icon</viewtype>
-				<itemlayout width="420" height="630" condition="!Container.Content(seasons)">
+				<itemlayout width="420" height="630" condition="!Container.Content(seasons) | [Container.Content(seasons) + Skin.HasSetting(season_view_classic)]">
 					<!-- 季列表一次只显示聚焦卡片：未聚焦槽位不画 -->
 					<include content="NaraPosterDeckCard">
 						<param name="deck_on" value="false" />
 					</include>
 				</itemlayout>
-				<focusedlayout width="420" height="630" condition="!Container.Content(seasons)">
+				<focusedlayout width="420" height="630" condition="!Container.Content(seasons) | [Container.Content(seasons) + Skin.HasSetting(season_view_classic)]">
 					<include content="NaraPosterDeckCard" />
 				</focusedlayout>
-				<!-- 季内容改由图 1 版式承载：这里只保留一个透明焦点槽位，
-				     可见的季标签由 View_51_Seasons 的 grouplist 绘制。 -->
-				<itemlayout width="250" height="58" condition="Container.Content(seasons)">
+				<!-- 详情页版式：这里只保留一个透明焦点槽位，可见季标签由 View_51_Seasons 绘制。
+				     经典季视图开启时改用上面的海报卡，本槽位关闭。 -->
+				<itemlayout width="250" height="58" condition="Container.Content(seasons) + !Skin.HasSetting(season_view_classic)">
 					<control type="label">
 						<width>250</width>
 						<height>52</height>
@@ -299,7 +299,7 @@
 						<label>$INFO[ListItem.Label]</label>
 					</control>
 				</itemlayout>
-				<focusedlayout width="250" height="58" condition="Container.Content(seasons)">
+				<focusedlayout width="250" height="58" condition="Container.Content(seasons) + !Skin.HasSetting(season_view_classic)">
 					<control type="label">
 						<width>250</width>
 						<height>52</height>
@@ -317,7 +317,7 @@
 				<top>910</top>
 				<width>360</width>
 				<height>70</height>
-				<visible>!Container.Content(seasons)</visible>
+				<visible>!Container.Content(seasons) | Skin.HasSetting(season_view_classic)</visible>
 				<animation effect="fade" start="0" end="100" delay="160" time="220">WindowOpen</animation>
 				<!-- 滚动条只保留分页导航能力，滑块做成透明（白色竖条会被误读成居中标记） -->
 				<control type="scrollbar" id="5198">
@@ -342,7 +342,7 @@
 				<top>260</top>
 				<width>725</width>
 				<height>620</height>
-				<visible>!Container.Content(seasons)</visible>
+				<visible>!Container.Content(seasons) | Skin.HasSetting(season_view_classic)</visible>
 				<animation effect="slide" start="55,0" end="0,0" time="360" tween="cubic" easing="out">WindowOpen</animation>
 				<include>NaraPosterDeckHero</include>
 			</control>
@@ -405,7 +405,7 @@
 	     电影/剧/合集仍走上面的封面 deck，本组只在 Container.Content(seasons) 时出现。 -->
 	<include name="View_51_Seasons">
 		<control type="group">
-			<visible>Control.IsVisible(51) + Container.Content(seasons)</visible>
+			<visible>Control.IsVisible(51) + Container.Content(seasons) + !Skin.HasSetting(season_view_classic)</visible>
 			<animation effect="fade" time="220">VisibleChange</animation>
 
 			<!-- 季页背景与详情页完全同一套参数：
