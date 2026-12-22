@@ -1,3 +1,9 @@
+2.5.0-Omega 季视图版式可选
+[新增]
+- 季页版式可选海报页或详情页，默认详情页
+[调整]
+- 季页播放按钮文案统一为继续观看
+
 2.4.18-Omega 重启至 Android 支持 LibreELEC
 [新增]
 - 电源菜单「重启至 Android」同时支持 CoreELEC 与 LibreELEC 定制固件
