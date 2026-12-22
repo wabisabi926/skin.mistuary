@@ -1437,3 +1437,23 @@ msgctxt "#31883"
 msgid "Restore default page background"
 msgstr "恢复默认页面背景图"
 
+msgctxt "#31884"
+msgid "Season view style"
+msgstr "季视图版式"
+
+msgctxt "#31885"
+msgid "Choose how the season page looks: poster page or detail page."
+msgstr "选择季页的呈现方式：海报页或详情页。"
+
+msgctxt "#31886"
+msgid "Continue watching"
+msgstr "继续观看"
+
+msgctxt "#31887"
+msgid "Poster page"
+msgstr "海报页"
+
+msgctxt "#31888"
+msgid "Detail page"
+msgstr "详情页"
+

@@ -1658,3 +1658,23 @@ msgctxt "#31883"
 msgid "Restore default page background"
 msgstr "Restore default page background"
 
+msgctxt "#31884"
+msgid "Season view style"
+msgstr "Season view style"
+
+msgctxt "#31885"
+msgid "Choose how the season page looks: poster page or detail page."
+msgstr "Choose how the season page looks: poster page or detail page."
+
+msgctxt "#31886"
+msgid "Continue watching"
+msgstr "Continue watching"
+
+msgctxt "#31887"
+msgid "Poster page"
+msgstr "Poster page"
+
+msgctxt "#31888"
+msgid "Detail page"
+msgstr "Detail page"
+

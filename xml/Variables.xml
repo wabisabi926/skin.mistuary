@@ -382,6 +382,7 @@
 		<value condition="Control.HasFocus(624)">$LOCALIZE[31758]</value>
 		<value condition="Control.HasFocus(630)">$LOCALIZE[31805]</value>
 		<value condition="Control.HasFocus(631)">$LOCALIZE[31806]</value>
+		<value condition="Control.HasFocus(736)">$LOCALIZE[31885]</value>
 		<value condition="Container(9000).HasFocus(1)">$LOCALIZE[31129]</value>
 		<value condition="Container(9000).HasFocus(2)">$LOCALIZE[31130]</value>
 		<value condition="Container(9000).HasFocus(3)">$LOCALIZE[31169]</value>
@@ -611,11 +612,19 @@
 		<value condition="String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,set)">$LOCALIZE[1024]</value>
 		<value>$LOCALIZE[208]</value>
 	</variable>
-	<!-- 季页的播放键：本季有观看进度时显示“继续播放”，否则“播放”。
-	     季条目没有 tvshow 的 WatchedEpisodePercent 判断路径，单独用一个变量。 -->
+	<!-- 季视图版式档位显示：经典（海报页）开启时读 season_view_classic，
+	     否则兜底详情页。和 SkinSettings.xml 的 SelectBool 配对一一对应。 -->
+	<variable name="NaraSeasonViewLabelVar">
+		<value condition="Skin.HasSetting(season_view_classic)">$LOCALIZE[31887]</value>
+		<value condition="Skin.HasSetting(season_view_detail)">$LOCALIZE[31888]</value>
+		<value>$LOCALIZE[31888]</value>
+	</variable>
+	<!-- 季页播放键走整部剧的 resume,tvshowtarget（见 View_51_Poster.xml:594），
+	     续播点是全剧级的，不是当前季。季条目取不到 tvshow 的 WatchedEpisodePercent，
+	     按当前季算会出现「第 2 季显示播放、点下去却跳回第 1 季断点」的错配，
+	     故固定用「继续观看」，和皮肤其余「继续观看」文案统一。 -->
 	<variable name="NaraSeasonPlayButtonLabelVar">
-		<value condition="Integer.IsGreater(Container(51).ListItem.Property(WatchedEpisodePercent),0)">$LOCALIZE[13362]</value>
-		<value>$LOCALIZE[208]</value>
+		<value>$LOCALIZE[31886]</value>
 	</variable>
 	<variable name="PictureInfoMainLabelVar">
 		<value condition="Window.IsActive(Slideshow)">$INFO[SlideShow.Filename]</value>
