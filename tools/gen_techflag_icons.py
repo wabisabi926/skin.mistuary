@@ -14,11 +14,13 @@
     python tools/gen_techflag_icons.py            # 生成
     python tools/gen_techflag_icons.py --check    # CI：产物与 map 是否同步
     python tools/gen_techflag_icons.py --report    # 只打印覆盖率，不写文件
+    python tools/gen_techflag_icons.py --only audio,video   # 只重写指定分类的图标文件
 
-素材来源（全部 CC BY-NC-SA 4.0）：
-    skin.arctic.fuse.3                     resolution / source / audio / channels
-    skin.arctic.fuse.3-avdvplus&p3i        hdr
-    skin.arctic.zephyr.martian             channels/12（fuse3 只到 10）
+素材来源（全部 CC BY-NC-SA 4.0，2026-12-23 起 fuse3 优先）：
+    skin.arctic.fuse.3                     resolution / source / audio / hdr / channels
+    skin.arctic.fuse.3-p3i                 hdr10plus / hddvd / vp8 / hdr10（fuse3 那张是 HDR10+ 错标）
+    skin.arctic.zephyr.martian             channels/12~16（fuse3 只到 10）
+    skin.arctic.zephyr.2.core              tv / hdmv 线稿
 """
 
 from __future__ import annotations
@@ -34,11 +36,11 @@ ROOT = Path(__file__).resolve().parent.parent
 XML = ROOT / "xml" / "Includes_VideoTechnicalFlags.xml"
 OUTDIR = ROOT / "media" / "techflags" / "color"
 
-FUSE = Path(r"D:/Downloads/ai/skin.arctic.fuse.3/media/flags/color")
-AVDV = Path(r"D:/Downloads/ai/skin.arctic.fuse.3-avdvplus&p3i/media/flags/color")
-MART = Path(r"D:/Downloads/ai/skin.arctic.zephyr.martian/media/flags/color")
+FUSE = Path(r"D:/下载/AI/skin.arctic.fuse.3/media/flags/color")
+AVDV = Path(r"D:/下载/AI/skin.arctic.fuse.3-p3i/media/flags/color")
+MART = Path(r"D:/下载/AI/skin.arctic.zephyr.martian/media/flags/color")
 # zephyr 2.core 的单色素材：tv / hdmv 这类在 color 目录里根本没有
-ZMONO = Path(r"D:/Downloads/ai/skin.arctic.zephyr.2.core/media/flags/monochrome")
+ZMONO = Path(r"D:/下载/AI/skin.arctic.zephyr.2.core/media/flags/monochrome")
 
 CANVAS_W, CANVAS_H = 96, 56          # 2:1 偏方一点，显示框 48x28 时留白最小
 FONT_PATH = ROOT / "fonts" / "Inter-Unicode-Regular.ttf"
@@ -47,27 +49,38 @@ BEGIN = "\t<!-- BEGIN generated: techflag icon maps -->"
 END = "\t<!-- END generated: techflag icon maps -->"
 
 # 每个类别：输出子目录 + 候选源目录 + 别名（原始值 -> 素材文件名）
+# 2026-12-23 起改为「fuse3 现在有的优先用 fuse3」：
+#   resolution / video / audio / hdr -> fuse3 在前，p3i 补 fuse3 缺的
+#   hdr10 单独钉住（见 PINNED）：fuse3 的 hdr10.png 画的是 HDR10+（带 +），不能当 HDR10
+#   channels 仍 martian 在前：fuse3 只有 1~10 且是圆形扬声器图，12~16 只有 martian
+# 缺的 key 由 draw_wordmark 按同类 logo 的排版重画。
 CATEGORIES = {
     "NaraTechnicalResolutionIconMap": ("resolution", [FUSE / "resolution"], {}),
-    "NaraTechnicalHdrIconMap": ("hdr", [AVDV / "hdr"],
+    "NaraTechnicalHdrIconMap": ("hdr", [FUSE / "hdr", AVDV / "hdr"],
                                 {"hdr_vivid": "hdrvivid"}),
-    # 来源按分类锁死（2026-11-08）：一个分类只吃一套皮肤，绝不跨套补缺。
-    #   resolution / video / audio -> fuse3（覆盖最全：6/7、25/34、43/48）
-    #   hdr                        -> avdv（只有它有 hdr 目录）
-    #   channels                   -> zephyr（唯一覆盖到 16）
-    # 缺的 key 不搬别套的图，由 draw_wordmark 按同类 logo 的排版重画。
     "NaraTechnicalVideoCodecIconMap": ("video", [FUSE / "source", AVDV / "source", MART / "video"],
                                        {"h265": "hevc", "hvc1": "hevc",
                                         "mpeg1": "mpeg1video"}),
     "NaraTechnicalAudioCodecIconMap": ("audio", [FUSE / "audio", AVDV / "audio"],
                                        {"dtsma": "dtshd_ma", "mp3float": "mp3",
                                         "wmav2": "wma", "pcm_bluray": "pcm",
-                                        "pcm_s32le": "pcm_s24le", "dca": "dts",
-                                        "wavpack": "wv"}),
-    # 声道：zephyr 覆盖 0~16（fuse3 只到 10），所以 zephyr 在前、fuse3 补缺。
+                                        "pcm_s32le": "pcm_s24le", "dca": "dts"}),
+    # 声道：martian 覆盖 1~16（fuse3 只到 10，且风格不同），所以 martian 在前、fuse3 补缺。
     # key 是 AudioChannels 的数字，不是布局串 —— 5.1.2 与 7.1 都是 8，本来就分不出来。
     "NaraTechnicalChannelIconMap": ("channels", [MART / "channels", FUSE / "channels"], {}),
 }
+
+# 这些 key 保留入库现状，不重写文件：
+#   hdr10 —— fuse3/hdr/hdr10.png 实际是 HDR10+ 标识，用它会把普通 HDR10 画成 HDR10+
+PINNED = {("hdr", "hdr10")}
+
+# 生成前必须存在的源目录：缺一个就退出，避免静默退化成全字标把整套图覆盖掉
+REQUIRED_DIRS = [
+    FUSE / "resolution", FUSE / "hdr", FUSE / "source", FUSE / "audio", FUSE / "channels",
+    AVDV / "hdr", AVDV / "source", AVDV / "audio",
+    MART / "video", MART / "channels",
+    ZMONO / "source",
+]
 
 CATEGORIES_BY_SUBDIR = {sub: (name, dirs, alias)
                         for name, (sub, dirs, alias) in CATEGORIES.items()}
@@ -413,12 +426,14 @@ def load_text_maps() -> dict[str, list[tuple[str, str]]]:
     }
 
 
-def build() -> tuple[dict[str, list[tuple[str, str]]], list[str], list[str]]:
+def build(only: set[str] | None = None) -> tuple[dict[str, list[tuple[str, str]]], list[str], list[str]]:
     """返回 (map 名 -> [(key, 图标相对路径)], 用素材画的, 用字标兜底的)。
 
     每个取值都会拿到图标：素材库有就归一化，没有就用它的显示名渲染成白字标。
     这样运行时不依赖"这个值有没有图标"的判断 —— $MAP 只出现在 <texture> 里，
     和现有代码的用法一致，不会踩到"$MAP 能不能进 <visible>"这个未知数。
+
+    only 非空时只写这些子目录的图标文件（map 仍按全部 key 生成，内容不变）。
     """
     text_maps = load_text_maps()
     maps: dict[str, list[tuple[str, str]]] = {}
@@ -439,11 +454,13 @@ def build() -> tuple[dict[str, list[tuple[str, str]]], list[str], list[str]]:
             dest = OUTDIR / subdir / f"{key}.png"
             dest.parent.mkdir(parents=True, exist_ok=True)
             if src is not None:
-                normalize(src).save(dest, optimize=True)
+                if (subdir, key) not in PINNED and (only is None or subdir in only):
+                    normalize(src).save(dest, optimize=True)
                 from_assets.append(f"{subdir}/{key}")
             else:
                 # 素材库没有这个格式的 logo，用显示名画白字标，风格与 Xvid / WMA 那类一致
-                draw_wordmark(label or key, key).save(dest, optimize=True)
+                if (subdir, key) not in PINNED and (only is None or subdir in only):
+                    draw_wordmark(label or key, key).save(dest, optimize=True)
                 from_text.append(f"{subdir}/{key}  ({label or key})")
             entries.append((key, f"{subdir}/{key}"))
         maps[map_name] = entries
@@ -457,7 +474,8 @@ def build() -> tuple[dict[str, list[tuple[str, str]]], list[str], list[str]]:
                 continue
             dest = OUTDIR / subdir / f"{name}.png"
             dest.parent.mkdir(parents=True, exist_ok=True)
-            normalize(src).save(dest, optimize=True)
+            if only is None or subdir in only:
+                normalize(src).save(dest, optimize=True)
             from_assets.append(f"{subdir}/{name}")
 
     return maps, from_assets, from_text
@@ -521,9 +539,19 @@ def sync_xml(block: str, check: bool) -> bool:
     return True
 
 
+def parse_only() -> set[str] | None:
+    for i, a in enumerate(sys.argv):
+        if a == "--only":
+            return {x.strip() for x in sys.argv[i + 1].split(",") if x.strip()}
+        if a.startswith("--only="):
+            return {x.strip() for x in a.split("=", 1)[1].split(",") if x.strip()}
+    return None
+
+
 def main() -> int:
     check = "--check" in sys.argv
     report_only = "--report" in sys.argv
+    only = parse_only()
 
     # --check 只校验已入库的产物，不重跑 build()：CI 上没有源皮肤素材，
     # 重跑会把图标全退化成字标，反而掩盖问题。
@@ -538,7 +566,14 @@ def main() -> int:
         print("✓ 图标产物、IconMap 与 TextMap 一致")
         return 0
 
-    maps, from_assets, from_text = build()
+    missing = [str(d) for d in REQUIRED_DIRS if not d.is_dir()]
+    if missing:
+        print("✗ 素材源目录缺失，已中止（不写任何文件，避免整套退化成白字标）：")
+        for d in missing:
+            print("   ", d)
+        return 2
+
+    maps, from_assets, from_text = build(only)
     block = render_block(maps)
 
     total = sum(len(v) for v in maps.values())
@@ -555,6 +590,8 @@ def main() -> int:
         return 0
     sync_xml(block, check=False)
     print(f"\n已写入 {XML.relative_to(ROOT)}")
+    if only:
+        print("只重写分类：" + ", ".join(sorted(only)))
     return 0
 
 

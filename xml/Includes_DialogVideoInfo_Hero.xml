@@ -185,9 +185,11 @@
 					<param name="icon" value="icons/infodialogs/rating.png" />
 					<param name="label" value="$INFO[$PARAM[item_prefix].Rating]" />
 				</include>
-				<!-- 次评分：豆瓣。优先读库里的类型评分；详情页没有时再由助手联网补分。 -->
+				<!-- 次评分：豆瓣。优先读库里的类型评分；详情页没有时再由助手联网补分。
+				     2026-12-23：去掉「与主评分同值则隐藏」——与 0.6.4 的 helper 路径一致，
+				     搜索页（Emby 社区评分与豆瓣同分时）也能同时显示两枚胶囊。 -->
 				<include content="NaraOnlineRatingItem">
-					<param name="visible" value="!String.IsEmpty($PARAM[item_prefix].Rating(douban)) + !Skin.HasSetting(hide_sec_douban) + !Skin.HasSetting(douban_rating) + !String.IsEqual($PARAM[item_prefix].Rating,$PARAM[item_prefix].Rating(douban))" />
+					<param name="visible" value="!String.IsEmpty($PARAM[item_prefix].Rating(douban)) + !Skin.HasSetting(hide_sec_douban) + !Skin.HasSetting(douban_rating)" />
 					<param name="icon" value="flags/ratings/douban.png" />
 					<param name="label" value="$INFO[$PARAM[item_prefix].Rating(douban)]" />
 				</include>

@@ -61,6 +61,7 @@
 		<entry key="aac_ltp">audio/aac_ltp</entry>
 		<entry key="aac_ssr">audio/aac_ssr</entry>
 		<entry key="ac3">audio/ac3</entry>
+		<entry key="ac4">audio/ac4</entry>
 		<entry key="aif">audio/aif</entry>
 		<entry key="aifc">audio/aifc</entry>
 		<entry key="aiff">audio/aiff</entry>
@@ -74,11 +75,13 @@
 		<entry key="dts_96_24">audio/dts_96_24</entry>
 		<entry key="dts_es">audio/dts_es</entry>
 		<entry key="dts_express">audio/dts_express</entry>
+		<entry key="dtshd">audio/dtshd</entry>
 		<entry key="dtshd_hra">audio/dtshd_hra</entry>
 		<entry key="dtshd_ma">audio/dtshd_ma</entry>
 		<entry key="dtshd_ma_x">audio/dtshd_ma_x</entry>
 		<entry key="dtshd_ma_x_imax">audio/dtshd_ma_x_imax</entry>
 		<entry key="dtsma">audio/dtsma</entry>
+		<entry key="dtsx">audio/dtsx</entry>
 		<entry key="eac3">audio/eac3</entry>
 		<entry key="eac3_ddp_atmos">audio/eac3_ddp_atmos</entry>
 		<entry key="flac">audio/flac</entry>
@@ -101,6 +104,7 @@
 		<entry key="wav">audio/wav</entry>
 		<entry key="wavpack">audio/wavpack</entry>
 		<entry key="wma">audio/wma</entry>
+		<entry key="wmalossless">audio/wmalossless</entry>
 		<entry key="wmapro">audio/wmapro</entry>
 		<entry key="wmav2">audio/wmav2</entry>
 	</map>
@@ -220,6 +224,7 @@
 		<entry key="aac_ltp">AAC LTP</entry>
 		<entry key="aac_ssr">AAC SSR</entry>
 		<entry key="ac3">DOLBY DIGITAL</entry>
+		<entry key="ac4">AC-4</entry>
 		<entry key="aif">AIFF</entry>
 		<entry key="aifc">AIFF</entry>
 		<entry key="aiff">AIFF</entry>
@@ -233,11 +238,13 @@
 		<entry key="dts_96_24">DTS 96/24</entry>
 		<entry key="dts_es">DTS-ES</entry>
 		<entry key="dts_express">DTS EXPRESS</entry>
+		<entry key="dtshd">DTS-HD</entry>
 		<entry key="dtshd_hra">DTS-HD HRA</entry>
 		<entry key="dtshd_ma">DTS-HD MA</entry>
 		<entry key="dtshd_ma_x">DTS-HD MA &#8226; DTS:X</entry>
 		<entry key="dtshd_ma_x_imax">DTS-HD MA &#8226; DTS:X IMAX</entry>
 		<entry key="dtsma">DTS-HD MA</entry>
+		<entry key="dtsx">DTS:X</entry>
 		<entry key="eac3">DOLBY DIGITAL+</entry>
 		<entry key="eac3_ddp_atmos">DOLBY DIGITAL+ &#8226; ATMOS</entry>
 		<entry key="flac">FLAC</entry>
@@ -260,6 +267,7 @@
 		<entry key="wav">WAV</entry>
 		<entry key="wavpack">WAVPACK</entry>
 		<entry key="wma">WMA</entry>
+		<entry key="wmalossless">WMA LOSSLESS</entry>
 		<entry key="wmapro">WMA PRO</entry>
 		<entry key="wmav2">WMA</entry>
 	</map>
