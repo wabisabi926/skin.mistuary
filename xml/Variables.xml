@@ -1749,6 +1749,7 @@
 		<value condition="String.IsEqual(VideoPlayer.AudioCodec,aac_ltp)">AAC LTP</value>
 		<value condition="String.IsEqual(VideoPlayer.AudioCodec,aac_ssr)">AAC SSR</value>
 		<value condition="String.IsEqual(VideoPlayer.AudioCodec,ac3)">DOLBY DIGITAL</value>
+		<value condition="String.IsEqual(VideoPlayer.AudioCodec,ac4)">AC-4</value>
 		<value condition="String.IsEqual(VideoPlayer.AudioCodec,aif)">AIFF</value>
 		<value condition="String.IsEqual(VideoPlayer.AudioCodec,aifc)">AIFF</value>
 		<value condition="String.IsEqual(VideoPlayer.AudioCodec,aiff)">AIFF</value>
@@ -1762,11 +1763,13 @@
 		<value condition="String.IsEqual(VideoPlayer.AudioCodec,dts_96_24)">DTS 96/24</value>
 		<value condition="String.IsEqual(VideoPlayer.AudioCodec,dts_es)">DTS-ES</value>
 		<value condition="String.IsEqual(VideoPlayer.AudioCodec,dts_express)">DTS EXPRESS</value>
+		<value condition="String.IsEqual(VideoPlayer.AudioCodec,dtshd)">DTS-HD</value>
 		<value condition="String.IsEqual(VideoPlayer.AudioCodec,dtshd_hra)">DTS-HD HRA</value>
 		<value condition="String.IsEqual(VideoPlayer.AudioCodec,dtshd_ma)">DTS-HD MA</value>
 		<value condition="String.IsEqual(VideoPlayer.AudioCodec,dtshd_ma_x)">DTS-HD MA • DTS:X</value>
 		<value condition="String.IsEqual(VideoPlayer.AudioCodec,dtshd_ma_x_imax)">DTS-HD MA • DTS:X IMAX</value>
 		<value condition="String.IsEqual(VideoPlayer.AudioCodec,dtsma)">DTS-HD MA</value>
+		<value condition="String.IsEqual(VideoPlayer.AudioCodec,dtsx)">DTS:X</value>
 		<value condition="String.IsEqual(VideoPlayer.AudioCodec,eac3)">DOLBY DIGITAL+</value>
 		<value condition="String.IsEqual(VideoPlayer.AudioCodec,eac3_ddp_atmos)">DOLBY DIGITAL+ • ATMOS</value>
 		<value condition="String.IsEqual(VideoPlayer.AudioCodec,flac)">FLAC</value>
@@ -1789,6 +1792,7 @@
 		<value condition="String.IsEqual(VideoPlayer.AudioCodec,wav)">WAV</value>
 		<value condition="String.IsEqual(VideoPlayer.AudioCodec,wavpack)">WAVPACK</value>
 		<value condition="String.IsEqual(VideoPlayer.AudioCodec,wma)">WMA</value>
+		<value condition="String.IsEqual(VideoPlayer.AudioCodec,wmalossless)">WMA LOSSLESS</value>
 		<value condition="String.IsEqual(VideoPlayer.AudioCodec,wmapro)">WMA PRO</value>
 		<value condition="String.IsEqual(VideoPlayer.AudioCodec,wmav2)">WMA</value>
 		<value>$INFO[VideoPlayer.AudioCodec]</value>
