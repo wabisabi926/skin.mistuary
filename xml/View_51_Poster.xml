@@ -520,16 +520,6 @@
 					<visible>String.IsEmpty(Container(51).ListItem.Art(clearlogo)) + String.IsEmpty(Container(51).ListItem.Art(tvshow.clearlogo))</visible>
 				</control>
 				<control type="label">
-					<top>165</top>
-					<width>790</width>
-					<height>40</height>
-					<font>font30_title</font>
-					<shadowcolor>shadow_hard</shadowcolor>
-					<textcolor>text_secondary</textcolor>
-					<scroll>true</scroll>
-					<label>$VAR[NaraPosterHeroEpisodeLabelVar]</label>
-				</control>
-				<control type="label">
 					<top>205</top>
 					<width>810</width>
 					<height>38</height>
