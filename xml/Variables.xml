@@ -530,12 +530,40 @@
 	<variable name="NaraList50AddonWarningVar">
 		<value condition="String.IsEqual(Container(50).ListItem.AddonLifecycleType,$LOCALIZE[24170]) | String.IsEqual(Container(50).ListItem.AddonLifecycleType,$LOCALIZE[24171])">$INFO[Container(50).ListItem.AddonLifecycleType]$INFO[Container(50).ListItem.AddonLifecycleDesc,[CR]]</value>
 	</variable>
+	<!-- 集列表行尾季集号补零：0-9 补成两位，10+ 原样输出（含三位数集如 E100）。
+	     用 Integer.IsEqual 而非 String.IsEqual 裸数字，避免条件求值失败当 true。 -->
+	<variable name="NaraList50SeasonPadVar">
+		<value condition="Integer.IsEqual(ListItem.Season,0)">00</value>
+		<value condition="Integer.IsEqual(ListItem.Season,1)">01</value>
+		<value condition="Integer.IsEqual(ListItem.Season,2)">02</value>
+		<value condition="Integer.IsEqual(ListItem.Season,3)">03</value>
+		<value condition="Integer.IsEqual(ListItem.Season,4)">04</value>
+		<value condition="Integer.IsEqual(ListItem.Season,5)">05</value>
+		<value condition="Integer.IsEqual(ListItem.Season,6)">06</value>
+		<value condition="Integer.IsEqual(ListItem.Season,7)">07</value>
+		<value condition="Integer.IsEqual(ListItem.Season,8)">08</value>
+		<value condition="Integer.IsEqual(ListItem.Season,9)">09</value>
+		<value>$INFO[ListItem.Season]</value>
+	</variable>
+	<variable name="NaraList50EpisodePadVar">
+		<value condition="Integer.IsEqual(ListItem.Episode,0)">00</value>
+		<value condition="Integer.IsEqual(ListItem.Episode,1)">01</value>
+		<value condition="Integer.IsEqual(ListItem.Episode,2)">02</value>
+		<value condition="Integer.IsEqual(ListItem.Episode,3)">03</value>
+		<value condition="Integer.IsEqual(ListItem.Episode,4)">04</value>
+		<value condition="Integer.IsEqual(ListItem.Episode,5)">05</value>
+		<value condition="Integer.IsEqual(ListItem.Episode,6)">06</value>
+		<value condition="Integer.IsEqual(ListItem.Episode,7)">07</value>
+		<value condition="Integer.IsEqual(ListItem.Episode,8)">08</value>
+		<value condition="Integer.IsEqual(ListItem.Episode,9)">09</value>
+		<value>$INFO[ListItem.Episode]</value>
+	</variable>
 	<!-- These two values form the aligned data columns in each compact row. -->
 	<variable name="NaraList50PrimaryMetaVar">
 		<value condition="Container.Content(addons)">$INFO[ListItem.AddonVersion]</value>
 		<value condition="Window.IsActive(pictures)">$INFO[ListItem.PictureDateTime]</value>
 		<value condition="Container.Content(favourites)">$INFO[ListItem.Property(favourite.provider)]</value>
-		<value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.Season,S]$INFO[ListItem.Episode,E]</value>
+		<value condition="String.IsEqual(ListItem.DBType,episode)">S$VAR[NaraList50SeasonPadVar]E$VAR[NaraList50EpisodePadVar]</value>
 		<value condition="String.IsEqual(ListItem.DBType,song)">$INFO[ListItem.Duration]</value>
 		<value condition="String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,set) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,musicvideo) | String.IsEqual(ListItem.DBType,video) | String.IsEqual(ListItem.DBType,album)">$INFO[ListItem.Year]</value>
 		<value condition="String.IsEqual(ListItem.DBType,artist)">$INFO[ListItem.Genre]</value>
