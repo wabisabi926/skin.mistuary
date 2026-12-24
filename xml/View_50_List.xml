@@ -195,7 +195,7 @@
 						<aligny>center</aligny>
 						<font>font12</font>
 						<label>$VAR[NaraList50PrimaryMetaVar]</label>
-						<textcolor>text_muted</textcolor>
+						<textcolor>text_secondary</textcolor>
 					</control>
 					<control type="label">
 						<left>736</left>
@@ -262,13 +262,14 @@
 				<animation effect="zoom" end="55,100" time="250" tween="sine" center="942,0" easing="inout" condition="!Control.HasFocus(50600)">Conditional</animation>
 			</control>
 
-			<!-- The right half is deliberately passive: fanart, copy and position only. -->
+			<!-- 信息头下移到中部：元数据 → 集标题 S01E35 • 标题（font25，简介正上方）
+			     → 简介四行（font12）→ 技术标识；右侧 29/60 计数已删（顶栏已有）。 -->
 			<control type="group">
 				<visible>$EXP[nara_list50_video_hero]</visible>
 				<left>1018</left>
-				<centertop>50%</centertop>
+				<top>471</top>
 				<width>802</width>
-				<height>570</height>
+				<height>540</height>
 				<!-- 电视剧代表集探针（两级隐藏列表）：季 → 第一季第一集。
 				     和首页/详情页同构，仅 id 不同（5300/5301），供技术标识读流信息。 -->
 				<include content="HomeHeroSeasonProbe">
@@ -279,13 +280,12 @@
 					<param name="season_id" value="5300" />
 					<param name="episode_id" value="5301" />
 				</include>
-				<!-- Reuse the exact movie/TV detail Hero composition and MediaFlag
-				     controls; this view only adapts the settled container data source. -->
 				<include content="VideoInfoHeroContent">
-					<param name="synopsis_height" value="134" />
-					<param name="tv_synopsis_height" value="134" />
-							<param name="ratings_top" value="160" />
-							<param name="ratings_top_tv" value="160" />
+					<param name="synopsis_height" value="112" />
+					<param name="tv_synopsis_height" value="112" />
+					<param name="synopsis_font" value="font12" />
+					<param name="ratings_top" value="140" />
+					<param name="ratings_top_tv" value="140" />
 					<param name="clearlogo_width" value="700" />
 					<param name="clearlogo_height" value="140" />
 					<param name="item_dbtype" value="Container(50).ListItem.DBType" />
@@ -294,28 +294,24 @@
 					<param name="clearlogo_missing" value="String.IsEmpty(Container(50).ListItem.Art(clearlogo)) + String.IsEmpty(Container(50).ListItem.Art(tvshow.clearlogo))" />
 					<param name="hero_title" value="$VAR[NaraList50TitleVar]" />
 					<param name="episode_label" value="$VAR[NaraList50EpisodeLabelVar]" />
+					<param name="episode_label_font" value="font25" />
+					<param name="episode_label_top" value="259" />
+					<param name="episode_label_color" value="text_primary" />
 					<param name="episode_visible" value="String.IsEqual(Container(50).ListItem.DBType,episode) | String.IsEqual(Container(50).ListItem.DBType,season)" />
 					<param name="metadata_label" value="$VAR[NaraList50MetadataVar]" />
+					<param name="metadata_top" value="195" />
 					<param name="rating_item_prefix" value="Container(50).ListItem" />
 					<param name="technical_visible" value="true" />
 					<param name="technical_item_prefix" value="Container(50).ListItem" />
 					<param name="technical_episode_prefix" value="Container(5301).ListItemAbsolute(0)" />
 					<param name="technical_episode_visible" value="Integer.IsGreater(Container(5301).NumItems,0)" />
 					<param name="technical_caption" value="$VAR[NaraLibrary50RepCaptionVar]" />
-					<param name="technical_caption_visible" value="!String.IsEmpty(Container(5301).ListItemAbsolute(0).VideoResolution)" />
-					<param name="tagline_visible" value="!String.IsEqual(Container(50).ListItem.DBType,tvshow) + !String.IsEmpty(Container(50).ListItem.Tagline)" />
-					<param name="tagline_missing" value="String.IsEqual(Container(50).ListItem.DBType,tvshow) | String.IsEmpty(Container(50).ListItem.Tagline)" />
-					<param name="tagline_label" value="[I]$INFO[Container(50).ListItem.Tagline][/I]" />
+					<param name="technical_caption_visible" value="false" />
+					<param name="tagline_visible" value="false" />
+					<param name="tagline_missing" value="true" />
+					<param name="tagline_label" value="" />
 					<param name="synopsis_label" value="$VAR[NaraList50SynopsisVar]" />
 				</include>
-				<control type="label">
-					<top>526</top>
-					<width>780</width>
-					<height>34</height>
-					<font>font12</font>
-					<textcolor>text_muted</textcolor>
-					<label>$INFO[Container(50).CurrentItem]  /  $INFO[Container(50).NumItems]</label>
-				</control>
 			</control>
 			<include>NaraList50ContextPreview</include>
 		</control>

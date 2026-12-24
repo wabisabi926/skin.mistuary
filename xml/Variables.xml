@@ -437,7 +437,7 @@
 		<value>$INFO[Container(50).ListItem.Label]</value>
 	</variable>
 	<variable name="NaraList50EpisodeLabelVar">
-		<value condition="String.IsEqual(Container(50).ListItem.DBType,episode)">$INFO[Container(50).ListItem.Season,S]$INFO[Container(50).ListItem.Episode,E]$INFO[Container(50).ListItem.Title,  •  ]</value>
+		<value condition="String.IsEqual(Container(50).ListItem.DBType,episode)">S$VAR[NaraList50SeasonPadVar]E$VAR[NaraList50EpisodePadVar]$INFO[Container(50).ListItem.Title,  •  ]</value>
 		<value condition="String.IsEqual(Container(50).ListItem.DBType,season)">$INFO[Container(50).ListItem.Label]</value>
 	</variable>
 	<variable name="NaraList50ClearLogoVar">
