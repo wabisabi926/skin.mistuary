@@ -87,7 +87,7 @@
 					</control>
 					<control type="label">
 						<left>96</left>
-						<right>228</right>
+						<right>260</right>
 						<top>0</top>
 						<bottom>0</bottom>
 						<aligny>center</aligny>
@@ -98,8 +98,8 @@
 						<selectedcolor>$VAR[NaraList50FocusedTextColorVar]</selectedcolor>
 					</control>
 					<control type="label">
-						<left>642</left>
-						<width>88</width>
+						<left>610</left>
+						<right>80</right>
 						<top>0</top>
 						<bottom>0</bottom>
 						<align>right</align>
@@ -120,10 +120,11 @@
 						<label>$VAR[NaraList50SecondaryMetaVar]</label>
 						<textcolor>$VAR[NaraList50FocusedMetaColorVar]</textcolor>
 						<selectedcolor>$VAR[NaraList50FocusedMetaColorVar]</selectedcolor>
+						<visible>!String.IsEqual(ListItem.DBType,episode)</visible>
 					</control>
 					<control type="label">
-						<left>700</left>
-						<right>22</right>
+						<left>610</left>
+						<right>80</right>
 						<bottom>10</bottom>
 						<height>18</height>
 						<align>right</align>
@@ -131,18 +132,33 @@
 						<font>font10</font>
 						<label>$LOCALIZE[31820] $INFO[ListItem.ResumeTime]</label>
 						<textcolor>$VAR[NaraList50FocusedMetaColorVar]</textcolor>
-						<visible>ListItem.IsResumable</visible>
+						<visible>ListItem.IsResumable + !String.IsEqual(ListItem.DBType,episode)</visible>
 					</control>
-					<control type="progress">
-						<left>96</left>
-						<right>22</right>
-						<bottom>4</bottom>
-						<height>3</height>
-						<reveal>true</reveal>
-						<texturebg border="4,0,4,0" colordiffuse="progress_track">progress/card_progress_r4.png</texturebg>
-						<midtexture border="4,0,4,0" colordiffuse="progress_playback">progress/card_progress_r4.png</midtexture>
-						<info>ListItem.PercentPlayed</info>
-						<visible>ListItem.IsResumable</visible>
+					<!-- 行尾圆形观看状态指示器：进行中 ▶（播放中/续播）/ 已播 ✓ / 未播 ○ 三态互斥 -->
+					<control type="group">
+						<right>18</right>
+						<top>26</top>
+						<width>32</width>
+						<height>32</height>
+						<visible>String.IsEqual(ListItem.DBType,episode)</visible>
+						<control type="image">
+							<width>32</width>
+							<height>32</height>
+							<texture colordiffuse="focus_foreground">icons/liststatus/play_circle.png</texture>
+							<visible>ListItem.IsPlaying | ListItem.IsResumable</visible>
+						</control>
+						<control type="image">
+							<width>32</width>
+							<height>32</height>
+							<texture colordiffuse="status_done">icons/liststatus/check_circle.png</texture>
+							<visible>!ListItem.IsPlaying + !ListItem.IsResumable + Integer.IsGreater(ListItem.Playcount,0)</visible>
+						</control>
+						<control type="image">
+							<width>32</width>
+							<height>32</height>
+							<texture colordiffuse="focus_foreground_muted">icons/liststatus/unwatched_circle.png</texture>
+							<visible>!ListItem.IsPlaying + !ListItem.IsResumable + !Integer.IsGreater(ListItem.Playcount,0)</visible>
+						</control>
 					</control>
 				</focusedlayout>
 				<itemlayout height="84">
@@ -163,7 +179,7 @@
 					</control>
 					<control type="label">
 						<left>96</left>
-						<right>228</right>
+						<right>260</right>
 						<top>0</top>
 						<bottom>0</bottom>
 						<aligny>center</aligny>
@@ -171,8 +187,8 @@
 						<label>$VAR[ListLabelVar]</label>
 					</control>
 					<control type="label">
-						<left>642</left>
-						<width>88</width>
+						<left>610</left>
+						<right>80</right>
 						<top>0</top>
 						<bottom>0</bottom>
 						<align>right</align>
@@ -191,10 +207,11 @@
 						<font>font12</font>
 						<label>$VAR[NaraList50SecondaryMetaVar]</label>
 						<textcolor>text_muted</textcolor>
+						<visible>!String.IsEqual(ListItem.DBType,episode)</visible>
 					</control>
 					<control type="label">
-						<left>700</left>
-						<right>22</right>
+						<left>610</left>
+						<right>80</right>
 						<bottom>10</bottom>
 						<height>18</height>
 						<align>right</align>
@@ -202,18 +219,33 @@
 						<font>font10</font>
 						<label>$LOCALIZE[31820] $INFO[ListItem.ResumeTime]</label>
 						<textcolor>text_muted</textcolor>
-						<visible>ListItem.IsResumable</visible>
+						<visible>ListItem.IsResumable + !String.IsEqual(ListItem.DBType,episode)</visible>
 					</control>
-					<control type="progress">
-						<left>96</left>
-						<right>22</right>
-						<bottom>4</bottom>
-						<height>3</height>
-						<reveal>true</reveal>
-						<texturebg border="4,0,4,0" colordiffuse="progress_track">progress/card_progress_r4.png</texturebg>
-						<midtexture border="4,0,4,0" colordiffuse="progress_playback">progress/card_progress_r4.png</midtexture>
-						<info>ListItem.PercentPlayed</info>
-						<visible>ListItem.IsResumable</visible>
+					<!-- 行尾圆形观看状态指示器：进行中 ▶（播放中/续播）/ 已播 ✓ / 未播 ○ 三态互斥 -->
+					<control type="group">
+						<right>18</right>
+						<top>26</top>
+						<width>32</width>
+						<height>32</height>
+						<visible>String.IsEqual(ListItem.DBType,episode)</visible>
+						<control type="image">
+							<width>32</width>
+							<height>32</height>
+							<texture colordiffuse="selection_foreground">icons/liststatus/play_circle.png</texture>
+							<visible>ListItem.IsPlaying | ListItem.IsResumable</visible>
+						</control>
+						<control type="image">
+							<width>32</width>
+							<height>32</height>
+							<texture colordiffuse="status_done">icons/liststatus/check_circle.png</texture>
+							<visible>!ListItem.IsPlaying + !ListItem.IsResumable + Integer.IsGreater(ListItem.Playcount,0)</visible>
+						</control>
+						<control type="image">
+							<width>32</width>
+							<height>32</height>
+							<texture colordiffuse="text_muted">icons/liststatus/unwatched_circle.png</texture>
+							<visible>!ListItem.IsPlaying + !ListItem.IsResumable + !Integer.IsGreater(ListItem.Playcount,0)</visible>
+						</control>
 					</control>
 				</itemlayout>
 			</control>
