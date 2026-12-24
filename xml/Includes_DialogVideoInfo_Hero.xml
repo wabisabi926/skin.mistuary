@@ -257,6 +257,11 @@
 		<param name="synopsis_navigation">0</param>
 		<param name="synopsis_height">132</param>
 		<param name="tv_synopsis_height">132</param>
+		<param name="synopsis_font">font13</param>
+		<param name="episode_label_font">font30_title</param>
+		<param name="episode_label_top">165</param>
+		<param name="episode_label_color">text_secondary</param>
+		<param name="metadata_top">205</param>
 		<!-- 合并行位置 = synopsis_height + 26（框内 top 2 + 下方间距 24）。
 		     三个调用方的简介高度不同，必须由调用方算好传进来。 -->
 		<param name="ratings_top">158</param>
@@ -315,18 +320,18 @@
 					<visible>$PARAM[clearlogo_missing]</visible>
 				</control>
 				<control type="label">
-					<top>165</top>
+					<top>$PARAM[episode_label_top]</top>
 					<width>790</width>
 					<height>40</height>
-					<font>font30_title</font>
+					<font>$PARAM[episode_label_font]</font>
 					<shadowcolor>shadow_hard</shadowcolor>
-					<textcolor>text_secondary</textcolor>
+					<textcolor>$PARAM[episode_label_color]</textcolor>
 					<scroll>true</scroll>
 					<label>$PARAM[episode_label]</label>
 					<visible>$PARAM[episode_visible]</visible>
 				</control>
 				<control type="label">
-					<top>205</top>
+					<top>$PARAM[metadata_top]</top>
 					<width>810</width>
 					<height>38</height>
 					<font>font13</font>
@@ -375,7 +380,7 @@
 						<top>2</top>
 						<width>790</width>
 						<height>$PARAM[synopsis_height]</height>
-						<font>font13</font>
+						<font>$PARAM[synopsis_font]</font>
 						<shadowcolor>shadow_hard</shadowcolor>
 						<textcolor>text_secondary</textcolor>
 						<label fallback="19055">$PARAM[synopsis_label]</label>
@@ -387,7 +392,7 @@
 						<top>2</top>
 						<width>790</width>
 						<height>$PARAM[tv_synopsis_height]</height>
-						<font>font13</font>
+						<font>$PARAM[synopsis_font]</font>
 						<shadowcolor>shadow_hard</shadowcolor>
 						<textcolor>text_secondary</textcolor>
 						<label fallback="19055">$PARAM[synopsis_label]</label>
