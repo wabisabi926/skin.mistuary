@@ -281,22 +281,56 @@ class HomeLibrariesPageTest(unittest.TestCase):
         self.assertIn('<itemgap>4</itemgap>', inc)
 
     def test_local_libraries_fall_back_to_helper_sources(self):
-        """媒体库来源三档互斥：自动按 E4K 启用状态，Emby/本地可强制指定。
-        本地档两页都列，helper 按 MyVideos 入库类型分电影/剧集。"""
+        """媒体库行统一走 helper（2026-12-25）：自动/Emby/本地三档 + 未装 helper 的 tags 兜底。
+        自动档由 helper 看 library/video/emby_* 节点决定 Emby/本地，不再看 E4K 是否启用。"""
         home = self.home
         for kind, list_id, media in (("movies", "5700", "movies"),
                                      ("tvshows", "6600", "tvshows")):
             with self.subTest(kind=kind):
+                no_widget = '!Skin.HasSetting(home_no_%s_libraries_widget)' % (
+                    'movies' if kind == 'movies' else 'tvshows')
+                # 自动档：helper 启用 + 两个开关都没开
                 self.assertIn(
-                    'condition="Library.HasContent(%s) + System.AddonIsEnabled(plugin.service.emby-next-gen) + [Skin.HasSetting(nara_libsrc_emby) | [!Skin.HasSetting(nara_libsrc_emby) + !Skin.HasSetting(nara_libsrc_local)]] + !Skin.HasSetting(home_no_%s_libraries_widget)"' % (kind, 'movies' if kind=='movies' else 'tvshows'),
+                    'condition="Library.HasContent(%s) + System.AddonIsEnabled(script.mistuary.helper) '
+                    '+ !Skin.HasSetting(nara_libsrc_emby) + !Skin.HasSetting(nara_libsrc_local) '
+                    '+ %s"' % (kind, no_widget),
                     home,
                 )
                 self.assertIn(
-                    'condition="Library.HasContent(%s) + System.AddonIsEnabled(script.mistuary.helper) + [Skin.HasSetting(nara_libsrc_local) | [!Skin.HasSetting(nara_libsrc_emby) + !Skin.HasSetting(nara_libsrc_local) + !System.AddonIsEnabled(plugin.service.emby-next-gen)]] + !Skin.HasSetting(home_no_%s_libraries_widget)"' % (kind, 'movies' if kind=='movies' else 'tvshows'),
+                    '<param name="content_path" value="plugin://script.mistuary.helper/?mode=libraries&amp;type=%s&amp;source=auto"/>' % media,
+                    home,
+                )
+                # Emby 档：helper 启用 + 显式 Emby + E4K 启用
+                self.assertIn(
+                    'condition="Library.HasContent(%s) + System.AddonIsEnabled(script.mistuary.helper) '
+                    '+ Skin.HasSetting(nara_libsrc_emby) + !Skin.HasSetting(nara_libsrc_local) '
+                    '+ System.AddonIsEnabled(plugin.service.emby-next-gen) + %s"' % (kind, no_widget),
                     home,
                 )
                 self.assertIn(
-                    '<param name="content_path" value="plugin://script.mistuary.helper/?mode=libraries&amp;type=%s"/>' % media,
+                    '<param name="content_path" value="plugin://script.mistuary.helper/?mode=libraries&amp;type=%s&amp;source=emby"/>' % media,
+                    home,
+                )
+                # 本地档：helper 启用 + 显式本地
+                self.assertIn(
+                    'condition="Library.HasContent(%s) + System.AddonIsEnabled(script.mistuary.helper) '
+                    '+ Skin.HasSetting(nara_libsrc_local) + %s"' % (kind, no_widget),
+                    home,
+                )
+                self.assertIn(
+                    '<param name="content_path" value="plugin://script.mistuary.helper/?mode=libraries&amp;type=%s&amp;source=local"/>' % media,
+                    home,
+                )
+                # 未装 helper：保留旧的 tags 节点兜底（仅 E4K 启用时）
+                self.assertIn(
+                    'condition="Library.HasContent(%s) + !System.AddonIsEnabled(script.mistuary.helper) '
+                    '+ System.AddonIsEnabled(plugin.service.emby-next-gen) '
+                    '+ [Skin.HasSetting(nara_libsrc_emby) | [!Skin.HasSetting(nara_libsrc_emby) + !Skin.HasSetting(nara_libsrc_local)]] '
+                    '+ %s"' % (kind, no_widget),
+                    home,
+                )
+                self.assertIn(
+                    '<param name="content_path" value="videodb://%s/tags/"/>' % media,
                     home,
                 )
                 self.assertIn('<param name="list_id" value="%s"/>' % list_id, home)

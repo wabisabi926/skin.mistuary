@@ -414,13 +414,13 @@
 										<param name="update_hero" value="false"/>
 									</include>
 									<!-- 2026-11-18：首页改为跨类型续播，库墙回到电影页正常显示。 -->
-									<include content="HomeMediaLibraryRail" condition="Library.HasContent(movies) + System.AddonIsEnabled(plugin.service.emby-next-gen) + [Skin.HasSetting(nara_libsrc_emby) | [!Skin.HasSetting(nara_libsrc_emby) + !Skin.HasSetting(nara_libsrc_local)]] + !Skin.HasSetting(home_no_movies_libraries_widget)">
-										<param name="content_path" value="videodb://movies/tags/"/>
+									<include content="HomeMediaLibraryRail" condition="Library.HasContent(movies) + System.AddonIsEnabled(script.mistuary.helper) + !Skin.HasSetting(nara_libsrc_emby) + !Skin.HasSetting(nara_libsrc_local) + !Skin.HasSetting(home_no_movies_libraries_widget)">
+										<param name="content_path" value="plugin://script.mistuary.helper/?mode=libraries&amp;type=movies&amp;source=auto"/>
 										<param name="widget_header" value="$LOCALIZE[31616]"/>
 										<param name="widget_target" value="videos"/>
 										<param name="list_id" value="5700"/>
 										<param name="item_limit" value="30"/>
-										<param name="background_art_condition" value="ListItem.Property(emby.library.art)"/>
+										<param name="background_art_condition" value="false"/>
 										<param name="navigation" value="HomeVideoRowNavigation"/>
 										<param name="section" value="movies"/>
 										<param name="pages_id" value="5001"/>
@@ -430,15 +430,48 @@
 										<param name="hero_id" value="5100"/>
 										<param name="update_hero" value="false"/>
 									</include>
-									<!-- 本地档，或自动档且无 E4K：helper 把 sources.xml 的 video source 列成媒体库。
-									     与上面的 E4K include 互斥，避免同 id 容器重复。 -->
-									<include content="HomeMediaLibraryRail" condition="Library.HasContent(movies) + System.AddonIsEnabled(script.mistuary.helper) + [Skin.HasSetting(nara_libsrc_local) | [!Skin.HasSetting(nara_libsrc_emby) + !Skin.HasSetting(nara_libsrc_local) + !System.AddonIsEnabled(plugin.service.emby-next-gen)]] + !Skin.HasSetting(home_no_movies_libraries_widget)">
-										<param name="content_path" value="plugin://script.mistuary.helper/?mode=libraries&amp;type=movies"/>
+									<include content="HomeMediaLibraryRail" condition="Library.HasContent(movies) + System.AddonIsEnabled(script.mistuary.helper) + Skin.HasSetting(nara_libsrc_emby) + !Skin.HasSetting(nara_libsrc_local) + System.AddonIsEnabled(plugin.service.emby-next-gen) + !Skin.HasSetting(home_no_movies_libraries_widget)">
+										<param name="content_path" value="plugin://script.mistuary.helper/?mode=libraries&amp;type=movies&amp;source=emby"/>
 										<param name="widget_header" value="$LOCALIZE[31616]"/>
 										<param name="widget_target" value="videos"/>
 										<param name="list_id" value="5700"/>
 										<param name="item_limit" value="30"/>
 										<param name="background_art_condition" value="false"/>
+										<param name="navigation" value="HomeVideoRowNavigation"/>
+										<param name="section" value="movies"/>
+										<param name="pages_id" value="5001"/>
+										<param name="onup" value="0"/>
+										<param name="ondown" value="0"/>
+										<param name="page" value="first"/>
+										<param name="hero_id" value="5100"/>
+										<param name="update_hero" value="false"/>
+									</include>
+									<include content="HomeMediaLibraryRail" condition="Library.HasContent(movies) + System.AddonIsEnabled(script.mistuary.helper) + Skin.HasSetting(nara_libsrc_local) + !Skin.HasSetting(home_no_movies_libraries_widget)">
+										<param name="content_path" value="plugin://script.mistuary.helper/?mode=libraries&amp;type=movies&amp;source=local"/>
+										<param name="widget_header" value="$LOCALIZE[31616]"/>
+										<param name="widget_target" value="videos"/>
+										<param name="list_id" value="5700"/>
+										<param name="item_limit" value="30"/>
+										<param name="background_art_condition" value="false"/>
+										<param name="navigation" value="HomeVideoRowNavigation"/>
+										<param name="section" value="movies"/>
+										<param name="pages_id" value="5001"/>
+										<param name="onup" value="0"/>
+										<param name="ondown" value="0"/>
+										<param name="page" value="first"/>
+										<param name="hero_id" value="5100"/>
+										<param name="update_hero" value="false"/>
+									</include>
+									<!-- 2026-12-25：媒体库行统一走 helper，不再读 tag 节点（TMDb keywords / NFO tag 会污染）。
+									     自动档 = helper 看 library/video/emby_movies_* 是否存在决定 Emby / 本地；
+									     未装 helper 时回退旧的 tags 节点。四个 include 条件互斥，同 id 容器不会重复。 -->
+									<include content="HomeMediaLibraryRail" condition="Library.HasContent(movies) + !System.AddonIsEnabled(script.mistuary.helper) + System.AddonIsEnabled(plugin.service.emby-next-gen) + [Skin.HasSetting(nara_libsrc_emby) | [!Skin.HasSetting(nara_libsrc_emby) + !Skin.HasSetting(nara_libsrc_local)]] + !Skin.HasSetting(home_no_movies_libraries_widget)">
+										<param name="content_path" value="videodb://movies/tags/"/>
+										<param name="widget_header" value="$LOCALIZE[31616]"/>
+										<param name="widget_target" value="videos"/>
+										<param name="list_id" value="5700"/>
+										<param name="item_limit" value="30"/>
+										<param name="background_art_condition" value="ListItem.Property(emby.library.art)"/>
 										<param name="navigation" value="HomeVideoRowNavigation"/>
 										<param name="section" value="movies"/>
 										<param name="pages_id" value="5001"/>
@@ -833,13 +866,13 @@
 										<param name="update_hero" value="false"/>
 									</include>
 									<!-- 2026-11-18：首页改为跨类型续播，库墙回到电视剧页正常显示。 -->
-									<include content="HomeMediaLibraryRail" condition="Library.HasContent(tvshows) + System.AddonIsEnabled(plugin.service.emby-next-gen) + [Skin.HasSetting(nara_libsrc_emby) | [!Skin.HasSetting(nara_libsrc_emby) + !Skin.HasSetting(nara_libsrc_local)]] + !Skin.HasSetting(home_no_tvshows_libraries_widget)">
-										<param name="content_path" value="videodb://tvshows/tags/"/>
+									<include content="HomeMediaLibraryRail" condition="Library.HasContent(tvshows) + System.AddonIsEnabled(script.mistuary.helper) + !Skin.HasSetting(nara_libsrc_emby) + !Skin.HasSetting(nara_libsrc_local) + !Skin.HasSetting(home_no_tvshows_libraries_widget)">
+										<param name="content_path" value="plugin://script.mistuary.helper/?mode=libraries&amp;type=tvshows&amp;source=auto"/>
 										<param name="widget_header" value="$LOCALIZE[31616]"/>
 										<param name="widget_target" value="videos"/>
 										<param name="list_id" value="6600"/>
 										<param name="item_limit" value="30"/>
-										<param name="background_art_condition" value="ListItem.Property(emby.library.art)"/>
+										<param name="background_art_condition" value="false"/>
 										<param name="navigation" value="HomeVideoRowNavigation"/>
 										<param name="section" value="tvshows"/>
 										<param name="pages_id" value="6001"/>
@@ -849,15 +882,48 @@
 										<param name="hero_id" value="6100"/>
 										<param name="update_hero" value="false"/>
 									</include>
-									<!-- 本地档，或自动档且无 E4K：helper 按 MyVideos 的入库类型分电影/剧集，
-									     未设类型的源只在电影页兜底出现。 -->
-									<include content="HomeMediaLibraryRail" condition="Library.HasContent(tvshows) + System.AddonIsEnabled(script.mistuary.helper) + [Skin.HasSetting(nara_libsrc_local) | [!Skin.HasSetting(nara_libsrc_emby) + !Skin.HasSetting(nara_libsrc_local) + !System.AddonIsEnabled(plugin.service.emby-next-gen)]] + !Skin.HasSetting(home_no_tvshows_libraries_widget)">
-										<param name="content_path" value="plugin://script.mistuary.helper/?mode=libraries&amp;type=tvshows"/>
+									<include content="HomeMediaLibraryRail" condition="Library.HasContent(tvshows) + System.AddonIsEnabled(script.mistuary.helper) + Skin.HasSetting(nara_libsrc_emby) + !Skin.HasSetting(nara_libsrc_local) + System.AddonIsEnabled(plugin.service.emby-next-gen) + !Skin.HasSetting(home_no_tvshows_libraries_widget)">
+										<param name="content_path" value="plugin://script.mistuary.helper/?mode=libraries&amp;type=tvshows&amp;source=emby"/>
 										<param name="widget_header" value="$LOCALIZE[31616]"/>
 										<param name="widget_target" value="videos"/>
 										<param name="list_id" value="6600"/>
 										<param name="item_limit" value="30"/>
 										<param name="background_art_condition" value="false"/>
+										<param name="navigation" value="HomeVideoRowNavigation"/>
+										<param name="section" value="tvshows"/>
+										<param name="pages_id" value="6001"/>
+										<param name="onup" value="0"/>
+										<param name="ondown" value="0"/>
+										<param name="page" value="first"/>
+										<param name="hero_id" value="6100"/>
+										<param name="update_hero" value="false"/>
+									</include>
+									<include content="HomeMediaLibraryRail" condition="Library.HasContent(tvshows) + System.AddonIsEnabled(script.mistuary.helper) + Skin.HasSetting(nara_libsrc_local) + !Skin.HasSetting(home_no_tvshows_libraries_widget)">
+										<param name="content_path" value="plugin://script.mistuary.helper/?mode=libraries&amp;type=tvshows&amp;source=local"/>
+										<param name="widget_header" value="$LOCALIZE[31616]"/>
+										<param name="widget_target" value="videos"/>
+										<param name="list_id" value="6600"/>
+										<param name="item_limit" value="30"/>
+										<param name="background_art_condition" value="false"/>
+										<param name="navigation" value="HomeVideoRowNavigation"/>
+										<param name="section" value="tvshows"/>
+										<param name="pages_id" value="6001"/>
+										<param name="onup" value="0"/>
+										<param name="ondown" value="0"/>
+										<param name="page" value="first"/>
+										<param name="hero_id" value="6100"/>
+										<param name="update_hero" value="false"/>
+									</include>
+									<!-- 2026-12-25：媒体库行统一走 helper，不再读 tag 节点（TMDb keywords / NFO tag 会污染）。
+									     自动档 = helper 看 library/video/emby_tvshows_* 是否存在决定 Emby / 本地；
+									     未装 helper 时回退旧的 tags 节点。四个 include 条件互斥，同 id 容器不会重复。 -->
+									<include content="HomeMediaLibraryRail" condition="Library.HasContent(tvshows) + !System.AddonIsEnabled(script.mistuary.helper) + System.AddonIsEnabled(plugin.service.emby-next-gen) + [Skin.HasSetting(nara_libsrc_emby) | [!Skin.HasSetting(nara_libsrc_emby) + !Skin.HasSetting(nara_libsrc_local)]] + !Skin.HasSetting(home_no_tvshows_libraries_widget)">
+										<param name="content_path" value="videodb://tvshows/tags/"/>
+										<param name="widget_header" value="$LOCALIZE[31616]"/>
+										<param name="widget_target" value="videos"/>
+										<param name="list_id" value="6600"/>
+										<param name="item_limit" value="30"/>
+										<param name="background_art_condition" value="ListItem.Property(emby.library.art)"/>
 										<param name="navigation" value="HomeVideoRowNavigation"/>
 										<param name="section" value="tvshows"/>
 										<param name="pages_id" value="6001"/>
