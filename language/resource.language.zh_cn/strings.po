@@ -1389,6 +1389,10 @@ msgctxt "#31867"
 msgid "Media library row"
 msgstr "媒体库行"
 
+msgctxt "#31869"
+msgid "Restart Kodi"
+msgstr "重启 Kodi"
+
 msgctxt "#31870"
 msgid "Actor info"
 msgstr "演员信息"
