@@ -610,11 +610,12 @@
 				<visible>$PARAM[bg_cond]</visible>
 			</control>
 			<!-- 通用版：媒体库封面逐层兜底。
-			     优先级：自定义媒体库封面目录 > Mistuary Helper 同步 > default.jpg。
-			     Helper 给每个库都写 library_icons/<库名>.png（Emby 没设封面时写
+			     优先级：自定义媒体库封面目录 > 卡片 thumb（library.art，见上层 $PARAM[texture]）
+			     > Emby 卡片的 helper 同步封面 > default.jpg。
+			     这一层只给 Emby 卡片兜底（source=emby 且没有 thumb）；本地卡片不用库名拼图，
+			     避免同名串图。Helper 给每个 Emby 库都写 library_icons/<库名>.png（没设封面写
 			     1×1 透明占位），所以这一层永远能加载，不会产生贴图缺失日志。
-			     自定义目录支持 png/jpg；文件名必须与库名完全一致（如「华语电影.jpg」）；
-			     缺图时上层透明，由下一层继续兜底。 -->
+			     自定义目录支持 png/jpg；文件名必须与库名完全一致（如「华语电影.jpg」）。 -->
 			<control type="image">
 				<left>0</left>
 				<top>0</top>
@@ -622,7 +623,7 @@
 				<height>180</height>
 				<aspectratio scalediffuse="false">scale</aspectratio>
 				<texture background="true" diffuse="shapes/mask_320x180_r9.png">special://profile/addon_data/script.mistuary.helper/library_icons/$INFO[ListItem.Label].png</texture>
-				<visible>System.AddonIsEnabled(script.mistuary.helper)</visible>
+				<visible>String.IsEqual(ListItem.Property(library.source),emby) + String.IsEmpty(ListItem.Art(thumb))</visible>
 			</control>
 			<control type="image">
 				<left>0</left>

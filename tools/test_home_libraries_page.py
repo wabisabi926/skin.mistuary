@@ -281,18 +281,17 @@ class HomeLibrariesPageTest(unittest.TestCase):
         self.assertIn('<itemgap>4</itemgap>', inc)
 
     def test_local_libraries_fall_back_to_helper_sources(self):
-        """媒体库来源三档互斥：自动按 E4K 启用状态，Emby/本地可强制指定。
-        本地档两页都列，helper 按 MyVideos 入库类型分电影/剧集。"""
+        """媒体库行统一走 helper（2026-12-25）：每页一个 include，来源由 helper 读皮肤设置决定。
+        自动档由 helper 看 library/video/emby_* 节点决定 Emby/本地；不并存。"""
         home = self.home
         for kind, list_id, media in (("movies", "5700", "movies"),
                                      ("tvshows", "6600", "tvshows")):
             with self.subTest(kind=kind):
+                no_widget = '!Skin.HasSetting(home_no_%s_libraries_widget)' % (
+                    'movies' if kind == 'movies' else 'tvshows')
                 self.assertIn(
-                    'condition="Library.HasContent(%s) + System.AddonIsEnabled(plugin.service.emby-next-gen) + [Skin.HasSetting(nara_libsrc_emby) | [!Skin.HasSetting(nara_libsrc_emby) + !Skin.HasSetting(nara_libsrc_local)]] + !Skin.HasSetting(home_no_%s_libraries_widget)"' % (kind, 'movies' if kind=='movies' else 'tvshows'),
-                    home,
-                )
-                self.assertIn(
-                    'condition="Library.HasContent(%s) + System.AddonIsEnabled(script.mistuary.helper) + [Skin.HasSetting(nara_libsrc_local) | [!Skin.HasSetting(nara_libsrc_emby) + !Skin.HasSetting(nara_libsrc_local) + !System.AddonIsEnabled(plugin.service.emby-next-gen)]] + !Skin.HasSetting(home_no_%s_libraries_widget)"' % (kind, 'movies' if kind=='movies' else 'tvshows'),
+                    'condition="Library.HasContent(%s) + System.AddonIsEnabled(script.mistuary.helper) '
+                    '+ %s"' % (kind, no_widget),
                     home,
                 )
                 self.assertIn(
@@ -300,11 +299,36 @@ class HomeLibrariesPageTest(unittest.TestCase):
                     home,
                 )
                 self.assertIn('<param name="list_id" value="%s"/>' % list_id, home)
+                # 皮肤层不再按档位分 include：没有 source 参数、没有 tags 节点
+                self.assertNotIn('&amp;source=', home)
+                self.assertNotIn('videodb://%s/tags/' % media, home)
+
+        self.assertEqual(home.count('content="HomeMediaLibraryRail"'), 2)
+        # item_limit=0 不截断；封面走卡片 thumb（library.art）
+        self.assertEqual(home.count('<param name="item_limit" value="0"/>'), 2)
+        self.assertEqual(
+            home.count('<param name="background_art_condition" value="ListItem.Property(library.art)"/>'),
+            2,
+        )
 
         inc = read("Includes_HomeVideo.xml")
+        self.assertIn(
+            'NaraHomeMovieLibrariesVisible">System.AddonIsEnabled(script.mistuary.helper) + ',
+            inc,
+        )
+        self.assertIn(
+            'NaraHomeTVShowLibrariesVisible">System.AddonIsEnabled(script.mistuary.helper) + ',
+            inc,
+        )
         self.assertEqual(
             inc.count('[System.AddonIsEnabled(plugin.service.emby-next-gen) | System.AddonIsEnabled(script.mistuary.helper)]'),
-            2,
+            0,
+        )
+
+        artwork = read("Includes_Home.xml")
+        self.assertIn(
+            '<visible>String.IsEqual(ListItem.Property(library.source),emby) + String.IsEmpty(ListItem.Art(thumb))</visible>',
+            artwork,
         )
 
     def test_library_source_setting(self):

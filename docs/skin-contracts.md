@@ -240,10 +240,31 @@ Kodi 的 `SetFocus(id)` / `onleft/onright` 都按数字 ID 找控件，改名或
 
 | 行 | `content_path` | 数据源 | 名字 |
 |---|---|---|---|
-| 电影「媒体库」 | `videodb://movies/tags/` | Kodi 库 `tag` 表 | ✅ 干净（华语电影…） |
-| 电视剧「媒体库」 | `videodb://tvshows/tags/` | 同上 | ✅ 干净 |
+| 电影「媒体库」 | helper `mode=libraries&type=movies&source=auto\|emby\|local` | 自动/Emby：`library/video/emby_movies_*/index.xml`（E4K 库节点）；本地：`sources.xml`；未装 helper 才回退 `videodb://movies/tags/` | ✅ 干净（华语电影…） |
+| 电视剧「媒体库」 | helper `mode=libraries&type=tvshows&source=auto\|emby\|local` | 同上（`emby_tvshows_*` / 本地源） | ✅ 干净 |
 | 音乐「类别」 | `library://music/` | **Emby 动态节点** | ❌ `EMBY DYNAMIC: xxx (music)` |
 | 电影/电视剧「类别」 | `library://movies/` 等 | 动态节点 | ❌ 同上（默认被 `home_no_*_categories_widget` 关掉） |
+
+> **2026-12-25 变更（定稿）**：电影/电视剧「媒体库」不再读 `tag` 节点。原设计靠 Emby Next Gen 把库名写成
+> Kodi tag，但 tag 表是共用的——Kodi 的 TMDb 刮削器会把 TMDb keywords 写成 tags（电影 `add_tags`、
+> 剧集 `keywordsastags`，默认都开），Emby 同步的 NFO `<tag>` 也进同一张表；而且「自动」档只看 E4K
+> 插件是否启用，E4K 装了但库是本地刮削时也会误读 tags 节点，列出一堆关键词。
+> 现在由 helper 统一提供，**同一时刻只出一支（不并存）**：`Home.xml` 两页各 1 个 `HomeMediaLibraryRail`
+> （`content_path=plugin://script.mistuary.helper/?mode=libraries&type=...`，`item_limit=0`，
+> `background_art_condition=ListItem.Property(library.art)`），来源由 helper 读皮肤设置
+> `addon_data/skin.mistuary/settings.xml` 的 `nara_libsrc_emby/local` 决定（都没设=自动）；helper 是
+> `addon.xml` 硬依赖，不再保留 tags 兜底分支。helper 内部：
+> - Emby 档：读 `library/video/emby_{movies,tvshows}_<库名>/` 的 `all.xml`（干净名字 + 真实 tag 名）与
+>   `index.xml`（icon、`embyvieworder`），`VideoLibrary.GetTags` 建 label→tagid 并过滤空库，点击
+>   `videodb://{movies,tvshows}/titles/?tagid=<id>`（JSON-RPC 不可用时回退 `library://video/<目录名>/all.xml`）；
+> - 本地档：`sources.xml` 读全部 `<path>` 与 `<thumbnail>`、过滤 E4K 注入源与 `plugin://`；每个源×类型用
+>   `path startswith` 调 `VideoLibrary.GetMovies/GetTVShows`（剧集加 `numepisodes>0`）确认有内容才出卡，点击
+>   `videodb://{movies,tvshows}/titles/?xsp=<JSON>` 进原生库视图；
+> - 自动档：有 Emby 库节点走 Emby，否则本地。
+> 卡片设 `ListItem.Property(library.source)`（emby/local）与 `library.art`；`HomeMediaLibraryArtwork` 的
+> `library_icons/<库名>.png` 层只在 `source=emby + Art(thumb) 为空` 时显示；`Includes_HomeVideo.xml`
+> 两个可见性表达式只判 helper 启用。未采纳「全部（Emby+本地并存）」方案（用户决定不并存）。
+> 相关代码：`script.mistuary.helper/lib/media_libraries.py`。
 
 **根因**：Emby Next Gen 把媒体库名写成 **Kodi 的 tag**——`MyVideos149.db` 的 `tag` 表实测 14 行
 （华语电影 / 外语电影 / 动画电影 / 国产剧 / Movies (Favorites)…），`tag_link` 1254 行。
