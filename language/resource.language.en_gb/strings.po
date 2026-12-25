@@ -1602,6 +1602,10 @@ msgctxt "#31867"
 msgid "Media library row"
 msgstr "Media library row"
 
+msgctxt "#31869"
+msgid "Restart Kodi"
+msgstr "Restart Kodi"
+
 msgctxt "#31870"
 msgid "Actor info"
 msgstr "Actor info"
