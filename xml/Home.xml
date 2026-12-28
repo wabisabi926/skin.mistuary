@@ -1531,12 +1531,12 @@
 						<label>$LOCALIZE[39031]</label>
 					</control>
 					<control type="panel" id="15010">
-						<left>0</left>
+						<left>70</left>
 						<top>110</top>
-						<!-- Six 265 px cards fit cleanly between the 90 px visual margins;
-						     the 295 px stride retains a 30 px breathing interval. -->
-						<right>80</right>
-						<height>281</height>
+						<!-- 2026-12-28：卡片改 222²（与音乐专辑 / 插件类型行同款），槽 258，起点 78（= 70 + 8），
+						     一屏 7 张；原 265² / 槽 295 / 起点 90、一屏 6 张。 -->
+						<right>70</right>
+						<height>290</height>
 						<orientation>horizontal</orientation>
 						<onleft>noop</onleft>
 						<onright>noop</onright>
@@ -1545,20 +1545,20 @@
 						<onback>9000</onback>
 						<scrolltime tween="cubic" easing="out">350</scrolltime>
 						<preloaditems>2</preloaditems>
-						<itemlayout width="295" height="281">
+						<itemlayout width="258" height="290">
 							<control type="group">
-								<left>90</left>
-								<top>8</top>
+								<left>8</left>
+								<top>0</top>
 								<include content="HomeSourceCardLayout" />
 							</control>
 						</itemlayout>
-						<focusedlayout width="295" height="281">
+						<focusedlayout width="258" height="290">
 							<control type="group">
 								<depth>DepthContentPopout</depth>
-								<left>90</left>
-								<top>8</top>
-								<animation effect="zoom" start="100" end="104" time="200" tween="sine" easing="inout" center="132.5,132.5">Focus</animation>
-								<animation effect="zoom" start="104" end="100" time="80" tween="sine" easing="inout" center="132.5,132.5">UnFocus</animation>
+								<left>8</left>
+								<top>0</top>
+								<animation effect="zoom" start="100" end="106" time="200" tween="sine" easing="inout" center="111,140">Focus</animation>
+								<animation effect="zoom" start="106" end="100" time="80" tween="sine" easing="inout" center="111,140">UnFocus</animation>
 								<include content="HomeSourceCardLayout">
 									<param name="focused" value="true" />
 								</include>

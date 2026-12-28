@@ -17,40 +17,47 @@
 		<param name="icon_color">FFFFFFFF</param>
 		<param name="text_color">text_primary</param>
 		<definition>
+			<!-- 2026-12-28：与音乐专辑 / 插件类型行同款 222² 卡（原 265² 玻璃方卡、文字在卡内）。
+			     玻璃底板保留：来源是白色线框图标（DefaultFolder.png），不像专辑 / 插件有整块封面，
+			     去掉底板在亮剧照上看不清。圆角用现成 round12（近似专辑遮罩 r9）。
+			     标签在卡下（top 233 / font12），宽 222 占满，长来源名不折行；焦点环同专辑卡。 -->
 			<control type="group">
-				<width>265</width>
-				<height>265</height>
+				<width>222</width>
+				<height>290</height>
 				<control type="image">
-					<width>265</width>
-					<height>265</height>
-					<texture colordiffuse="$VAR[NaraGlassPageTintVar]" border="48">shapes/round48.png</texture>
+					<width>222</width>
+					<height>222</height>
+					<texture colordiffuse="$VAR[NaraGlassPageTintVar]" border="12">shapes/round12.png</texture>
 				</control>
 				<control type="image">
-					<width>265</width>
-					<height>265</height>
-					<texture colordiffuse="glass_focus_light" border="48">shapes/round48.png</texture>
-					<visible>$PARAM[focused]</visible>
-				</control>
-				<control type="image">
-					<left>79</left>
-					<top>34</top>
-					<width>108</width>
-					<height>100</height>
+					<left>47</left>
+					<top>51</top>
+					<width>128</width>
+					<height>120</height>
 					<aspectratio>keep</aspectratio>
 					<texture>$PARAM[icon]</texture>
 					<colordiffuse>$PARAM[icon_color]</colordiffuse>
 				</control>
 				<control type="label">
-					<left>15</left>
-					<top>156</top>
-					<width>235</width>
-					<height>54</height>
-					<font>font14</font>
+					<left>0</left>
+					<top>233</top>
+					<width>222</width>
+					<height>30</height>
+					<font>font12</font>
 					<align>center</align>
 					<aligny>center</aligny>
 					<scroll>$PARAM[focused]</scroll>
 					<label>$INFO[ListItem.Label]</label>
 					<textcolor>$PARAM[text_color]</textcolor>
+				</control>
+				<control type="image">
+					<left>-1</left>
+					<top>-1</top>
+					<width>224</width>
+					<height>224</height>
+					<texture colordiffuse="focus_media">shapes/ring_card_224x224_r10.png</texture>
+					<visible>$PARAM[focused]</visible>
+					<include condition="$PARAM[focused]">Animation_FocusTextureFade</include>
 				</control>
 			</control>
 		</definition>
