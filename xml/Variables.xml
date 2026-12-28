@@ -720,6 +720,10 @@
 		<value condition="String.IsEqual(Window(home).Property(Home.Section),files) + !Control.HasFocus(804) + !ControlGroup(8100).HasFocus">text_primary</value>
 		<value>E6FFFFFF</value>
 	</variable>
+	<variable name="HomeNavAddonsTextColorVar">
+		<value condition="String.IsEqual(Window(home).Property(Home.Section),addons) + !Control.HasFocus(804) + !ControlGroup(8100).HasFocus">text_primary</value>
+		<value>E6FFFFFF</value>
+	</variable>
 	<!-- A non-empty skin string is the persistent lock. The session path is only
 	     populated when the user unlocks, keeping the current image without querying
 	     a replacement. The menu clears it before a manual reload; a Kodi restart
@@ -775,6 +779,10 @@
 		     直接复用「音乐播放器背景图」，和播放页共用同一张
 		     （也跟随 设置 → 外观 → 音乐背景，用户换图两边一起变）。 -->
 		<value condition="String.IsEqual(Window(home).Property(Home.Section),music)">$VAR[NaraImgSkinStringNaraMusicBackgroundDefMusicBackground]</value>
+		<!-- 插件分区兜底（2026-12-28）：插件页没有自己的剧照，复用「文件 / 收藏 / 搜索」同一张共享随机剧照
+		     （NaraSharedRandomFanartVar：跟随锁定图 / SessionPath / 16090 取样，并受 no_fanart 控制）。
+		     焦点落在自带 fanart 的插件上时，上面那条 Container.ListItem.Art(fanart) 先命中，仍优先显示插件自己的。 -->
+		<value condition="String.IsEqual(Window(home).Property(Home.Section),addons)">$VAR[NaraSharedRandomFanartVar]</value>
 		<value condition="!String.IsEmpty(Container.ListItem.Art(landscape))">$INFO[Container.ListItem.Art(landscape)]</value>
 		<!-- 首页背景兜底（2026-11-08 改）：返回空，露出 fanart_void 黑底。
 		     背景现在是右上 2/3 的画幅，兜底图被缩进 2/3 就变成一块色块，比纯黑更难看。

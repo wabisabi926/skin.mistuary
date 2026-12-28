@@ -154,9 +154,9 @@ class HomeLibrariesPageTest(unittest.TestCase):
         # 沿用设置对话框专用 tint（非播放跟对话框透明度、播放中跟播放档），与其他设置对话框一致
         frame_call = dlg.split('<include content="NaraSettingsDialogFrame">', 1)[1].split('</include>', 1)[0]
         self.assertIn('<param name="tint" value="$VAR[NaraSettingsDialogTintVar]" />', frame_call)
-        # 五个 content 各一个 include 传纯数字：面板/列表 = (n×78+2+140, n×78+2)
-        # 行数：首页3/电视6/音乐7/电视剧8/电影9
-        for content, rows in (("homewidgets", 3), ("tvwidgets", 6), ("musicwidgets", 7),
+        # 六个 content 各一个 include 传纯数字：面板/列表 = (n×78+2+140, n×78+2)
+        # 行数：首页3/插件5/电视6/音乐7/电视剧8/电影9
+        for content, rows in (("homewidgets", 3), ("addonswidgets", 5), ("tvwidgets", 6), ("musicwidgets", 7),
                               ("tvshowwidgets", 8), ("moviewidgets", 9)):
             panel, hlist = rows * 78 + 142, rows * 78 + 2
             block = win.split('settingsdialog_content),%s)' % content, 1)[1].split('</include>', 1)[0]
@@ -251,18 +251,18 @@ class HomeLibrariesPageTest(unittest.TestCase):
         与音乐页 grouplist 的 38px 布局偏移不同，照搬 6 会盖住标题）。
         """
         home = self.home
-        # 下列规格音乐页(1处) + 影视页(4处) + 电视页(1处) = 6；panel_top 仅影视页 4（音乐页/电视页是 6）
+        # 下列规格音乐页(1处) + 影视页(4处) + 电视页(1处) + 插件页(1处) = 7；panel_top 仅影视页 4（音乐页/电视页/插件页是 6）
         for token, n in (
                 ('<param name="panel_top" value="70"/>', 4),
-                ('<param name="panel_height" value="116"/>', 4),  # 影视页4（音乐页/电视页是130）
-                ('<param name="card_height" value="116"/>', 6),
-                ('<param name="card_mask" value="shapes/mask_200x116_r9.png"/>', 6),
-                ('<param name="icon_width" value="145"/>', 6),
-                ('<param name="icon_height" value="77"/>', 6),
-                ('<param name="icon_left" value="47"/>', 6),
-                ('<param name="label_left" value="33"/>', 6),
-                ('<param name="label_top" value="66"/>', 6),
-                ('<param name="icon_centertop" value="40"/>', 6),
+                ('<param name="panel_height" value="116"/>', 4),  # 影视页4（音乐页/电视页/插件页是130）
+                ('<param name="card_height" value="116"/>', 7),
+                ('<param name="card_mask" value="shapes/mask_200x116_r9.png"/>', 7),
+                ('<param name="icon_width" value="145"/>', 7),
+                ('<param name="icon_height" value="77"/>', 7),
+                ('<param name="icon_left" value="47"/>', 7),
+                ('<param name="label_left" value="33"/>', 7),
+                ('<param name="label_top" value="66"/>', 7),
+                ('<param name="icon_centertop" value="40"/>', 7),
                 ('<param name="top" value="570"/>', 2)):
             self.assertEqual(home.count(token), n, token)
 

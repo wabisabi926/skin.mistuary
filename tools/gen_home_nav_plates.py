@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""生成首页导航胶囊底板的宽度表（16 种组合 × 中英文 = 32 条）。
+"""生成首页导航胶囊底板的宽度表（32 种组合 × 中英文 = 64 条）。
 
 背景：导航是一条居中的胶囊，宽度必须等于「当前可见标签的总宽」。Kodi 没有
 「控件宽度 = 子项总宽」这种能力，所以只能穷举组合、每条写死一个宽度。
@@ -7,17 +7,22 @@
 宽度怎么来的（与实测数字逐个吻合，可作为回归基准）：
     每个按钮 width = round(文本宽) + textoffsetx×2(60)
     font_home_tabs = Inter-Unicode-Regular.ttf / 26px
-    中文：首页112 搜索112 电影112 电视剧138 音乐112 电视112 收藏夹138 文件112
-    英文：Home125 Search147 Movies149 TV shows182 Music133 TV95 Favourites190 File102
+    中文：首页112 搜索112 电影112 电视剧138 音乐112 电视112 收藏夹138 文件112 插件112
+    英文：Home125 Search147 Movies149 TV shows182 Music133 TV95 Favourites190 File102 Add-ons167
     固定基准（首页+电影+电视剧+文件）中文 474 / 英文 558，
-    再按可见的搜索/音乐/电视/收藏夹加宽。
+    再按可见的搜索/音乐/电视/收藏夹/插件加宽。
 
 用法：
     python tools/gen_home_nav_plates.py          # 重新生成 Home.xml 里的底板块
     python tools/gen_home_nav_plates.py --check   # 只校验是否与生成结果一致
 
 固定显示：首页（2026-11-18 由媒体库改名）/ 电影 / 电视剧 / 文件。
-可隐藏：搜索 / 音乐 / 电视 / 收藏夹 → 2^4 = 16 组合 × 中英文 = 32 条底板。
+可隐藏：搜索 / 音乐 / 电视 / 收藏夹 / 插件 → 2^5 = 32 组合 × 中英文 = 64 条底板。
+
+开关极性（TOGGLE 第 4 项 default_visible）：
+    搜索/音乐/电视/收藏夹 用 HomeMenuNo*Button，默认显示（设置存在 = 隐藏）；
+    插件 用 HomeMenuShowAddonsButton，**默认隐藏**（设置存在 = 显示）。
+    极性不同的开关不要照抄对方的 visible 写法。
 """
 import argparse
 import io
@@ -37,24 +42,28 @@ END = "<!-- END generated: home nav plates -->"
 T = "\t"
 
 # 顺序只用于宽度求和；实际左右顺序以 Home.xml 的 grouplist 为准。首页固定显示（2026-11-18）。
+# 每项：(中文, 英文, 设置名, default_visible)。default_visible=True 时 HasSetting=隐藏；
+# False（插件）时 HasSetting=显示 —— 见文件头「开关极性」。
 ALWAYS = [("首页", "Home"), ("电影", "Movies"), ("电视剧", "TV shows"), ("文件", "File")]
 TOGGLE = [
-    ("搜索", "Search", "HomeMenuNoSearchButton"),
-    ("音乐", "Music", "HomeMenuNoMusicButton"),
-    ("电视", "TV", "HomeMenuNoTVButton"),
-    ("收藏夹", "Favourites", "HomeMenuNoFavoritesButton"),
+    ("搜索", "Search", "HomeMenuNoSearchButton", True),
+    ("音乐", "Music", "HomeMenuNoMusicButton", True),
+    ("电视", "TV", "HomeMenuNoTVButton", True),
+    ("收藏夹", "Favourites", "HomeMenuNoFavoritesButton", True),
+    ("插件", "Add-ons", "HomeMenuShowAddonsButton", False),
 ]
 
 COMMENT = [
     T * 4 + "<!-- 导航条背景。宽度 = 当前可见标签的总宽。",
-    T * 4 + "     固定显示：首页 / 电影 / 电视剧 / 文件；可隐藏：搜索 / 音乐 / 电视 / 收藏夹 → 16 种组合 × 中英文 = 32 条。",
+    T * 4 + "     固定显示：首页 / 电影 / 电视剧 / 文件；可隐藏：搜索 / 音乐 / 电视 / 收藏夹 / 插件 → 32 种组合 × 中英文 = 64 条。",
     T * 4 + "     每个标签的宽度 = 文本宽 + textoffsetx×2(60)，实测（font_home_tabs 26px）：",
-    T * 4 + "       中文 首页112 搜索112 电影112 电视剧138 音乐112 电视112 收藏夹138 文件112",
-    T * 4 + "       英文 Home125 Search147 Movies149 TV shows182 Music133 TV95 Favourites190 File102",
-    T * 4 + "     固定基准（首页+电影+电视剧+文件）：中文 474 / 英文 558，再按可见的搜索/音乐/电视/收藏夹加宽。",
+    T * 4 + "       中文 首页112 搜索112 电影112 电视剧138 音乐112 电视112 收藏夹138 文件112 插件112",
+    T * 4 + "       英文 Home125 Search147 Movies149 TV shows182 Music133 TV95 Favourites190 File102 Add-ons167",
+    T * 4 + "     固定基准（首页+电影+电视剧+文件）：中文 474 / 英文 558，再按可见的搜索/音乐/电视/收藏夹/插件加宽。",
     T * 4 + "     **这一段由 tools/gen_home_nav_plates.py 生成，不要手改**；",
     T * 4 + "     改标签文字、字号或增删开关后重新跑它（加 check 参数可校验）。",
-    T * 4 + "     首页 / 电影 / 电视剧 / 文件 固定显示（首页 2026-11-18 由媒体库改名），所以组合只有 4 个开关。",
+    T * 4 + "     首页 / 电影 / 电视剧 / 文件 固定显示（首页 2026-11-18 由媒体库改名），所以组合只有 5 个开关。",
+    T * 4 + "     插件 是反向开关（HomeMenuShowAddonsButton，默认隐藏）；其余 4 个是 HomeMenuNo*Button（默认显示）。",
     T * 4 + "     以后想让某个标签也能隐藏：把它从 ALWAYS 挪进 TOGGLE 重跑本脚本即可。",
     T * 4 + "     每条底板末尾都带 !$EXP[nara_keyboard_search_backdrop]：搜索页弹出系统键盘时整条让位，",
     T * 4 + "     与 grouplist 9000 的 visible 保持同一条件（2026-11-14）。",
@@ -76,6 +85,14 @@ def measure():
     return zh, en
 
 
+def _cond_term(t, is_hidden):
+    """单个开关在「隐藏/显示」状态下的条件项，按 default_visible 决定极性。"""
+    if t[3]:  # 默认显示：HasSetting = 隐藏
+        return ("Skin.HasSetting(%s)" if is_hidden else "!Skin.HasSetting(%s)") % t[2]
+    # 默认隐藏（插件）：HasSetting = 显示
+    return ("!Skin.HasSetting(%s)" if is_hidden else "Skin.HasSetting(%s)") % t[2]
+
+
 def build():
     zh, en = measure()
     base_zh = sum(zh[z] for z, _ in ALWAYS)
@@ -86,8 +103,7 @@ def build():
         hidden = [TOGGLE[i] for i in range(len(TOGGLE)) if mask >> i & 1]
         w_zh = base_zh + sum(zh[t[0]] for t in TOGGLE if t not in hidden)
         w_en = base_en + sum(en[t[1]] for t in TOGGLE if t not in hidden)
-        cond = " + ".join(
-            ("Skin.HasSetting(%s)" if t in hidden else "!Skin.HasSetting(%s)") % t[2] for t in TOGGLE)
+        cond = " + ".join(_cond_term(t, t in hidden) for t in TOGGLE)
         rows.append((w_zh, w_en, cond, [t[0] for t in hidden]))
 
     rows.sort(key=lambda r: (-r[0], r[2]))
