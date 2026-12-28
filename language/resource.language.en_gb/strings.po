@@ -1149,8 +1149,8 @@ msgid "Show resolution, audio and subtitle badges in media info. On by default."
 msgstr "Show resolution, audio and subtitle badges in media info. On by default."
 
 msgctxt "#31739"
-msgid "Card badge shows My rating, Library rating or None; music cards show none. Default None."
-msgstr "Card badge shows My rating, Library rating or None; music cards show none. Default None."
+msgid "Card badge shows My rating, Library rating or None; music cards show none. Default Library rating."
+msgstr "Card badge shows My rating, Library rating or None; music cards show none. Default Library rating."
 
 msgctxt "#31740"
 msgid "Source of the main rating: TMDb, IMDb, Douban or Auto. Default TMDb."

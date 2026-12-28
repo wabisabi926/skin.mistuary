@@ -928,8 +928,8 @@ msgid "Show resolution, audio and subtitle badges in media info. On by default."
 msgstr "在媒体信息中显示分辨率、音频与字幕标识。默认开启。"
 
 msgctxt "#31739"
-msgid "Card badge shows My rating, Library rating or None; music cards show none. Default None."
-msgstr "卡片角标显示你的评分、媒体库评分或无；音乐卡片不显示。默认无。"
+msgid "Card badge shows My rating, Library rating or None; music cards show none. Default Library rating."
+msgstr "卡片角标显示你的评分、媒体库评分或无；音乐卡片不显示。默认媒体库评分。"
 
 msgctxt "#31740"
 msgid "Source of the main rating: TMDb, IMDb, Douban or Auto. Default TMDb."
