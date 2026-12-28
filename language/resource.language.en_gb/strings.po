@@ -1589,14 +1589,6 @@ msgctxt "#31865"
 msgid "CPU temperature"
 msgstr "CPU temperature"
 
-msgctxt "#31650"
-msgid "Video queue / data"
-msgstr ""
-
-msgctxt "#31651"
-msgid "Audio queue / data"
-msgstr ""
-
 msgctxt "#31611"
 msgid "System"
 msgstr "System"

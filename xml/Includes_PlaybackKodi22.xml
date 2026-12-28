@@ -58,20 +58,4 @@
 	<variable name="NaraProcessAudioBitrateVar">
 		<value>$INFO[Player.Process(audiolivebitrate)]$INFO[VideoPlayer.AudioBitrate, / , kb/s]</value>
 	</variable>
-	<include name="NaraProcessQueueRows">
-		<include content="NaraProcessDualMeterRow">
-			<param name="width" value="600" />
-			<param name="label" value="$LOCALIZE[31650]" />
-			<param name="value" value="$INFO[Player.Process(videoqueuelevel),,%] / $INFO[Player.Process(videoqueuedatalevel),,%]" />
-			<param name="info1" value="Player.Process(videoqueuelevel)" />
-			<param name="info2" value="Player.Process(videoqueuedatalevel)" />
-		</include>
-		<include content="NaraProcessDualMeterRow">
-			<param name="width" value="600" />
-			<param name="label" value="$LOCALIZE[31651]" />
-			<param name="value" value="$INFO[Player.Process(audioqueuelevel),,%] / $INFO[Player.Process(audioqueuedatalevel),,%]" />
-			<param name="info1" value="Player.Process(audioqueuelevel)" />
-			<param name="info2" value="Player.Process(audioqueuedatalevel)" />
-		</include>
-	</include>
 </includes>

@@ -1368,14 +1368,6 @@ msgctxt "#31865"
 msgid "CPU temperature"
 msgstr "处理器温度"
 
-msgctxt "#31650"
-msgid "Video queue / data"
-msgstr "视频队列 / 数据"
-
-msgctxt "#31651"
-msgid "Audio queue / data"
-msgstr "音频队列 / 数据"
-
 msgctxt "#31611"
 msgid "System"
 msgstr "系统"

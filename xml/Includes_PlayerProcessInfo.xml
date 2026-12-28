@@ -57,53 +57,6 @@
 		</definition>
 	</include>
 
-	<include name="NaraProcessDualMeterRow">
-		<param name="visible">true</param>
-		<param name="label_width">230</param>
-		<definition>
-			<control type="group">
-				<width>$PARAM[width]</width>
-				<height>30</height>
-				<visible>$PARAM[visible]</visible>
-				<control type="label">
-					<left>0</left>
-					<width>$PARAM[label_width]</width>
-					<height>30</height>
-					<aligny>center</aligny>
-					<font>font_nara_process_info</font>
-					<textcolor>text_secondary</textcolor>
-					<label>$PARAM[label]:</label>
-				</control>
-				<control type="label">
-					<left>$PARAM[label_width]</left>
-					<width>116</width>
-					<height>30</height>
-					<aligny>center</aligny>
-					<font>font_nara_process_info</font>
-					<label>$PARAM[value]</label>
-				</control>
-				<control type="progress">
-					<left>356</left>
-					<width>110</width>
-					<top>11</top>
-					<height>8</height>
-					<info>$PARAM[info1]</info>
-					<texturebg border="3" colordiffuse="progress_track">colors/white50.png</texturebg>
-					<midtexture border="3" colordiffuse="text_primary">colors/white.png</midtexture>
-				</control>
-				<control type="progress">
-					<left>478</left>
-					<right>0</right>
-					<top>11</top>
-					<height>8</height>
-					<info>$PARAM[info2]</info>
-					<texturebg border="3" colordiffuse="progress_track">colors/white50.png</texturebg>
-					<midtexture border="3" colordiffuse="text_primary">colors/white.png</midtexture>
-				</control>
-			</control>
-		</definition>
-	</include>
-
 	<include name="NaraProcessChannelLayout">
 		<definition>
 			<control type="group">
