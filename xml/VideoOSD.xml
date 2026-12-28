@@ -57,7 +57,7 @@
 			<control type="label">
 				<left>80</left>
 				<bottom>168</bottom>
-				<width>880</width>
+				<width>840</width>
 				<height>40</height>
 				<font>font30_title</font>
 				<scroll>true</scroll>
