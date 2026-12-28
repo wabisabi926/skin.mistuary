@@ -272,32 +272,6 @@
 		<entry key="wmav2">WMA</entry>
 	</map>
 
-	<!-- A 36px-high rounded surface reproduces the reference capsule without a dedicated asset.
-	     Callers pass the mapped label; flag_visible decides whether the capsule is laid out. -->
-	<include name="NaraTechnicalTextPill">
-		<param name="flag_visible">true</param>
-		<param name="font">font_flag</param>
-		<definition>
-			<!-- 只留一颗。不要再用双轨条件：条件求值失败时同一格会画出两颗胶囊。
-			     映射文字只作为标签传入，不参与条件解析。 -->
-			<control type="button">
-				<width>auto</width>
-				<height>36</height>
-				<align>center</align>
-				<aligny>center</aligny>
-				<textoffsetx>14</textoffsetx>
-				<font>$PARAM[font]</font>
-				<textcolor>white</textcolor>
-				<focusedcolor>white</focusedcolor>
-				<disabledcolor>white</disabledcolor>
-				<texturefocus colordiffuse="4D000000" border="4">shapes/round4.png</texturefocus>
-				<texturenofocus colordiffuse="4D000000" border="4">shapes/round4.png</texturenofocus>
-				<label>[B][UPPERCASE]$PARAM[flag_label][/UPPERCASE][/B]</label>
-				<visible>$PARAM[flag_visible]</visible>
-			</control>
-		</definition>
-	</include>
-
 	<!-- 图标胶囊：与评分项同款底板。图标框 48×28 垂直居中（top 4），
 	     可选小字跟在图标右侧，承载 Dolby Vision 的 P7/P8 档位。
 	     小字用 font_flag(18px) —— font13 在本皮肤是 27px，"P7 MEL" 要 75px，
