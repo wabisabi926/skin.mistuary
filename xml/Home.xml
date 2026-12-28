@@ -8,6 +8,10 @@
 	<onload condition="!Skin.HasSetting(NaraHomeMenuDefaultsMusicTVOff)">Skin.SetBool(HomeMenuNoTVButton)</onload>
 	<onload condition="!Skin.HasSetting(NaraHomeMenuDefaultsMusicTVOff)">Skin.SetBool(HomeMenuNoFavoritesButton)</onload>
 	<onload condition="!Skin.HasSetting(NaraHomeMenuDefaultsMusicTVOff)">Skin.SetBool(NaraHomeMenuDefaultsMusicTVOff)</onload>
+	<!-- 2026-12-28：视频卡片评分默认改为「媒体库评分」。只在三项都没设过（从未动过该设置）时写入，
+	     手动选过「无」(circle_none) 或「你的评分」(circle_userrating) 的保持不变；marker 防重复覆盖。 -->
+	<onload condition="!Skin.HasSetting(NaraCardRatingDefaultApplied) + !Skin.HasSetting(circle_rating) + !Skin.HasSetting(circle_userrating) + !Skin.HasSetting(circle_none)">Skin.SetBool(circle_rating)</onload>
+	<onload condition="!Skin.HasSetting(NaraCardRatingDefaultApplied)">Skin.SetBool(NaraCardRatingDefaultApplied)</onload>
 	<!-- Only choose the initial section once. Returning from a child window must
 	     leave Kodi's remembered home control intact. -->
 	<onload condition="String.IsEmpty(Window(home).Property(Home.Section))">SetFocus(9018)</onload>
