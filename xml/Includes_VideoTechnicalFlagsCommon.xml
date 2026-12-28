@@ -9,10 +9,17 @@
 			<include content="VideoTechnicalFlagsForItem">
 				<param name="visible" value="$PARAM[visible] + !String.IsEqual($PARAM[item_prefix].DBType,tvshow)" />
 				<param name="item" value="$PARAM[item_prefix]" />
+				<!-- 2026-12-28：helper 从 Emby 补的 HDR（按条目 DBID 校验防串项；剧集详情页的 item_prefix 就是代表集） -->
+				<param name="helper_dbid" value="$PARAM[item_prefix].DBID" />
+				<param name="helper_hdr_type" value="Window(home).Property(Mistuary.TechFlags.HdrType)" />
+				<param name="helper_hdr_label" value="$INFO[Window(home).Property(Mistuary.TechFlags.HdrLabel)]" />
 			</include>
 			<include content="VideoTechnicalFlagsForItem">
 				<param name="visible" value="$PARAM[visible] + String.IsEqual($PARAM[item_prefix].DBType,tvshow)" />
 				<param name="item" value="$PARAM[episode_prefix]" />
+				<param name="helper_dbid" value="$PARAM[item_prefix].DBID" />
+				<param name="helper_hdr_type" value="Window(home).Property(Mistuary.TechFlags.HdrType)" />
+				<param name="helper_hdr_label" value="$INFO[Window(home).Property(Mistuary.TechFlags.HdrLabel)]" />
 			</include>
 		</definition>
 	</include>

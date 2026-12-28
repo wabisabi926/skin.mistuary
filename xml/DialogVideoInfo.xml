@@ -18,6 +18,9 @@
 	<onload>SetProperty(Mistuary.Rating.Query,$ESCINFO[ListItem.Title],home)</onload>
 	<onload>SetProperty(Mistuary.Rating.Year,$ESCINFO[ListItem.Year],home)</onload>
 	<onload condition="System.AddonIsEnabled(script.mistuary.helper) + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)]">RunScript(script.mistuary.helper,action=rating,type=$INFO[ListItem.DBType],dbid=$INFO[ListItem.DBID],imdb=$INFO[ListItem.IMDBNumber])</onload>
+	<!-- 2026-12-28：从 Emby 补 HDR 类型（含 HDR Vivid）——Kodi 核心不认 HDR Vivid，库里 HdrType 为空。
+	     剧集传代表集（隐藏分集容器 5101 第一集）的 DBID；取不到时 helper 自己退回 Kodi 第一集。 -->
+	<onload condition="System.AddonIsEnabled(script.mistuary.helper) + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)]">RunScript(script.mistuary.helper,action=techflags,type=$INFO[ListItem.DBType],dbid=$INFO[ListItem.DBID],episode_dbid=$INFO[Container(5101).ListItemAbsolute(0).DBID])</onload>
 	<onunload>ClearProperty(Mistuary.Rating.Status,home)</onunload>
 	<onunload>ClearProperty(Mistuary.Rating.Query,home)</onunload>
 	<onunload>ClearProperty(Mistuary.Rating.Year,home)</onunload>

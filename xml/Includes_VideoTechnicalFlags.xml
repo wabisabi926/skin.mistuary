@@ -393,8 +393,28 @@
 
 	<!-- Value-source-independent content. The public row selects either the item's real stream
 	     labels or the TV show's transient S01E01 properties inside the shared component. -->
+	<!-- 2026-12-28：helper 从 Emby 补的 HDR 胶囊（HDR VIVID 等）。
+	     按 DBID 校验防串项（剧集用代表集 DBID）；图标用字面量，不做 $VAR 拼接纹理路径。 -->
+	<include name="NaraHelperHdrFlag">
+		<param name="visible">true</param>
+		<param name="helper_dbid"></param>
+		<param name="helper_hdr_type"></param>
+		<param name="kodi_hdr_type"></param>
+		<param name="kodi_hdr_type_1"></param>
+		<param name="kodi_hdr_type_2"></param>
+		<param name="hdr_key"></param>
+		<param name="icon"></param>
+		<definition>
+			<include content="NaraTechnicalFlag">
+				<param name="visible" value="$PARAM[visible] + String.IsEqual($PARAM[helper_dbid],Window(home).Property(Mistuary.TechFlags.DBID)) + String.IsEqual($PARAM[helper_hdr_type],$PARAM[hdr_key]) + !String.IsEqual($PARAM[helper_hdr_type],$PARAM[kodi_hdr_type]) + !String.IsEqual($PARAM[helper_hdr_type],$PARAM[kodi_hdr_type_1]) + !String.IsEqual($PARAM[helper_hdr_type],$PARAM[kodi_hdr_type_2])" />
+				<param name="icon" value="$PARAM[icon]" />
+			</include>
+		</definition>
+	</include>
 	<include name="VideoTechnicalFlagsContent">
 		<param name="visible">true</param>
+		<param name="helper_dbid"></param>
+		<param name="helper_hdr_type"></param>
 		<definition>
 			<include content="NaraTechnicalFlag">
 				<param name="visible" value="$PARAM[visible] + !String.IsEmpty($PARAM[resolution])" />
@@ -404,23 +424,87 @@
 			<!-- HDR 只出两颗：主 HDR 一颗 + 第二种不同的 HDR 一颗。
 			     原来 5 个槽位（type_1 / type / type_2 各一颗 + 两种"第二 HDR"组合）在 Emby
 			     同时写 HdrType、HdrType.1、HdrType.2 时会重复出胶囊（实测 DV P7 出了两颗）。
-			     主 HDR 优先取条目自身的 HdrType，没有才退回 HdrType.1。 -->
+			     主 HDR 优先取条目自身的 HdrType，没有才退回 HdrType.1。
+			     2026-12-28：helper 从 Emby 补到 HDR VIVID 时，抑制 Kodi 记的 hdr10（Kodi 认不出
+			     Vivid 的降级值），只显示 HDR VIVID 一颗；其它 HDR 类型（DV 等）照常并存。 -->
 			<include content="NaraTechnicalHdrPill">
-				<param name="visible" value="$PARAM[visible] + !String.IsEmpty($PARAM[hdr_type])" />
+				<param name="visible" value="$PARAM[visible] + !String.IsEmpty($PARAM[hdr_type]) + [!String.IsEqual($PARAM[helper_dbid],Window(home).Property(Mistuary.TechFlags.DBID)) | !String.IsEqual($PARAM[helper_hdr_type],hdrvivid) | !String.IsEqual($PARAM[hdr_type],hdr10)]" />
 				<param name="hdr_type" value="$PARAM[hdr_type]" />
 				<param name="hdr_detail" value="$PARAM[hdr_detail]" />
 			</include>
 			<include content="NaraTechnicalHdrPill">
-				<param name="visible" value="$PARAM[visible] + String.IsEmpty($PARAM[hdr_type]) + !String.IsEmpty($PARAM[hdr_type_1])" />
+				<param name="visible" value="$PARAM[visible] + String.IsEmpty($PARAM[hdr_type]) + !String.IsEmpty($PARAM[hdr_type_1]) + [!String.IsEqual($PARAM[helper_dbid],Window(home).Property(Mistuary.TechFlags.DBID)) | !String.IsEqual($PARAM[helper_hdr_type],hdrvivid) | !String.IsEqual($PARAM[hdr_type_1],hdr10)]" />
 				<param name="hdr_type" value="$PARAM[hdr_type_1]" />
 				<param name="hdr_detail" value="$PARAM[hdr_detail_1]" />
 			</include>
 
 			<!-- 第二种 HDR：必须和主 HDR 的两个来源都不同，否则不画。 -->
 			<include content="NaraTechnicalHdrPill">
-				<param name="visible" value="$PARAM[visible] + !String.IsEmpty($PARAM[hdr_type_2]) + !String.IsEqual($PARAM[hdr_type_2],$PARAM[hdr_type]) + !String.IsEqual($PARAM[hdr_type_2],$PARAM[hdr_type_1])" />
+				<param name="visible" value="$PARAM[visible] + !String.IsEmpty($PARAM[hdr_type_2]) + !String.IsEqual($PARAM[hdr_type_2],$PARAM[hdr_type]) + !String.IsEqual($PARAM[hdr_type_2],$PARAM[hdr_type_1]) + [!String.IsEqual($PARAM[helper_dbid],Window(home).Property(Mistuary.TechFlags.DBID)) | !String.IsEqual($PARAM[helper_hdr_type],hdrvivid) | !String.IsEqual($PARAM[hdr_type_2],hdr10)]" />
 				<param name="hdr_type" value="$PARAM[hdr_type_2]" />
 				<param name="hdr_detail" value="$PARAM[hdr_detail_2]" />
+			</include>
+
+			<!-- helper 补的 HDR（来自 Emby，按 DBID 校验防串项）：与 Kodi 已有的值不同才画；6 种类型各一颗、图标字面量。 -->
+			<include content="NaraHelperHdrFlag">
+				<param name="visible" value="$PARAM[visible]" />
+				<param name="helper_dbid" value="$PARAM[helper_dbid]" />
+				<param name="helper_hdr_type" value="$PARAM[helper_hdr_type]" />
+				<param name="kodi_hdr_type" value="$PARAM[hdr_type]" />
+				<param name="kodi_hdr_type_1" value="$PARAM[hdr_type_1]" />
+				<param name="kodi_hdr_type_2" value="$PARAM[hdr_type_2]" />
+				<param name="hdr_key" value="hdrvivid" />
+				<param name="icon" value="hdr/hdrvivid" />
+			</include>
+			<include content="NaraHelperHdrFlag">
+				<param name="visible" value="$PARAM[visible]" />
+				<param name="helper_dbid" value="$PARAM[helper_dbid]" />
+				<param name="helper_hdr_type" value="$PARAM[helper_hdr_type]" />
+				<param name="kodi_hdr_type" value="$PARAM[hdr_type]" />
+				<param name="kodi_hdr_type_1" value="$PARAM[hdr_type_1]" />
+				<param name="kodi_hdr_type_2" value="$PARAM[hdr_type_2]" />
+				<param name="hdr_key" value="hdr_vivid" />
+				<param name="icon" value="hdr/hdr_vivid" />
+			</include>
+			<include content="NaraHelperHdrFlag">
+				<param name="visible" value="$PARAM[visible]" />
+				<param name="helper_dbid" value="$PARAM[helper_dbid]" />
+				<param name="helper_hdr_type" value="$PARAM[helper_hdr_type]" />
+				<param name="kodi_hdr_type" value="$PARAM[hdr_type]" />
+				<param name="kodi_hdr_type_1" value="$PARAM[hdr_type_1]" />
+				<param name="kodi_hdr_type_2" value="$PARAM[hdr_type_2]" />
+				<param name="hdr_key" value="hdr10" />
+				<param name="icon" value="hdr/hdr10" />
+			</include>
+			<include content="NaraHelperHdrFlag">
+				<param name="visible" value="$PARAM[visible]" />
+				<param name="helper_dbid" value="$PARAM[helper_dbid]" />
+				<param name="helper_hdr_type" value="$PARAM[helper_hdr_type]" />
+				<param name="kodi_hdr_type" value="$PARAM[hdr_type]" />
+				<param name="kodi_hdr_type_1" value="$PARAM[hdr_type_1]" />
+				<param name="kodi_hdr_type_2" value="$PARAM[hdr_type_2]" />
+				<param name="hdr_key" value="hdr10plus" />
+				<param name="icon" value="hdr/hdr10plus" />
+			</include>
+			<include content="NaraHelperHdrFlag">
+				<param name="visible" value="$PARAM[visible]" />
+				<param name="helper_dbid" value="$PARAM[helper_dbid]" />
+				<param name="helper_hdr_type" value="$PARAM[helper_hdr_type]" />
+				<param name="kodi_hdr_type" value="$PARAM[hdr_type]" />
+				<param name="kodi_hdr_type_1" value="$PARAM[hdr_type_1]" />
+				<param name="kodi_hdr_type_2" value="$PARAM[hdr_type_2]" />
+				<param name="hdr_key" value="dolbyvision" />
+				<param name="icon" value="hdr/dolbyvision" />
+			</include>
+			<include content="NaraHelperHdrFlag">
+				<param name="visible" value="$PARAM[visible]" />
+				<param name="helper_dbid" value="$PARAM[helper_dbid]" />
+				<param name="helper_hdr_type" value="$PARAM[helper_hdr_type]" />
+				<param name="kodi_hdr_type" value="$PARAM[hdr_type]" />
+				<param name="kodi_hdr_type_1" value="$PARAM[hdr_type_1]" />
+				<param name="kodi_hdr_type_2" value="$PARAM[hdr_type_2]" />
+				<param name="hdr_key" value="hlg" />
+				<param name="icon" value="hdr/hlg" />
 			</include>
 
 			<include content="NaraTechnicalFlag">
@@ -450,6 +534,8 @@
 	</include>
 
 	<include name="VideoTechnicalFlagsForItem">
+		<param name="helper_dbid"></param>
+		<param name="helper_hdr_type"></param>
 		<definition>
 			<include content="VideoTechnicalFlagsContent">
 				<param name="visible" value="$PARAM[visible]" />
@@ -463,6 +549,8 @@
 				<param name="video_codec" value="$PARAM[item].VideoCodec" />
 				<param name="audio_codec" value="$PARAM[item].AudioCodec" />
 				<param name="audio_channels" value="$PARAM[item].AudioChannels" />
+				<param name="helper_dbid" value="$PARAM[helper_dbid]" />
+				<param name="helper_hdr_type" value="$PARAM[helper_hdr_type]" />
 			</include>
 		</definition>
 	</include>

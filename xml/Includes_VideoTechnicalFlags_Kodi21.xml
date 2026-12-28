@@ -24,22 +24,30 @@
 	</include>
 
 	<include name="VideoTechnicalFlagsForItem">
+		<param name="helper_dbid"></param>
+		<param name="helper_hdr_type"></param>
+		<param name="helper_hdr_label"></param>
 		<definition>
 			<include content="NaraTechnicalTextPill">
 				<param name="flag_visible" value="$PARAM[visible] + !String.IsEmpty($PARAM[item].VideoResolution)" />
 				<param name="flag_label" value="$INFO[$PARAM[item].VideoResolution]" />
 			</include>
+			<!-- 2026-12-28：helper 从 Emby 补到 HDR VIVID 时抑制 Kodi 记的 hdr10，只显示 HDR VIVID；helper 胶囊在 HDR 组最后。 -->
 			<include content="NaraTechnicalTextPill">
-				<param name="flag_visible" value="$PARAM[visible] + !String.IsEmpty($PARAM[item].HdrType)" />
+				<param name="flag_visible" value="$PARAM[visible] + !String.IsEmpty($PARAM[item].HdrType) + [!String.IsEqual($PARAM[helper_dbid],Window(home).Property(Mistuary.TechFlags.DBID)) | !String.IsEqual($PARAM[helper_hdr_type],hdrvivid) | !String.IsEqual($PARAM[item].HdrType,hdr10)]" />
 				<param name="flag_label" value="$INFO[$PARAM[item].HdrType]" />
 			</include>
 			<include content="NaraTechnicalTextPill">
-				<param name="flag_visible" value="$PARAM[visible] + String.IsEmpty($PARAM[item].HdrType) + !String.IsEmpty($PARAM[item].Property(HdrType.1))" />
+				<param name="flag_visible" value="$PARAM[visible] + String.IsEmpty($PARAM[item].HdrType) + !String.IsEmpty($PARAM[item].Property(HdrType.1)) + [!String.IsEqual($PARAM[helper_dbid],Window(home).Property(Mistuary.TechFlags.DBID)) | !String.IsEqual($PARAM[helper_hdr_type],hdrvivid) | !String.IsEqual($PARAM[item].Property(HdrType.1),hdr10)]" />
 				<param name="flag_label" value="$INFO[$PARAM[item].Property(HdrType.1)]" />
 			</include>
 			<include content="NaraTechnicalTextPill">
-				<param name="flag_visible" value="$PARAM[visible] + !String.IsEmpty($PARAM[item].Property(HdrType.2)) + !String.IsEqual($PARAM[item].Property(HdrType.2),$PARAM[item].HdrType) + !String.IsEqual($PARAM[item].Property(HdrType.2),$PARAM[item].Property(HdrType.1))" />
+				<param name="flag_visible" value="$PARAM[visible] + !String.IsEmpty($PARAM[item].Property(HdrType.2)) + !String.IsEqual($PARAM[item].Property(HdrType.2),$PARAM[item].HdrType) + !String.IsEqual($PARAM[item].Property(HdrType.2),$PARAM[item].Property(HdrType.1)) + [!String.IsEqual($PARAM[helper_dbid],Window(home).Property(Mistuary.TechFlags.DBID)) | !String.IsEqual($PARAM[helper_hdr_type],hdrvivid) | !String.IsEqual($PARAM[item].Property(HdrType.2),hdr10)]" />
 				<param name="flag_label" value="$INFO[$PARAM[item].Property(HdrType.2)]" />
+			</include>
+			<include content="NaraTechnicalTextPill">
+				<param name="flag_visible" value="$PARAM[visible] + String.IsEqual($PARAM[helper_dbid],Window(home).Property(Mistuary.TechFlags.DBID)) + !String.IsEmpty($PARAM[helper_hdr_type]) + !String.IsEqual($PARAM[helper_hdr_type],$PARAM[item].HdrType) + !String.IsEqual($PARAM[helper_hdr_type],$PARAM[item].Property(HdrType.1)) + !String.IsEqual($PARAM[helper_hdr_type],$PARAM[item].Property(HdrType.2))" />
+				<param name="flag_label" value="$PARAM[helper_hdr_label]" />
 			</include>
 			<include content="NaraTechnicalTextPill">
 				<param name="flag_visible" value="$PARAM[visible] + !String.IsEmpty($PARAM[item].VideoCodec)" />
