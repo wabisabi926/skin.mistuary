@@ -94,11 +94,10 @@ Assert-True ($maxWidth -le [int]$rightHeader.width) 'Technical badges can overfl
 Assert-True ([int]$badges[0].SelectSingleNode('param[@name="maxwidth"]').value -ge 200) 'Dolby Vision needs enough width for bold uppercase text and both text insets'
 Assert-True ([int]$leftHeader.left + [int]$leftHeader.width -lt 1920 - [int]$rightHeader.right - [int]$rightHeader.width) 'Technical badges overlap the title area'
 $badge = $includes['VideoOSDInfoBadge'].SelectSingleNode('definition/control')
-$detailBadge = $includes['NaraTechnicalTextPill'].SelectSingleNode('definition/control')
 Assert-True ($badge.GetAttribute('type') -eq 'button' -and $badge.enable -eq 'false') 'Auto-width badges must never accept OSD focus'
 Assert-True ($badge.width.InnerText -eq 'auto' -and $badge.width.max -eq '$PARAM[maxwidth]') 'Badges must size to their labels with bounded width'
 $badgeFont = $documents['Font.xml'].SelectSingleNode("/fonts/fontset/font[name='$($badge.font)']")
-Assert-True ($badgeFont.size -eq '19' -and $badge.height -eq $detailBadge.height -and $badge.textoffsetx -eq $detailBadge.textoffsetx -and $badge.label -eq '[B][UPPERCASE]$PARAM[label][/UPPERCASE][/B]') 'OSD badges must use 19px bold text while preserving detail-page height and padding'
+Assert-True ($badgeFont.size -eq '19' -and $badge.height -eq '36' -and $badge.textoffsetx -eq '18' -and $badge.label -eq '[B][UPPERCASE]$PARAM[label][/UPPERCASE][/B]') 'OSD badges must use 19px bold text in a 36px capsule with 18px text padding'
 Assert-True ($badge.disabledcolor -eq $badge.textcolor -and $badge.texturenofocus.colordiffuse -eq 'C0EDEDED' -and $badge.texturenofocus.cornerradius -eq '4') 'Badges must use the softer pale surface and readable dark text while disabled'
 $logo = $leftHeader.SelectSingleNode('control[@type="image"]')
 $title = $leftHeader.SelectSingleNode('control[@type="label"]')

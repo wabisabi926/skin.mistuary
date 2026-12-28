@@ -733,12 +733,6 @@
 		<value condition="!String.IsEmpty(Window(home).Property(Home.SharedRandomFanart.SessionPath))">$INFO[Window(home).Property(Home.SharedRandomFanart.SessionPath)]</value>
 		<value>$INFO[Container(16090).ListItem.Art(fanart)]</value>
 	</variable>
-	<variable name="NaraFileManagerRandomFanartVar">
-		<value condition="!String.IsEmpty(Skin.String(Nara.SharedRandomFanart.LockedPath))">$INFO[Skin.String(Nara.SharedRandomFanart.LockedPath)]</value>
-		<value condition="!String.IsEmpty(Window(home).Property(Home.SharedRandomFanart))">$INFO[Window(home).Property(Home.SharedRandomFanart)]</value>
-		<value condition="!String.IsEmpty(Window(home).Property(Home.SharedRandomFanart.SessionPath))">$INFO[Window(home).Property(Home.SharedRandomFanart.SessionPath)]</value>
-		<value>$INFO[Container(16090).ListItem.Art(fanart)]</value>
-	</variable>
 	<!-- 满屏背景只吃宽图：fanart → landscape；竖版 thumb 只给卡片，不做满屏背景。 -->
 	<variable name="VideoInfoArtVar">
 		<value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
@@ -1016,9 +1010,6 @@
 	</variable>
 	<variable name="NaraProcessDoviTagVar">
 		<value>$VAR[NaraProcessDoviProfileVar, · ]$VAR[NaraProcessDoviBlVar, · ]$VAR[NaraProcessDoviElVar, · ]$VAR[NaraProcessDoviRpuVar, · ]</value>
-	</variable>
-	<variable name="NaraProcessHardwareTempVar">
-		<value condition="!String.IsEmpty(System.CPUTemperature) + !String.IsEqual(System.CPUTemperature,不可用) + !String.IsEqual(System.CPUTemperature,N/A)">$LOCALIZE[31865] $INFO[System.CPUTemperature]   ·   </value>
 	</variable>
 	<variable name="NaraProcessFileVar">
 		<value condition="!String.IsEmpty(Player.Filename)">$INFO[Player.Filename]</value>
@@ -1675,10 +1666,6 @@
 	<variable name="NaraImgIconOrFolder">
 		<value condition="!String.IsEmpty(ListItem.Icon)">$INFO[ListItem.Icon]</value>
 		<value>DefaultFolder.png</value>
-	</variable>
-	<variable name="NaraImgIconOrTvShows">
-		<value condition="!String.IsEmpty(ListItem.Icon)">$INFO[ListItem.Icon]</value>
-		<value>DefaultTVShows.png</value>
 	</variable>
 	<variable name="NaraImgArtThumbOrIcon">
 		<value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>

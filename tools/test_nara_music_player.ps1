@@ -243,8 +243,6 @@ $track = $seekGroup.SelectSingleNode('./control[@type="image"]')
 $videoTrack = $documents['VideoOSD.xml'].SelectSingleNode('//control[@id="6000"]/control[@type="image"]')
 Assert-True ($track.top -eq $videoTrack.top -and $track.height -eq $videoTrack.height -and $track.texture.OuterXml -eq $videoTrack.texture.OuterXml) 'Music seek track must match video styling'
 Assert-True ($seekGroup.SelectNodes('.//*[@material="glass"]').Count -eq 0) 'The seek bar must not use glass'
-$fileManagerFanart = $documents['FileManager.xml'].SelectSingleNode('//control[contains(texture,"NaraFileManagerRandomFanartVar")]')
-Assert-True ($fileManagerFanart.visible -notmatch 'Player.HasAudio' -and $fileManagerFanart.visible -match 'Player.HasVideo') 'Music startup must retain file manager fanart without changing video gating'
 
 # These modeless windows are drawn after the fullscreen page.
 $eligibility = 'Window.IsActive(fullscreenvideo) | [Window.IsActive(visualisation) + PVR.IsPlayingRadio]'
