@@ -3057,7 +3057,8 @@
 							<onleft>9011</onleft>
 							<onright>9018</onright>
 							<onup>noop</onup>
-							<ondown>noop</ondown>
+							<!-- 2026-12-28：↓ 直接进设置（OK 仍展开弹层：设置 / 刷新皮肤 / 锁定背景 / 电源）。 -->
+							<ondown>ActivateWindow(settings)</ondown>
 							<onclick>SetFocus(8101)</onclick>
 							<onfocus>SetProperty(Home.SharedRandomFanart.SessionPath,$ESCINFO[Container(16090).ListItem.Art(fanart)],home)</onfocus>
 						</control>
