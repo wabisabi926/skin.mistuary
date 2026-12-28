@@ -146,13 +146,13 @@
 				<include>FullScreenDimensions</include>
 				<aspectratio>stretch</aspectratio>
 				<texture colordiffuse="$VAR[NaraFanartVeilVar]">overlays/fanart-overlay-hero.png</texture>
-				<visible>!Skin.HasSetting(no_fanart) + ![String.IsEqual(Window(home).Property(Home.Section),files) | String.IsEqual(Window(home).Property(Home.Section),favorites)]</visible>
+				<visible>!Skin.HasSetting(no_fanart) + ![String.IsEqual(Window(home).Property(Home.Section),files) | String.IsEqual(Window(home).Property(Home.Section),favorites) | String.IsEqual(Window(home).Property(Home.Section),addons)]</visible>
 			</control>
 			<control type="image">
 				<include>FullScreenDimensions</include>
 				<aspectratio>stretch</aspectratio>
 				<texture colordiffuse="$VAR[NaraFanartVeilVar]">overlays/fanart-overlay-list.png</texture>
-				<visible>!Skin.HasSetting(no_fanart) + [String.IsEqual(Window(home).Property(Home.Section),files) | String.IsEqual(Window(home).Property(Home.Section),favorites)]</visible>
+				<visible>!Skin.HasSetting(no_fanart) + [String.IsEqual(Window(home).Property(Home.Section),files) | String.IsEqual(Window(home).Property(Home.Section),favorites) | String.IsEqual(Window(home).Property(Home.Section),addons)]</visible>
 			</control>
 		</control>
 		<control type="group">
@@ -3194,7 +3194,7 @@
 								<onleft>804</onleft>
 								<onright>804</onright>
 								<onback>804</onback>
-								<enable>!String.IsEmpty(Skin.String(Nara.SharedRandomFanart.LockedPath)) | [!Skin.HasSetting(no_fanart) + [String.IsEqual(Window(home).Property(Home.Section),files) | String.IsEqual(Window(home).Property(Home.Section),favorites) | [String.IsEqual(Window(home).Property(Home.Section),search) + String.IsEmpty(Control.GetLabel(16999).index(1))]] + [!String.IsEmpty(Window(home).Property(Home.SharedRandomFanart.SessionPath)) | !String.IsEmpty(Container(16090).ListItem.Art(fanart))]]</enable>
+								<enable>!String.IsEmpty(Skin.String(Nara.SharedRandomFanart.LockedPath)) | [!Skin.HasSetting(no_fanart) + [String.IsEqual(Window(home).Property(Home.Section),files) | String.IsEqual(Window(home).Property(Home.Section),favorites) | String.IsEqual(Window(home).Property(Home.Section),addons) | [String.IsEqual(Window(home).Property(Home.Section),search) + String.IsEmpty(Control.GetLabel(16999).index(1))]] + [!String.IsEmpty(Window(home).Property(Home.SharedRandomFanart.SessionPath)) | !String.IsEmpty(Container(16090).ListItem.Art(fanart))]]</enable>
 								<!-- Conditions are evaluated before the action list runs. The first
 								     three actions are the unlocked-to-locked path; the next two are
 								     the locked-to-session-hold path. -->
