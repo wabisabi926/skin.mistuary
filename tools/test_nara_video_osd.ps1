@@ -83,7 +83,7 @@ Assert-True ($leftHeader.left -eq '30' -and $leftHeader.top -eq '30') 'Left head
 Assert-True ($rightHeader.right -eq '30' -and $rightHeader.top -eq '30') 'Right header padding must be 30px'
 Assert-True ($rightHeader.orientation -eq 'horizontal' -and $rightHeader.align -eq 'right' -and $rightHeader.height -eq '36') 'Technical badges must occupy one right-aligned row'
 $badges = @($rightHeader.SelectNodes('include[@content="VideoOSDInfoBadge"]'))
-$expectedLabels = @('$VAR[VideoOSDHdrTypeVar]', $video, $fps, $audio, $channels)
+$expectedLabels = @($video, '$VAR[VideoOSDHdrTypeVar]', $fps, $audio, $channels)
 Assert-True ($badges.Count -eq 5 -and $rightHeader.SelectNodes('control').Count -eq 0) 'Only the five requested technical badges may appear at the top right'
 $maxWidth = ($badges.Count - 1) * [int]$rightHeader.itemgap
 for ($index = 0; $index -lt $badges.Count; $index++) {
