@@ -1,4 +1,4 @@
-# 交接说明（Mistuary 2.4.8）
+# 交接说明（Mistuary 2.5.7）
 
 > ⚠️ **当前交接快照看 [`docs/handover-2026-11-23.md`](handover-2026-11-23.md)** ——
 > 2.4.1 之后新增媒体库 50/501 视图电视剧首屏技术参数与代表集集号、首页电影/电视剧页
@@ -7,7 +7,8 @@
 > 含本地媒体库三档、类型/类别行修复、续播询问与暂停修正）；再上一份
 > [`docs/handover-2026-11-19.md`](handover-2026-11-19.md)（2.4.0 发版快照）。
 > 另含轮播/闪描边/剧集多版本等「已判定不做」的结论与真机踩坑，**接手先读它**。
-> 本文是长期文档，讲依赖、工具链与发版，现状以 `addon.xml` / `git status` 为准。
+> 本文是长期文档，讲依赖、工具链与发版，现状以 `addon.xml` / `git status` 为准；
+> 2.5.x 的用户可见变化见根目录 `changelog.txt`，窗口属性 / 皮肤设置契约见 `docs/skin-contracts.md`。
 >
 > 📌 **待开发需求**：[`docs/handover-douban-rating-list.md`](handover-douban-rating-list.md) ——
 > 首页/媒体库显示豆瓣评分。已确认纯皮肤侧走不通（Kodi 的 focusedlayout onfocus 不触发），

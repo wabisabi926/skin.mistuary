@@ -30,6 +30,8 @@
 | `VideoOSDPlaylist.FocusControl` / `CloseOSD` | OSD 播放列表 | OSD | 关闭时 Clear |
 | `infobackground` / `fanart` | 多个窗口 | 背景层 | 常驻，最容易被别处覆盖 |
 | `NaraMediaMenu.Browse` | — | — | 只在 `onunload` 里 Clear，是**历史残留** |
+| `Mistuary.TechFlags.DBID / .HdrType / .HdrLabel / .HdrDetail` | helper `action=techflags`（详情页 onload） | `Includes_VideoTechnicalFlags`（Kodi 22 图标 / Kodi 21 文字胶囊），按 DBID 校验防串项 | 详情页打开时覆盖写；剧集写代表集 DBID |
+| `Mistuary.TechFlags.Playing.Dbid / .HdrType / .HdrLabel` | helper service（`onAVStarted` 起线程、停止 / 结束清空） | `Includes_VideoOSD` 的 `VideoOSDHdrTypeVar` | 播放期间，停止时 Clear |
 
 **新增属性时的规矩**：写在 Home 上就一律带 `,home`；对话框关闭路径里必须有 `ClearProperty`，
 否则下次打开会沿用上一次的值（`VideoOSDPlaylist.FocusControl` 就是关闭时 Clear 的例子）。
@@ -131,6 +133,7 @@ TMDb / IMDb / 豆瓣 / 自动。手选时读对应类型，读不到才退回 `L
   （`SkinSettings.xml:261`），皮肤读 `Mistuary.Helper.DoubanEnabled`。关闭后 helper 的
   `lib/douban.py` 直接返回、不写 `Mistuary.Rating.*`（详情页与后台补分 alike）；库里已有的
   `Rating(douban)` 不受影响。715 关闭或主评分选豆瓣时，该行隐藏（`!hide_sec_douban + !douban_rating`）。
+- **HDR Vivid 技术标识**：详情页 onload 调 `RunScript(script.mistuary.helper,action=techflags,type=...,dbid=...,episode_dbid=...)`，皮肤读 `Mistuary.TechFlags.*` 并用 DBID 校验；helper 为 `hdrvivid` 时抑制 Kodi 记的 `hdr10`，只显示 HDR VIVID；播放中由 service 写 `Playing.*`，OSD 优先读 `Playing.HdrLabel`。需助手 **0.6.8+**，旧版属性为空时降级为原样。
 - 权威契约在插件仓库 `docs/contract.md`；改调用方式先改那边。
 
 ---
