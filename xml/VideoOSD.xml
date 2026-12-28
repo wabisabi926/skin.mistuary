@@ -253,31 +253,33 @@
 				<animation type="WindowClose" condition="Window.IsVisible(fullscreeninfo)" reversible="false">
 					<effect type="fade" start="100" end="0" time="300"/>
 				</animation>
+				<!-- 2026-12-28：进度条统一 6px（原 3px / 56% 白偏淡）：线 6px 全白、轨道 6px 35% 白，
+				     top 5 使中心仍在 y=8（与 64px 指针对齐）；与 DialogSeekBar 的 Seek 弹窗一致。 -->
 				<visible>Player.SeekEnabled</visible>
 				<control type="image">
 					<left>0</left>
 					<right>0</right>
-					<top>7</top>
-					<height>3</height>
-					<texture colordiffuse="40FFFFFF">colors/white.png</texture>
+					<top>6</top>
+					<height>4</height>
+					<texture colordiffuse="59FFFFFF">colors/white.png</texture>
 				</control>
 				<control type="progress">
 					<left>0</left>
 					<right>0</right>
-					<top>7</top>
-					<height>3</height>
+					<top>6</top>
+					<height>4</height>
 					<info>Player.Progress</info>
 					<texturebg colordiffuse="00FFFFFF">colors/white.png</texturebg>
 					<lefttexture />
-					<midtexture colordiffuse="90FFFFFF">colors/white.png</midtexture>
+					<midtexture colordiffuse="FFFFFFFF">colors/white.png</midtexture>
 					<righttexture />
 					<visible>!Control.HasFocus(87) + !VideoPlayer.Content(LiveTV) + !Player.Seeking</visible>
 				</control>
 				<control type="progress">
 					<left>0</left>
 					<right>0</right>
-					<top>7</top>
-					<height>3</height>
+					<top>6</top>
+					<height>4</height>
 					<info>Player.Progress</info>
 					<texturebg colordiffuse="00FFFFFF">colors/white.png</texturebg>
 					<lefttexture />
@@ -288,8 +290,8 @@
 				<control type="progress">
 					<left>0</left>
 					<right>0</right>
-					<top>7</top>
-					<height>3</height>
+					<top>6</top>
+					<height>4</height>
 					<info>Player.SeekBar</info>
 					<texturebg colordiffuse="00FFFFFF">colors/white.png</texturebg>
 					<lefttexture />
@@ -300,20 +302,20 @@
 				<control type="progress">
 					<left>0</left>
 					<right>0</right>
-					<top>7</top>
-					<height>3</height>
+					<top>6</top>
+					<height>4</height>
 					<info>PVR.TimeshiftProgressPlayPos</info>
 					<texturebg colordiffuse="00FFFFFF">colors/white.png</texturebg>
 					<lefttexture />
-					<midtexture colordiffuse="90FFFFFF">colors/white.png</midtexture>
+					<midtexture colordiffuse="FFFFFFFF">colors/white.png</midtexture>
 					<righttexture />
 					<visible>!Control.HasFocus(87) + VideoPlayer.Content(LiveTV)</visible>
 				</control>
 				<control type="progress">
 					<left>0</left>
 					<right>0</right>
-					<top>7</top>
-					<height>3</height>
+					<top>6</top>
+					<height>4</height>
 					<info>PVR.TimeshiftProgressPlayPos</info>
 					<texturebg colordiffuse="00FFFFFF">colors/white.png</texturebg>
 					<lefttexture />

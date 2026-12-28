@@ -123,18 +123,20 @@
 				<visible>!VideoPlayer.Content(LiveTV)</visible>
 				<left>122</left>
 				<right>122</right>
+				<!-- 2026-12-28：与 VideoOSD 统一成 4px（原线 6px / 轨道 2px 25% 白太淡）：
+				     进度线 4px 全白 + 轨道 4px 35% 白，top 42 使中心仍在 y=44（与 64px 指针对齐）。 -->
 				<control type="image">
 					<left>0</left>
-					<top>43</top>
+					<top>42</top>
 					<width>100%</width>
-					<height>2</height>
-					<texture colordiffuse="40FFFFFF">colors/white.png</texture>
+					<height>4</height>
+					<texture colordiffuse="59FFFFFF">colors/white.png</texture>
 				</control>
 				<control type="progress">
 					<left>0</left>
-					<top>41</top>
+					<top>42</top>
 					<width>100%</width>
-					<height>6</height>
+					<height>4</height>
 					<info>Player.Progress</info>
 					<texturebg colordiffuse="00FFFFFF">colors/white.png</texturebg>
 					<lefttexture />
@@ -144,9 +146,9 @@
 				</control>
 				<control type="progress">
 					<left>0</left>
-					<top>41</top>
+					<top>42</top>
 					<width>100%</width>
-					<height>6</height>
+					<height>4</height>
 					<info>Player.SeekBar</info>
 					<texturebg colordiffuse="00FFFFFF">colors/white.png</texturebg>
 					<lefttexture />
