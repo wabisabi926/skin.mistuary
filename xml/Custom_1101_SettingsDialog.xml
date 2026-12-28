@@ -7,10 +7,14 @@
 	<controls>
 		<include>NaraDialogFanartBase</include>
 		<!-- 编辑小组件对话框：按内容行数传纯数字高度（$VAR 不被 Kodi 在 height/param 里解析）。
-		     列表 = n×78+2，面板 = 列表+140。行数：首页3 / 电视6 / 音乐7 / 电视剧8 / 电影9。 -->
+		     列表 = n×78+2，面板 = 列表+140。行数：首页3 / 插件5 / 电视6 / 音乐7 / 电视剧8 / 电影9。 -->
 		<include content="NaraSkinSettingsDialogLayout" condition="String.IsEqual(Window(home).Property(settingsdialog_content),homewidgets)">
 			<param name="panel_height" value="376" />
 			<param name="list_height" value="236" />
+		</include>
+		<include content="NaraSkinSettingsDialogLayout" condition="String.IsEqual(Window(home).Property(settingsdialog_content),addonswidgets)">
+			<param name="panel_height" value="532" />
+			<param name="list_height" value="392" />
 		</include>
 		<include content="NaraSkinSettingsDialogLayout" condition="String.IsEqual(Window(home).Property(settingsdialog_content),tvwidgets)">
 			<param name="panel_height" value="610" />

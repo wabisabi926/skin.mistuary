@@ -160,6 +160,28 @@
 					<selected>!Skin.HasSetting(HomeMenuNoFavoritesButton)</selected>
 					<onclick>Skin.ToggleSetting(HomeMenuNoFavoritesButton)</onclick>
 				</control>
+<!-- 2026-12-28：插件入口，默认隐藏。正向开关（存在 = 显示），与上面 4 个 HomeMenuNo*Button 极性相反，
+     别把 selected 改回取反写法。 -->
+<control type="radiobutton" id="6112">
+					<textcolor>text_primary</textcolor>
+					<label>$LOCALIZE[24001]</label>
+					<include content="NaraSettingsRow">
+					<param name="text" value="text_primary" />
+				</include>
+					<selected>Skin.HasSetting(HomeMenuShowAddonsButton)</selected>
+					<onclick>Skin.ToggleSetting(HomeMenuShowAddonsButton)</onclick>
+				</control>
+<control type="button" id="6113">
+					<textcolor>text_primary</textcolor>
+					<label>- $LOCALIZE[31040]</label>
+					<include content="NaraSettingsRow">
+					<param name="text" value="text_primary" />
+				</include>
+					<onclick>SetProperty(settingsdialog_header,$LOCALIZE[31040] - $LOCALIZE[24001],home)</onclick>
+					<onclick>SetProperty(settingsdialog_content,addonswidgets,home)</onclick>
+					<onclick>ActivateWindow(1101)</onclick>
+					<enable>Skin.HasSetting(HomeMenuShowAddonsButton)</enable>
+				</control>
 <control type="radiobutton" id="6110">
 					<textcolor>text_primary</textcolor>
 					<label>$LOCALIZE[137]</label>
