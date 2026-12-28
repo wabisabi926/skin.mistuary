@@ -67,15 +67,16 @@
 			<control type="grouplist">
 				<right>$PARAM[right]</right>
 				<bottom>$PARAM[bottom]</bottom>
-				<width>860</width>
+				<width>890</width>
 				<height>36</height>
 				<orientation>horizontal</orientation>
 				<align>right</align>
 				<itemgap>8</itemgap>
 				<!-- 位置在进度条上方、右对齐，与左侧标题同一水平带（标题 bottom 也是 168）。
 				     底 66000000 + 白字，和详情页技术标识、设置弹窗同一套透明。
-				     宽度按 font19_title 实测：HDR 190 / 分辨率 110 / 帧率 160 / 音频 280 / 声道 80，
-				     合计 820，行宽 860。标题让到 880 后两者不重叠。 -->
+				     宽度按 font19_title 实测：HDR 190 / 分辨率 110 / 帧率 160 / 音频 310 / 声道 80，
+				     合计 882，行宽 890。2026-12-28 音频 280→310：DOLBY DIGITAL+ • ATMOS 加粗后约 285px，
+				     原 280 会被截成「AT…」；标题 width 同步 880→840（右缘 920，与徽章行左缘 950 间距 30）。 -->
 				<include content="VideoOSDInfoBadge">
 					<param name="label" value="$VAR[VideoOSDHdrTypeVar]" />
 					<param name="maxwidth" value="190" />
@@ -98,7 +99,7 @@
 				</include>
 				<include content="VideoOSDInfoBadge">
 					<param name="label" value="$VAR[NaraTechAudioPlayer]" />
-					<param name="maxwidth" value="280" />
+					<param name="maxwidth" value="310" />
 					<param name="visible" value="!String.IsEmpty(VideoPlayer.AudioCodec)" />
 					<param name="surface" value="$PARAM[surface]" />
 					<param name="foreground" value="$PARAM[foreground]" />
