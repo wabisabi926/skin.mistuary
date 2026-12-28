@@ -160,6 +160,15 @@
 					<selected>!Skin.HasSetting(HomeMenuNoFavoritesButton)</selected>
 					<onclick>Skin.ToggleSetting(HomeMenuNoFavoritesButton)</onclick>
 				</control>
+<control type="radiobutton" id="6114">
+					<textcolor>text_primary</textcolor>
+					<label>$LOCALIZE[561]</label>
+					<include content="NaraSettingsRow">
+					<param name="text" value="text_primary" />
+				</include>
+					<selected>!Skin.HasSetting(HomeMenuNoFilesButton)</selected>
+					<onclick>Skin.ToggleSetting(HomeMenuNoFilesButton)</onclick>
+				</control>
 <!-- 2026-12-28：插件入口，默认隐藏。正向开关（存在 = 显示），与上面 4 个 HomeMenuNo*Button 极性相反，
      别把 selected 改回取反写法。 -->
 <control type="radiobutton" id="6112">
