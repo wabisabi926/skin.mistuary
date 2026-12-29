@@ -350,7 +350,7 @@
 					<width>100%</width>
 					<top>7</top>
 					<height>3</height>
-					<texture colordiffuse="59FFFFFF">colors/white.png</texture>
+					<texture colordiffuse="73FFFFFF">colors/white.png</texture>
 				</control>
 				<control type="progress">
 					<width>100%</width>
