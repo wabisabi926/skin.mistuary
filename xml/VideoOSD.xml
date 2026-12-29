@@ -21,7 +21,6 @@
 			<bottom>0</bottom>
 			<height>160</height>
 			<visible>![Window.IsVisible(SliderDialog) | Window.IsVisible(1110) | Window.IsVisible(osdaudiosettings) | Window.IsVisible(osdvideosettings) | Window.IsVisible(VideoBookmarks) | Window.IsVisible(playerprocessinfo) | Window.IsVisible(osdcmssettings) | Window.IsVisible(PVROSDChannels) | Window.IsVisible(pvrchannelguide)]</visible>
-				<include>NaraOSDNativeSubtitleVisibility</include>
 			<animation effect="fade" time="200">VisibleChange</animation>
 			<!-- 原来是一条实心深色横条；改成和音乐播放条一样的自下而上渐变压暗，
 			     只压底部 220px，画面亮的时候也不会有硬边。 -->
@@ -128,14 +127,14 @@
 						<include content="NaraVideoOSDButton">
 							<param name="texture" value="osd/nara/audio.png"/>
 						</include>
-							<include>NaraSelectAudioAction</include>
+						<onclick>DialogSelectAudio</onclick>
 						<enable>Integer.IsGreater(VideoPlayer.AudioStreamCount,1)</enable>
 					</control>
 					<control type="radiobutton" id="70043">
 						<include content="NaraVideoOSDButton">
 							<param name="texture" value="osd/nara/subtitles.png"/>
 						</include>
-							<include>NaraSelectSubtitleAction</include>
+						<onclick>DialogSelectSubtitle</onclick>
 						<enable>VideoPlayer.HasSubtitles</enable>
 					</control>
         </control>
@@ -254,21 +253,21 @@
 				<animation type="WindowClose" condition="Window.IsVisible(fullscreeninfo)" reversible="false">
 					<effect type="fade" start="100" end="0" time="300"/>
 				</animation>
-				<!-- 2026-12-28：进度条统一 6px（原 3px / 56% 白偏淡）：线 6px 全白、轨道 6px 35% 白，
-				     top 5 使中心仍在 y=8（与 64px 指针对齐）；与 DialogSeekBar 的 Seek 弹窗一致。 -->
+				<!-- 2026-12-29：进度条统一 3px（与 OSD 图标 2.8px 描边、音乐播放条 3px 同粗）：
+				     线 3px 全白、轨道 3px 60% 白，top 7 使中心仍在 y≈8（与 64px 指针对齐）。 -->
 				<visible>Player.SeekEnabled</visible>
 				<control type="image">
 					<left>0</left>
 					<right>0</right>
-					<top>6</top>
-					<height>4</height>
-					<texture colordiffuse="59FFFFFF">colors/white.png</texture>
+					<top>7</top>
+					<height>3</height>
+					<texture colordiffuse="99FFFFFF">colors/white.png</texture>
 				</control>
 				<control type="progress">
 					<left>0</left>
 					<right>0</right>
-					<top>6</top>
-					<height>4</height>
+					<top>7</top>
+					<height>3</height>
 					<info>Player.Progress</info>
 					<texturebg colordiffuse="00FFFFFF">colors/white.png</texturebg>
 					<lefttexture />
@@ -279,8 +278,8 @@
 				<control type="progress">
 					<left>0</left>
 					<right>0</right>
-					<top>6</top>
-					<height>4</height>
+					<top>7</top>
+					<height>3</height>
 					<info>Player.Progress</info>
 					<texturebg colordiffuse="00FFFFFF">colors/white.png</texturebg>
 					<lefttexture />
@@ -291,8 +290,8 @@
 				<control type="progress">
 					<left>0</left>
 					<right>0</right>
-					<top>6</top>
-					<height>4</height>
+					<top>7</top>
+					<height>3</height>
 					<info>Player.SeekBar</info>
 					<texturebg colordiffuse="00FFFFFF">colors/white.png</texturebg>
 					<lefttexture />
@@ -303,8 +302,8 @@
 				<control type="progress">
 					<left>0</left>
 					<right>0</right>
-					<top>6</top>
-					<height>4</height>
+					<top>7</top>
+					<height>3</height>
 					<info>PVR.TimeshiftProgressPlayPos</info>
 					<texturebg colordiffuse="00FFFFFF">colors/white.png</texturebg>
 					<lefttexture />
@@ -315,8 +314,8 @@
 				<control type="progress">
 					<left>0</left>
 					<right>0</right>
-					<top>6</top>
-					<height>4</height>
+					<top>7</top>
+					<height>3</height>
 					<info>PVR.TimeshiftProgressPlayPos</info>
 					<texturebg colordiffuse="00FFFFFF">colors/white.png</texturebg>
 					<lefttexture />

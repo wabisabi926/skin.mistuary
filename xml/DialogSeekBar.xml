@@ -55,26 +55,39 @@
 					<include condition="!Skin.HasSetting(hide_mediaflags)">MediaFlags</include>
 				</control>
 			</control>
+			<!-- 2026-12-29：时间与主 OSD 统一为两端分列、font24（top=17，中心 y=971）；
+			     提示放进度条下方左侧（top=64，中心 y=1016，与主 OSD「结束于」同高，行距 45px）。 -->
 			<control type="label">
-				<centerleft>50%</centerleft>
-				<centertop>85</centertop>
-				<width>50%</width>
-				<height>60</height>
-				<align>center</align>
-				<aligny>top</aligny>
-				<label>$VAR[SeekTimeLabelVar]</label>
-				<font>font26</font>
+				<left>80</left>
+				<top>17</top>
+				<width>130</width>
+				<height>32</height>
+				<font>font24</font>
+				<aligny>center</aligny>
+				<label>$VAR[NaraSeekTimeLeftVar]</label>
+				<visible>!Player.ChannelPreviewActive | VideoPlayer.HasEpg</visible>
+			</control>
+			<control type="label">
+				<right>80</right>
+				<top>17</top>
+				<width>130</width>
+				<height>32</height>
+				<font>font24</font>
+				<align>right</align>
+				<aligny>center</aligny>
+				<label>$VAR[NaraSeekTimeRightVar]</label>
 				<visible>!Player.ChannelPreviewActive | VideoPlayer.HasEpg</visible>
 			</control>
 			<control type="label" id="40000">
-				<centerleft>50%</centerleft>
-				<centertop>120</centertop>
+				<left>80</left>
+				<top>64</top>
 				<width>380</width>
-				<height>60</height>
-				<align>center</align>
-				<aligny>top</aligny>
+				<height>28</height>
+				<align>left</align>
+				<aligny>center</aligny>
 				<label>$VAR[SeekLabel]</label>
 				<font>font24</font>
+				<textcolor>text_secondary</textcolor>
 			</control>
 			<control type="group">
 				<visible>VideoPlayer.Content(LiveTV)</visible>
@@ -83,8 +96,8 @@
 				<control type="group">
 					<visible>Player.SeekEnabled + VideoPlayer.HasEPG</visible>
 					<include content="PVRProgress">
-						<param name="ts_bar_top" value="38"/>
-						<param name="epg_bar_top" value="46"/>
+						<param name="ts_bar_top" value="27"/>
+						<param name="epg_bar_top" value="35"/>
 						<param name="ts_bar_height" value="8"/>
 						<param name="epg_bar_height" value="8"/>
 					</include>
@@ -92,14 +105,14 @@
 				<control type="group">
 					<visible>Player.SeekEnabled + !VideoPlayer.HasEPG</visible>
 					<include content="PVRProgress">
-						<param name="ts_bar_top" value="38"/>
+						<param name="ts_bar_top" value="27"/>
 						<param name="ts_bar_height" value="16"/>
 					</include>
 				</control>
 				<control type="group">
 					<visible>!Player.SeekEnabled + VideoPlayer.HasEPG</visible>
 					<include content="PVRProgress">
-						<param name="epg_bar_top" value="38"/>
+						<param name="epg_bar_top" value="27"/>
 						<param name="epg_bar_height" value="16"/>
 					</include>
 				</control>
@@ -110,7 +123,7 @@
 				<control type="progress" id="403">
 					<left>-32</left>
 					<right>-32</right>
-					<top>12</top>
+					<top>1</top>
 					<height>64</height>
 					<texturebg colordiffuse="00FFFFFF">osd/nara/progress-nib-track.png</texturebg>
 					<lefttexture />
@@ -121,22 +134,22 @@
 			</control>
 			<control type="group">
 				<visible>!VideoPlayer.Content(LiveTV)</visible>
-				<left>122</left>
-				<right>122</right>
-				<!-- 2026-12-28：与 VideoOSD 统一成 4px（原线 6px / 轨道 2px 25% 白太淡）：
-				     进度线 4px 全白 + 轨道 4px 35% 白，top 42 使中心仍在 y=44（与 64px 指针对齐）。 -->
+				<left>200</left>
+				<right>200</right>
+				<!-- 2026-12-29：与 VideoOSD、OSD 图标（3px 描边）统一为 3px：
+				     进度线 3px 全白 + 轨道 3px 60% 白；整组上移 11px（top 31），中心 y=970.5 与主 OSD 对齐。 -->
 				<control type="image">
 					<left>0</left>
-					<top>42</top>
+					<top>31</top>
 					<width>100%</width>
-					<height>4</height>
-					<texture colordiffuse="59FFFFFF">colors/white.png</texture>
+					<height>3</height>
+					<texture colordiffuse="99FFFFFF">colors/white.png</texture>
 				</control>
 				<control type="progress">
 					<left>0</left>
-					<top>42</top>
+					<top>31</top>
 					<width>100%</width>
-					<height>4</height>
+					<height>3</height>
 					<info>Player.Progress</info>
 					<texturebg colordiffuse="00FFFFFF">colors/white.png</texturebg>
 					<lefttexture />
@@ -146,9 +159,9 @@
 				</control>
 				<control type="progress">
 					<left>0</left>
-					<top>42</top>
+					<top>31</top>
 					<width>100%</width>
-					<height>4</height>
+					<height>3</height>
 					<info>Player.SeekBar</info>
 					<texturebg colordiffuse="00FFFFFF">colors/white.png</texturebg>
 					<lefttexture />
@@ -159,7 +172,7 @@
 				<control type="progress" id="401">
 					<left>-32</left>
 					<right>-32</right>
-					<top>12</top>
+					<top>1</top>
 					<height>64</height>
 					<info>Player.SeekBar</info>
 					<texturebg colordiffuse="00FFFFFF">osd/nara/progress-nib-track.png</texturebg>
@@ -172,7 +185,7 @@
 			<control type="ranges">
 				<left>122</left>
 				<right>122</right>
-				<top>42</top>
+				<top>31</top>
 				<height>4</height>
 				<texturebg border="3" colordiffuse="00FFFFFF">colors/white50.png</texturebg>
 				<righttexture colordiffuse="70FFFFFF">colors/white.png</righttexture>
@@ -181,17 +194,21 @@
 			<control type="ranges">
 				<left>122</left>
 				<right>122</right>
-				<top>42</top>
+				<top>31</top>
 				<height>4</height>
 				<texturebg border="3" colordiffuse="00FFFFFF">colors/white50.png</texturebg>
 				<righttexture colordiffuse="70FFFFFF">colors/white.png</righttexture>
 				<info>Player.Chapters</info>
 			</control>
-			<include content="NaraPlaybackBookmarkMarkers">
-				<param name="inset" value="122" />
-				<param name="top" value="42" />
-				<param name="color" value="70FFFFFF" />
-			</include>
+			<control type="ranges">
+				<left>122</left>
+				<right>122</right>
+				<top>31</top>
+				<height>4</height>
+				<texturebg border="3" colordiffuse="00FFFFFF">colors/white50.png</texturebg>
+				<righttexture colordiffuse="70FFFFFF">colors/white.png</righttexture>
+				<info>Player.Bookmarks</info>
+			</control>
 		</control>
 		<control type="group">
 			<visible>!Window.IsVisible(playerprocessinfo)</visible>
