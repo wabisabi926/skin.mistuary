@@ -313,6 +313,17 @@
 		<value condition="Player.Seeking">$INFO[Player.SeekTime]</value>
 		<value>$INFO[Player.Time]</value>
 	</variable>
+	<variable name="NaraSeekTimeLeftVar">
+		<value condition="!String.IsEmpty(Player.SeekNumeric)">$INFO[Player.SeekNumeric(hh:mm:ss)]</value>
+		<value condition="Player.Seeking + VideoPlayer.HasEPG">$INFO[PVR.EpgEventSeekTime]</value>
+		<value condition="Player.Seeking">$INFO[Player.SeekTime]</value>
+		<value condition="VideoPlayer.HasEpg">$INFO[PVR.EpgEventElapsedTime]</value>
+		<value>$INFO[Player.Time]</value>
+	</variable>
+	<variable name="NaraSeekTimeRightVar">
+		<value condition="VideoPlayer.HasEpg">$INFO[PVR.EpgEventDuration]</value>
+		<value>$INFO[Player.Duration]</value>
+	</variable>
 	<variable name="PVRGuideControlsHelpTextVar">
 		<value condition="Control.HasFocus(600)">$LOCALIZE[19063]</value>
 		<value condition="Control.HasFocus(601)">$LOCALIZE[19317]</value>
